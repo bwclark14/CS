@@ -1,6 +1,386 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-11-24",
  "stories": [
+  {
+   "body": [
+    "From 13 November 2026, people watching some films on the Apple TV app can turn on a sign language interpreter. The interpreter appears on screen alongside the film, signing what is being said. Until now, captions, which are words shown on the screen, have been the main option for people who are Deaf or hard of hearing.",
+    "The feature uses American Sign Language, and some films also offer British Sign Language, which is a different language. Viewers switch it on in the app's settings. Films that support it show a sign language symbol, and a button appears while the film plays.",
+    "The interpretations were designed and tested by Deaf people and native signers, and each one was made specially for its film. Only a few films have it so far, including a film about a disability rights campaigner, and the company says more will follow.",
+    "To use it, a device needs software version 27.2 or newer. Devices that are too old to update won't get the feature.",
+    "Sign language and captions are not the same thing. Many Deaf people use sign language as their first language, so watching a signer can feel more natural than reading fast captions. Different people need different options, which is why good design gives users a choice."
+   ],
+   "connections": {
+    "groups": [
+     {
+      "explain": "These all send information out of a computer for people to see or hear.",
+      "name": "Output devices",
+      "words": [
+       "Screen",
+       "Speaker",
+       "Headphones",
+       "Projector"
+      ]
+     },
+     {
+      "explain": "Each of these turns what is said in a film into words or signs people can follow without hearing it.",
+      "name": "Ways to help follow a film",
+      "words": [
+       "Captions",
+       "Subtitles",
+       "Signer",
+       "Transcript"
+      ]
+     },
+     {
+      "explain": "This is metadata, the extra information an app searches when you look for a film.",
+      "name": "Information stored about a film",
+      "words": [
+       "Title",
+       "Genre",
+       "Actor",
+       "Age rating"
+      ]
+     },
+     {
+      "explain": "Signpost, sign in, sign up and sign language. Language is the red herring: it looks like information stored about a film, but it is needed here to finish the group.",
+      "name": "Words that come after 'sign'",
+      "words": [
+       "Post",
+       "In",
+       "Up",
+       "Language"
+      ]
+     }
+    ],
+    "title": "Watch it your way"
+   },
+   "date": "2026-11-24",
+   "discussion": [
+    "Some people say every film should have sign language straight away. Others say it takes time to do it well, so starting with a few films is sensible. What do you think, and why?",
+    "Why do you think Deaf signers were asked to design and test the interpretations?",
+    "Captions and sign language both help people follow a film. Who might prefer each one, and why does it matter to offer both?",
+    "Older devices that can't update won't get this feature. Is that fair? What could companies do about it?",
+    "Design challenge: Plan an accessibility settings menu for a school game or website. List four settings, what each one does, and how a user would find them."
+   ],
+   "extras": [
+    {
+     "alternatives": [
+      [
+       1,
+       0,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     ],
+     "distractors": [
+      {
+       "code": "IF settingOn = \"yes\" OR hasSigner = \"yes\" THEN",
+       "indent": 0
+      }
+     ],
+     "explain": "Both things must be true, so the condition uses AND. The OR line is tempting, but it would try to show an interpreter for a film that doesn't have one.",
+     "lines": [
+      {
+       "code": "RECEIVE settingOn FROM KEYBOARD",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE hasSigner FROM KEYBOARD",
+       "indent": 0
+      },
+      {
+       "code": "IF settingOn = \"yes\" AND hasSigner = \"yes\" THEN",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Showing interpreter\" TO DISPLAY",
+       "indent": 1
+      },
+      {
+       "code": "ELSE",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Film only\" TO DISPLAY",
+       "indent": 1
+      },
+      {
+       "code": "END IF",
+       "indent": 0
+      }
+     ],
+     "strand": "Designing, building and testing computing solutions",
+     "task": "Put the lines in order so the program asks whether the setting is on and whether the film has a signer, then shows the interpreter only if both answers are 'yes'. One line doesn't belong.",
+     "tests": [
+      {
+       "expect": [
+        "Showing interpreter"
+       ],
+       "inputs": [
+        "yes",
+        "yes"
+       ]
+      },
+      {
+       "expect": [
+        "Film only"
+       ],
+       "inputs": [
+        "yes",
+        "no"
+       ]
+      },
+      {
+       "expect": [
+        "Film only"
+       ],
+       "inputs": [
+        "no",
+        "yes"
+       ]
+      }
+     ],
+     "title": "Show the signer?",
+     "type": "parsons",
+     "why": "The interpreter should only appear when the viewer has switched the setting on AND the film has a signer, which is selection with two conditions."
+    },
+    {
+     "answer": 2,
+     "bug": 4,
+     "explain": "'SET found TO 1' just sets found to 1 every time, so it never counts past 1; adding 1 to found counts each film. 'SET found TO 2' is tempting because it fixes one test, but it would still show 2 when 3 films have signing.",
+     "fixes": [
+      "SET found TO 2",
+      "SET found TO found - 1",
+      "SET found TO found + 1",
+      "SET found TO found"
+     ],
+     "lines": [
+      {
+       "code": "SET found TO 0",
+       "indent": 0
+      },
+      {
+       "code": "REPEAT 4 TIMES",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE signing FROM KEYBOARD",
+       "indent": 1
+      },
+      {
+       "code": "IF signing = \"yes\" THEN",
+       "indent": 1
+      },
+      {
+       "code": "SET found TO 1",
+       "indent": 2
+      },
+      {
+       "code": "END IF",
+       "indent": 1
+      },
+      {
+       "code": "END REPEAT",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Films with signing: \" & found TO DISPLAY",
+       "indent": 0
+      }
+     ],
+     "strand": "Designing, building and testing computing solutions",
+     "task": "This program checks 4 films and counts how many have sign language. In testing, when 3 of the films had it, it showed 'Films with signing: 1'. Find the faulty line and pick the fix.",
+     "tests": [
+      {
+       "expect": [
+        "Films with signing: 3"
+       ],
+       "inputs": [
+        "yes",
+        "no",
+        "yes",
+        "yes"
+       ]
+      },
+      {
+       "expect": [
+        "Films with signing: 2"
+       ],
+       "inputs": [
+        "yes",
+        "yes",
+        "no",
+        "no"
+       ]
+      }
+     ],
+     "title": "Counting signed films",
+     "type": "bug",
+     "why": "Searching 'with ASL' means the app counts films that have sign language, and a counting bug would give the wrong result."
+    },
+    {
+     "explain": "Input goes into the app, process is what the app does with it, and output is what you see. The search page is tempting to call processing, but the list on the screen is the output of that processing.",
+     "items": [
+      {
+       "bucket": 0,
+       "explain": "The viewer gives the app an instruction, so it is input.",
+       "text": "Turning on the sign language setting"
+      },
+      {
+       "bucket": 0,
+       "explain": "The search words go into the app, so they are input.",
+       "text": "Typing 'with ASL' into search"
+      },
+      {
+       "bucket": 1,
+       "explain": "The app looks through its stored information, which is processing.",
+       "text": "Checking which films have a signer"
+      },
+      {
+       "bucket": 1,
+       "explain": "Comparing data is processing, even though the words came from the user.",
+       "text": "Matching the search words to film information"
+      },
+      {
+       "bucket": 2,
+       "explain": "This is shown to the viewer, so it is output.",
+       "text": "The interpreter appearing on screen"
+      },
+      {
+       "bucket": 2,
+       "explain": "The results are displayed to the viewer, so they are output, not processing.",
+       "text": "A page listing films with signing"
+      }
+     ],
+     "strand": "Understanding and analysing computing technology",
+     "task": "Sort each part of the sign language feature into Input, Process or Output.",
+     "title": "Input, process or output?",
+     "type": "sort",
+     "why": "The sign language feature is a system with clear inputs, processing and outputs."
+    }
+   ],
+   "headline": "Sign language interpreters arrive on a film streaming app",
+   "id": "2026-11-24-sign-language-on-screen",
+   "illustration": "internet",
+   "imageAlt": "Illustration of a television showing a film of hills and a sun, with a small box in the corner where a signing figure raises both hands. Beside the TV is a settings panel with one switch turned on, and a remote control.",
+   "keywords": [
+    {
+     "meaning": "Designing technology so that as many people as possible can use it, including disabled people.",
+     "term": "Accessibility"
+    },
+    {
+     "meaning": "An option a user can change to make an app work the way they want, often stored as on or off.",
+     "term": "Setting"
+    },
+    {
+     "meaning": "Extra information stored about a file, such as a film's title or which languages it has, used for searching and sorting.",
+     "term": "Metadata"
+    },
+    {
+     "meaning": "Able to work with a particular device or version of software.",
+     "term": "Compatible"
+    }
+   ],
+   "newsDate": "10 November 2026",
+   "quiz": [
+    {
+     "answer": 1,
+     "explain": "A signing interpreter now appears on screen for supported films. Captions are tempting because they are mentioned in the story, but they were already the main option before this.",
+     "options": [
+      "Automatic captions in any language",
+      "A sign language interpreter on screen",
+      "A spoken description of the action",
+      "A slower playback speed"
+     ],
+     "q": "What can viewers now switch on for some films in the app?",
+     "strand": "The news"
+    },
+    {
+     "answer": 2,
+     "explain": "Some films, such as the motor racing film F1, offer British Sign Language too. Irish Sign Language is tempting because Ireland is close to the UK, but it is a separate language and isn't mentioned in the story.",
+     "options": [
+      "French Sign Language",
+      "Irish Sign Language",
+      "British Sign Language",
+      "Makaton"
+     ],
+     "q": "As well as American Sign Language, which sign language do some films offer?",
+     "strand": "The news"
+    },
+    {
+     "answer": 3,
+     "explain": "A Boolean stores exactly two states, true or false, which matches on or off. A number is tempting because you could use 1 and 0, but a number could also hold 7 or 250, which makes no sense for a switch.",
+     "options": [
+      "A number that can be any size",
+      "A long piece of text",
+      "A list of film titles",
+      "A true or false (Boolean) value"
+     ],
+     "q": "The sign language setting can only be on or off. What type of value is best for storing it?",
+     "strand": "Understanding and analysing computing technology"
+    },
+    {
+     "answer": 0,
+     "explain": "The app searches metadata, the extra information stored about each film. Showing what other viewers liked is how recommendations work, which is a different job from searching.",
+     "options": [
+      "Each film has stored information saying which languages it has",
+      "It watches every film again to look for signers",
+      "It shows the films other viewers liked most",
+      "It shows every film and lets you choose"
+     ],
+     "q": "When you search 'with ASL', how does the app know which films to show?",
+     "strand": "Searching, processing and managing information responsibly"
+    },
+    {
+     "answer": 1,
+     "explain": "Testing with the people who will use a feature finds problems early. 'No longer need captions' is tempting, but many viewers still prefer captions, so both options are needed.",
+     "options": [
+      "It makes the films download faster",
+      "They can spot problems the designers might miss",
+      "It means no updates will ever be needed",
+      "It means the films no longer need captions"
+     ],
+     "q": "Why is it important that Deaf signers tested the interpretations before launch?",
+     "strand": "Designing, building and testing computing solutions"
+    },
+    {
+     "answer": 2,
+     "explain": "26.9 starts with 26, which is lower than 27, so it is too old. 27.10 is tempting because it looks like a smaller decimal than 27.2, but version numbers aren't decimals: 10 comes after 2.",
+     "options": [
+      "27.10",
+      "28.0",
+      "26.9",
+      "27.2"
+     ],
+     "q": "Challenge: The feature needs version 27.2 or newer. Version numbers are compared part by part, so 27.10 comes after 27.9. Which version is too old?",
+     "strand": "Understanding and analysing computing technology"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Apple TV introduces new sign language interpretation feature (Apple Newsroom, November 2026)",
+     "url": "https://apple.com/newsroom/2026/11/apple-tv-introduces-new-sign-language-interpretation-feature/"
+    },
+    {
+     "title": "Apple TV just landed a new sign language interpretation feature (Digital Trends, 10 November 2026)",
+     "url": "https://digitaltrends.com/home-theater/apple-tv-just-landed-a-new-sign-language-interpretation-feature-and-its-a-huge-accessibility-win"
+    }
+   ],
+   "standfirst": "People watching some films on the Apple TV app can now switch on a sign language interpreter who appears on screen. It shows how one simple setting can make technology work for more people.",
+   "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><rect x=\"60\" y=\"40\" width=\"400\" height=\"240\" rx=\"12\" fill=\"var(--ink)\"/><rect x=\"76\" y=\"56\" width=\"368\" height=\"208\" fill=\"var(--ill-2)\"/><rect x=\"235\" y=\"280\" width=\"50\" height=\"22\" fill=\"var(--ink)\"/><rect x=\"190\" y=\"300\" width=\"140\" height=\"12\" rx=\"6\" fill=\"var(--ink)\"/><circle cx=\"140\" cy=\"110\" r=\"26\" fill=\"var(--accent)\"/><path d=\"M76 264 L170 160 L250 230 L320 170 L444 264 Z\" fill=\"var(--card)\"/><path d=\"M76 264 L130 215 L200 264 Z\" fill=\"var(--ink)\" opacity=\"0.5\"/><rect x=\"324\" y=\"132\" width=\"110\" height=\"122\" rx=\"8\" fill=\"var(--ill-bg)\" stroke=\"var(--accent)\" stroke-width=\"4\"/><circle cx=\"379\" cy=\"168\" r=\"16\" fill=\"var(--ink)\"/><path d=\"M349 254 Q352 196 379 192 Q406 196 409 254 Z\" fill=\"var(--ink)\"/><path d=\"M360 210 L344 186\" stroke=\"var(--ink)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"342\" cy=\"182\" r=\"7\" fill=\"var(--hot)\"/><path d=\"M398 210 L414 192\" stroke=\"var(--ink)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"416\" cy=\"188\" r=\"7\" fill=\"var(--hot)\"/><rect x=\"96\" y=\"236\" width=\"200\" height=\"14\" rx=\"4\" fill=\"var(--ink)\" opacity=\"0.7\"/><rect x=\"490\" y=\"60\" width=\"120\" height=\"150\" rx=\"12\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"505\" y=\"80\" width=\"50\" height=\"8\" rx=\"4\" fill=\"var(--ink)\"/><rect x=\"560\" y=\"74\" width=\"38\" height=\"20\" rx=\"10\" fill=\"var(--accent)\"/><circle cx=\"588\" cy=\"84\" r=\"8\" fill=\"var(--card)\"/><rect x=\"505\" y=\"122\" width=\"40\" height=\"8\" rx=\"4\" fill=\"var(--ink)\"/><rect x=\"560\" y=\"116\" width=\"38\" height=\"20\" rx=\"10\" fill=\"var(--ill-2)\"/><circle cx=\"570\" cy=\"126\" r=\"8\" fill=\"var(--card)\"/><rect x=\"505\" y=\"164\" width=\"44\" height=\"8\" rx=\"4\" fill=\"var(--ink)\"/><rect x=\"560\" y=\"158\" width=\"38\" height=\"20\" rx=\"10\" fill=\"var(--ill-2)\"/><circle cx=\"570\" cy=\"168\" r=\"8\" fill=\"var(--card)\"/><rect x=\"520\" y=\"235\" width=\"44\" height=\"100\" rx=\"14\" fill=\"var(--ink)\"/><circle cx=\"542\" cy=\"262\" r=\"10\" fill=\"var(--accent)\"/><circle cx=\"532\" cy=\"292\" r=\"5\" fill=\"var(--card)\"/><circle cx=\"552\" cy=\"292\" r=\"5\" fill=\"var(--card)\"/><circle cx=\"542\" cy=\"312\" r=\"5\" fill=\"var(--hot)\"/></svg>",
+   "tags": [
+    "Accessibility",
+    "Internet",
+    "Variables",
+    "Selection",
+    "Testing"
+   ],
+   "theme": "internet",
+   "whyItMatters": "Captions on their own don't suit everyone who is Deaf or hard of hearing. Features like this show that accessibility is something designers build in on purpose, by testing with the people who will use it. A simple on or off setting can make a big difference to who can enjoy a film."
+  },
   {
    "body": [
     "Twice a year, experts publish the TOP500. It lists the 500 fastest supercomputers in the world. The newest list came out on 16 November 2026 in Chicago, USA.",
