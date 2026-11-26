@@ -1,6 +1,439 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-11-26",
   "stories": [
+    {
+      "body": [
+        "Big AI systems run in data centres: huge buildings full of computers that use lots of electricity. Google is asking a bold question. What if some of those computers were in space instead, powered by the Sun? Its research project to find out is called Project Suncatcher.",
+        "On 19 November, Google said Blue Origin's New Glenn rocket will launch Suncatcher satellites in early 2029. Each satellite will carry Google's own AI chips, called TPUs, and solar panels to power them. One satellite should have about as much computing power as a single rack, or tall cabinet, of computers in a data centre.",
+        "The satellites will fly in a special path called a sun-synchronous orbit. This keeps them in sunlight almost all the time, so their solar panels hardly ever go dark. Google says computing in space could take some pressure off power supplies on Earth.",
+        "Google is testing in small steps. In October, a small prototype built with a company called Planet reached orbit carrying one of the chips, to see how it copes in space. Neither company has said how many satellites will launch in 2029.",
+        "There are big problems still to solve. On Earth, fans blow air over hot chips to cool them, but space has no air. The satellites must also fly close together to share data using laser beams. New Glenn is still being fixed after a test went wrong this year, so the date could change. This is research, and nobody knows yet if it will work."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "All of these travel around the Earth. Satellite looks like it belongs here too, but it is needed for the last group.",
+            "name": "Things found orbiting Earth",
+            "words": [
+              "Moon",
+              "Space junk",
+              "Telescope",
+              "Space station"
+            ]
+          },
+          {
+            "explain": "These all help carry heat away from hot chips, the big problem for computers in space.",
+            "name": "Ways to cool a computer",
+            "words": [
+              "Fan",
+              "Heat sink",
+              "Radiator",
+              "Coolant"
+            ]
+          },
+          {
+            "explain": "These parts carry out instructions or hold data. Fan is a red herring: it is computer hardware, but it doesn't handle data.",
+            "name": "Parts that process or store data",
+            "words": [
+              "Processor",
+              "Memory",
+              "Storage",
+              "Graphics card"
+            ]
+          },
+          {
+            "explain": "Satellite dish, side dish, Petri dish and radar dish. Satellite is the red herring, because it also seems to fit the orbit group.",
+            "name": "Words that come before 'dish'",
+            "words": [
+              "Satellite",
+              "Side",
+              "Petri",
+              "Radar"
+            ]
+          }
+        ],
+        "title": "Computers in orbit"
+      },
+      "date": "2026-11-26",
+      "discussion": [
+        "Some people think computers in space could ease pressure on power supplies on Earth. Others think it is too difficult and that the effort should go into better data centres on the ground. What do you think, and why?",
+        "Why do you think Google sent up one small prototype before planning a bigger launch?",
+        "A satellite can't be visited easily if something breaks. How would that change the way you design and test a computer that goes into space?",
+        "The satellites share data using laser beams. What could go wrong if two satellites drifted too far apart?",
+        "Design challenge: Plan a system that keeps a computer chip in space from overheating. Write down the input it would measure, the decision it would make and the output it would control."
+      ],
+      "extras": [
+        {
+          "distractors": [
+            {
+              "code": "IF light < 50 THEN",
+              "indent": 1
+            }
+          ],
+          "explain": "The count starts at 0 before the loop, each reading is taken inside the loop, and jobs only go up when light is over 50. 'IF light < 50' is the line that doesn't belong: it would run jobs in the dark, when there is too little power.",
+          "lines": [
+            {
+              "code": "SET jobs TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT 5 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE light FROM SENSOR",
+              "indent": 1
+            },
+            {
+              "code": "IF light > 50 THEN",
+              "indent": 1
+            },
+            {
+              "code": "SET jobs TO jobs + 1",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Jobs done: \" & jobs TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "A satellite takes 5 light readings. It runs an AI job each time the reading is over 50, then shows how many jobs it ran. Put the lines in order. For readings 80, 90, 20, 70, 100 it should show 'Jobs done: 4'. One line doesn't belong.",
+          "tests": [
+            {
+              "expect": [
+                "Jobs done: 4"
+              ],
+              "inputs": [
+                80,
+                90,
+                20,
+                70,
+                100
+              ]
+            },
+            {
+              "expect": [
+                "Jobs done: 2"
+              ],
+              "inputs": [
+                10,
+                60,
+                40,
+                51,
+                50
+              ]
+            }
+          ],
+          "title": "Compute in the sunshine",
+          "type": "parsons",
+          "why": "The satellites need sunlight to power their chips, so a program that only runs jobs when the light is bright enough uses a loop and selection."
+        },
+        {
+          "answer": 1,
+          "bug": 4,
+          "explain": "Heat from the chip should make the temperature go up, so line 5 must add it: SET temp TO temp + heat. 'SET temp TO heat' is tempting because it uses the reading, but it throws away the temperature the chip already had, so it never gets hot enough to need cooling.",
+          "fixes": [
+            "SET temp TO heat",
+            "SET temp TO temp + heat",
+            "SET temp TO temp * heat",
+            "SET heat TO temp + heat"
+          ],
+          "lines": [
+            {
+              "code": "SET temp TO 40",
+              "indent": 0
+            },
+            {
+              "code": "SET coolings TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT 4 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE heat FROM SENSOR",
+              "indent": 1
+            },
+            {
+              "code": "SET temp TO temp - heat",
+              "indent": 1
+            },
+            {
+              "code": "IF temp > 70 THEN",
+              "indent": 1
+            },
+            {
+              "code": "SET temp TO temp - 30",
+              "indent": 2
+            },
+            {
+              "code": "SET coolings TO coolings + 1",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Temp: \" & temp TO DISPLAY",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Cooled: \" & coolings TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "This program should add the heat from each of 4 readings to the chip's temperature, and cool it by 30 whenever it goes over 70. Testing with 20, 20, 10, 30 should show 'Temp: 60' and 'Cooled: 2', but the temperature keeps falling below zero. Find the faulty line and pick the fix.",
+          "tests": [
+            {
+              "expect": [
+                "Temp: 60",
+                "Cooled: 2"
+              ],
+              "inputs": [
+                20,
+                20,
+                10,
+                30
+              ]
+            },
+            {
+              "expect": [
+                "Temp: 50",
+                "Cooled: 1"
+              ],
+              "inputs": [
+                10,
+                10,
+                10,
+                10
+              ]
+            }
+          ],
+          "title": "The chip that never warms up",
+          "type": "bug",
+          "why": "Getting rid of heat is one of the biggest unsolved problems for computers in space, so this program models a chip warming up and being cooled."
+        },
+        {
+          "buckets": [
+            "A good thing about computing in space",
+            "A problem still to solve"
+          ],
+          "explain": "Benefits are about power and space on the ground; problems are about cooling, communication and repairs. 'No land needed' is the most tempting one to misplace, but not needing a building is a benefit.",
+          "items": [
+            {
+              "bucket": 0,
+              "explain": "The sun-synchronous orbit means the panels hardly ever go dark, so power keeps flowing.",
+              "text": "Solar panels are in sunlight almost all the time"
+            },
+            {
+              "bucket": 0,
+              "explain": "This is the main benefit Google gives for the project.",
+              "text": "It could take pressure off power supplies on Earth"
+            },
+            {
+              "bucket": 1,
+              "explain": "Without air, the heat from busy chips is hard to get rid of.",
+              "text": "There is no air for fans to cool the chips"
+            },
+            {
+              "bucket": 1,
+              "explain": "Keeping a tight group in orbit is tricky, but the laser links need it.",
+              "text": "Satellites must fly close together to share data by laser"
+            },
+            {
+              "bucket": 1,
+              "explain": "Nobody can pop up to orbit to swap a part, so everything must be tested carefully first.",
+              "text": "A broken satellite can't easily be repaired"
+            },
+            {
+              "bucket": 0,
+              "explain": "Satellites don't take up space on the ground the way data centres do. It might look like a problem, but it is a benefit.",
+              "text": "No land is needed for a big building"
+            }
+          ],
+          "strand": "Understanding and analysing computing technology",
+          "task": "Sort each statement about computers in orbit into the right group.",
+          "title": "Plus or problem?",
+          "type": "sort",
+          "why": "The story weighs up the good points of computing in space against the problems still to solve."
+        },
+        {
+          "explain": "Facts can be checked against evidence, while opinions say what someone thinks or feels. 'The satellites are sure to cause too much clutter in space' is tempting to call a fact because it sounds certain, but it is a prediction and a judgement about what counts as 'too much', so it is an opinion.",
+          "statements": [
+            {
+              "explain": "This is a fact: Google announced the plan, and news reports can be checked.",
+              "fact": true,
+              "text": "Google plans to launch its Suncatcher test satellites on a New Glenn rocket in early 2029."
+            },
+            {
+              "explain": "This is an opinion. Words like 'most exciting' show what someone feels, and others might pick a different idea.",
+              "fact": false,
+              "text": "Putting AI computers in space is the most exciting idea in computing."
+            },
+            {
+              "explain": "This is a fact about how this kind of orbit works, so it can be checked.",
+              "fact": true,
+              "text": "A sun-synchronous orbit keeps the satellites in sunlight almost all the time."
+            },
+            {
+              "explain": "This is an opinion; the word 'should' is a clue that it is about what someone thinks ought to happen.",
+              "fact": false,
+              "text": "Google should make data centres on Earth use less power instead."
+            },
+            {
+              "explain": "This is a scientific fact: fans work by moving air, and space has almost none.",
+              "fact": true,
+              "text": "Fans cannot cool chips in space because there is no air to blow."
+            },
+            {
+              "explain": "This is an opinion. It sounds certain, but it is a worry or prediction, not something anyone can check yet.",
+              "fact": false,
+              "text": "The satellites are sure to cause too much clutter in space."
+            }
+          ],
+          "strand": "Searching, processing and managing information responsibly",
+          "task": "Decide whether each statement is a fact (it can be checked) or an opinion (what someone thinks or wants).",
+          "title": "Fact or opinion?",
+          "type": "factop",
+          "why": "Computers in space is a bold idea that people disagree about, so it helps to separate checkable facts from opinions."
+        }
+      ],
+      "headline": "Google plans to put AI computers in orbit",
+      "id": "2026-11-26-computers-in-orbit",
+      "illustration": "frontier",
+      "imageAlt": "Illustration of a satellite with two large solar panels and a computer chip in its middle, soaking up rays from a bright Sun high above the curve of the Earth. A dashed laser beam links it to a second, smaller satellite, and signal waves travel down to a dish on the ground.",
+      "keywords": [
+        {
+          "meaning": "A building full of computers that store data and run online services, such as websites, games and AI tools.",
+          "term": "Data centre"
+        },
+        {
+          "meaning": "The curved path an object such as a satellite or the Moon takes as it travels around a planet.",
+          "term": "Orbit"
+        },
+        {
+          "meaning": "An early, small test version of something, built to find problems before making the real thing.",
+          "term": "Prototype"
+        },
+        {
+          "meaning": "The part of a computer that carries out instructions and calculations. Working hard makes it hot.",
+          "term": "Processor"
+        }
+      ],
+      "newsDate": "19 November 2026",
+      "quiz": [
+        {
+          "answer": 2,
+          "explain": "Google booked New Glenn to launch Project Suncatcher satellites, which carry its AI chips and solar panels. A rover is tempting because some Daily Compute stories were about rovers, but this story is about computers in orbit.",
+          "options": [
+            "A new space telescope to study stars",
+            "A team of astronauts to fix satellites",
+            "Satellites carrying AI chips and solar panels",
+            "A robot rover to explore the Moon"
+          ],
+          "q": "What will the New Glenn rocket launch for Google in 2029?",
+          "strand": "The news"
+        },
+        {
+          "answer": 0,
+          "explain": "In this orbit the solar panels are in sunlight nearly all the time, so they can keep making power. 'Out of the way of rockets' sounds sensible, but the story says the orbit was picked for sunlight.",
+          "options": [
+            "It keeps them in sunlight almost all the time",
+            "It keeps them close to the Moon",
+            "It lets them land back on Earth easily",
+            "It keeps them out of the way of rockets"
+          ],
+          "q": "Why will the satellites fly in a sun-synchronous orbit?",
+          "strand": "The news"
+        },
+        {
+          "answer": 3,
+          "explain": "The processor carries out instructions, like the AI chips on the satellites. Memory is tempting because it is used while programs run, but it holds data and instructions rather than doing the calculations.",
+          "options": [
+            "Storage",
+            "Memory",
+            "Monitor",
+            "Processor"
+          ],
+          "q": "Which part of a computer carries out the instructions and calculations?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 1,
+          "explain": "On Earth, fans move air over chips to carry heat away, but space has no air to do that. 'Space is too hot' is tempting, but the real problem is getting rid of the heat the chip makes, not the temperature around it.",
+          "options": [
+            "Space is too hot for any chip to work",
+            "There is no air for fans to blow over the chip",
+            "Chips in space are always switched off",
+            "Solar panels make the chips colder than ice"
+          ],
+          "q": "Why is it harder to cool a hot computer chip in space than on Earth?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 1,
+          "explain": "Testing a prototype finds problems early, when they are cheaper and easier to fix. 'Less solar power' is a real difference with a small satellite, but it isn't why engineers test first.",
+          "options": [
+            "Small satellites are faster than big ones",
+            "To find problems early before building lots more",
+            "Big rockets are not allowed to carry chips",
+            "So that it could use less solar power"
+          ],
+          "q": "Why did Google launch one small prototype first?",
+          "strand": "Designing, building and testing computing solutions"
+        },
+        {
+          "answer": 2,
+          "explain": "A laser is a narrow beam, so the receiver on the other satellite must be in exactly the right place to catch it, which is easier when they are close. 'Needs air' is wrong: light travels fine through empty space, which is how sunlight reaches us.",
+          "options": [
+            "Lasers can only carry data in the dark",
+            "A laser needs air to travel through",
+            "A narrow beam must hit the receiver on the next satellite",
+            "Data only moves when satellites touch each other"
+          ],
+          "q": "Challenge: The satellites will share data using laser beams. Why must they fly close together in a tight group?",
+          "strand": "Understanding the world through computational thinking"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Google Orders Heavy-Lift Launch for Project Suncatcher from Blue Origin (Satellite Today)",
+          "url": "https://www.satellitetoday.com/launch/2026/11/19/google-orders-heavy-lift-launch-for-project-suncatcher-from-blue-origin/"
+        },
+        {
+          "title": "Google books Blue Origin's New Glenn to launch its AI satellites in 2029 (The Next Web)",
+          "url": "https://thenextweb.com/news/google-blue-origin-new-glenn-project-suncatcher-2029"
+        }
+      ],
+      "standfirst": "Google has booked a big rocket to launch test satellites packed with computer chips in 2029. The idea is to power computers with sunshine in space, but there are tricky problems to solve first.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><circle cx=\"485\" cy=\"164\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"281\" cy=\"91\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"596\" cy=\"219\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"222\" cy=\"117\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"198\" cy=\"26\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"254\" cy=\"206\" r=\"2\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"229\" cy=\"185\" r=\"2\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"209\" cy=\"52\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"431\" cy=\"128\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"109\" cy=\"130\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"301\" cy=\"43\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"129\" cy=\"124\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"333\" cy=\"208\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"215\" cy=\"166\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"587\" cy=\"159\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"209\" cy=\"52\" r=\"2\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"209\" cy=\"41\" r=\"2\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"405\" cy=\"124\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"294\" cy=\"220\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"50\" cy=\"208\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"106\" cy=\"47\" r=\"1.5\" fill=\"var(--card)\" opacity=\"0.8\"/><circle cx=\"39\" cy=\"130\" r=\"2.5\" fill=\"var(--card)\" opacity=\"0.8\"/><path d=\"M0 360 L0 300 Q320 220 640 300 L640 360 Z\" fill=\"var(--ill-2)\"/><path d=\"M0 300 Q320 220 640 300\" fill=\"none\" stroke=\"var(--card)\" stroke-width=\"3\" opacity=\"0.6\"/><path d=\"M120 300 q40 -18 90 -10 q-20 14 -60 18 Z\" fill=\"var(--accent)\" opacity=\"0.5\"/><path d=\"M400 268 q60 -6 110 12 q-40 10 -95 2 Z\" fill=\"var(--accent)\" opacity=\"0.5\"/><circle cx=\"70\" cy=\"70\" r=\"34\" fill=\"var(--hot)\"/><line x1=\"112.0\" y1=\"70.0\" x2=\"126.0\" y2=\"70.0\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"104.0\" y1=\"94.7\" x2=\"115.3\" y2=\"102.9\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"109.9\" x2=\"87.3\" y2=\"123.3\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"57.0\" y1=\"109.9\" x2=\"52.7\" y2=\"123.3\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"94.7\" x2=\"24.7\" y2=\"102.9\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"28.0\" y1=\"70.0\" x2=\"14.0\" y2=\"70.0\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"36.0\" y1=\"45.3\" x2=\"24.7\" y2=\"37.1\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"57.0\" y1=\"30.1\" x2=\"52.7\" y2=\"16.7\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"83.0\" y1=\"30.1\" x2=\"87.3\" y2=\"16.7\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"104.0\" y1=\"45.3\" x2=\"115.3\" y2=\"37.1\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M110 95 L250 150\" stroke=\"var(--hot)\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/><g transform=\"translate(300 160) scale(1.0)\"><rect x=\"-150\" y=\"-28\" width=\"110\" height=\"56\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"-122.5\" y1=\"-28\" x2=\"-122.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"-95.0\" y1=\"-28\" x2=\"-95.0\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"-67.5\" y1=\"-28\" x2=\"-67.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"-150\" y1=\"0\" x2=\"-40\" y2=\"0\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><rect x=\"-40\" y=\"-4\" width=\"10\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"40\" y=\"-28\" width=\"110\" height=\"56\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"67.5\" y1=\"-28\" x2=\"67.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"95.0\" y1=\"-28\" x2=\"95.0\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"122.5\" y1=\"-28\" x2=\"122.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"-4\" width=\"10\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"-30\" y=\"-38\" width=\"60\" height=\"76\" rx=\"8\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"-16\" y=\"-16\" width=\"32\" height=\"32\" rx=\"3\" fill=\"var(--ink)\"/><rect x=\"-8\" y=\"-8\" width=\"16\" height=\"16\" fill=\"var(--hot)\"/><line x1=\"-10\" y1=\"-22\" x2=\"-10\" y2=\"-16\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"-10\" y1=\"16\" x2=\"-10\" y2=\"22\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"0\" y1=\"-22\" x2=\"0\" y2=\"-16\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"0\" y1=\"16\" x2=\"0\" y2=\"22\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"10\" y1=\"-22\" x2=\"10\" y2=\"-16\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"10\" y1=\"16\" x2=\"10\" y2=\"22\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"-22\" y=\"38\" width=\"44\" height=\"14\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-46\" r=\"6\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/></g><g transform=\"translate(530 95) scale(0.55)\"><rect x=\"-150\" y=\"-28\" width=\"110\" height=\"56\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"-122.5\" y1=\"-28\" x2=\"-122.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"-95.0\" y1=\"-28\" x2=\"-95.0\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"-67.5\" y1=\"-28\" x2=\"-67.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"-150\" y1=\"0\" x2=\"-40\" y2=\"0\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><rect x=\"-40\" y=\"-4\" width=\"10\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"40\" y=\"-28\" width=\"110\" height=\"56\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"67.5\" y1=\"-28\" x2=\"67.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"95.0\" y1=\"-28\" x2=\"95.0\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"122.5\" y1=\"-28\" x2=\"122.5\" y2=\"28\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"0\" x2=\"150\" y2=\"0\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"-4\" width=\"10\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"-30\" y=\"-38\" width=\"60\" height=\"76\" rx=\"8\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"-16\" y=\"-16\" width=\"32\" height=\"32\" rx=\"3\" fill=\"var(--ink)\"/><rect x=\"-8\" y=\"-8\" width=\"16\" height=\"16\" fill=\"var(--hot)\"/><line x1=\"-10\" y1=\"-22\" x2=\"-10\" y2=\"-16\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"-10\" y1=\"16\" x2=\"-10\" y2=\"22\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"0\" y1=\"-22\" x2=\"0\" y2=\"-16\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"0\" y1=\"16\" x2=\"0\" y2=\"22\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"10\" y1=\"-22\" x2=\"10\" y2=\"-16\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"10\" y1=\"16\" x2=\"10\" y2=\"22\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"-22\" y=\"38\" width=\"44\" height=\"14\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"0\" cy=\"-46\" r=\"6\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/></g><line x1=\"306\" y1=\"114\" x2=\"530\" y2=\"70\" stroke=\"var(--hot)\" stroke-width=\"3\" stroke-dasharray=\"10 5\"/><path d=\"M282 235.8 Q300 258 318 235.8\" fill=\"none\" stroke=\"var(--card)\" stroke-width=\"3\" opacity=\"0.8\"/><path d=\"M270 243.0 Q300 270 330 243.0\" fill=\"none\" stroke=\"var(--card)\" stroke-width=\"3\" opacity=\"0.8\"/><path d=\"M258 250.2 Q300 282 342 250.2\" fill=\"none\" stroke=\"var(--card)\" stroke-width=\"3\" opacity=\"0.8\"/><path d=\"M230 330 l12 -22 l12 22 Z\" fill=\"var(--ink)\"/><circle cx=\"242\" cy=\"304\" r=\"7\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/></svg>",
+      "tags": [
+        "Space",
+        "Frontier tech",
+        "Hardware",
+        "Networks",
+        "Loops",
+        "Selection"
+      ],
+      "theme": "space",
+      "whyItMatters": "Every app, game and AI tool runs on hardware somewhere, and that hardware needs power and cooling. Projects like Suncatcher show engineers thinking creatively about where computers could live in future, and testing carefully before they build at a big scale."
+    },
     {
       "body": [
         "Andean bears are the only bears that live in South America. They are shy and hard to spot, and they live in mountain forests. Many have pale rings around their eyes, which is why they are also called spectacled bears.",
