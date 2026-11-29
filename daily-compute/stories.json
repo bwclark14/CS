@@ -1,6 +1,375 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "stories": [
+    {
+      "body": [
+        "Every photo, song and file on a computer is stored as 0s and 1s. Now scientists have built a machine that stores them in DNA. DNA is the chemical code inside living things. A Swiss university helped to build it.",
+        "DNA is written with just four letters: A, C, G and T. The machine turns a file's 0s and 1s into these letters. Then it builds real DNA to match, made in a lab. The DNA is sealed in tiny steel capsules that keep out air, light, damp and heat.",
+        "A sealed capsule needs no power and no looking after. To get the file back, a machine reads the DNA letters. Then a computer turns them back into 0s and 1s. In a test, the team saved old documents about watchmaking.",
+        "Why do this? The world may make about 175 zettabytes of data in 2026. One zettabyte is a trillion gigabytes! Hard drives wear out after a few years and use lots of electricity. One gram of DNA could hold as much as thousands of hard drives. But the machine is still experimental. Saving one file takes hours and costs a lot. So it is meant for precious archives, not phones."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "These are all devices that keep files when the power is off.",
+            "name": "Ways to store files",
+            "words": [
+              "Hard drive",
+              "USB stick",
+              "DVD",
+              "Floppy disk"
+            ]
+          },
+          {
+            "explain": "These measure amounts of data, from a single 0 or 1 up to the zettabytes the whole world makes.",
+            "name": "Units of data",
+            "words": [
+              "Bit",
+              "Byte",
+              "Megabyte",
+              "Zettabyte"
+            ]
+          },
+          {
+            "explain": "The file is encoded into DNA letters, sealed in a capsule, stored, then decoded to read it. Store is a red herring because it sounds like it belongs with the storage devices, but here it is a step in the process.",
+            "name": "Steps in the DNA archive",
+            "words": [
+              "Encode",
+              "Seal",
+              "Store",
+              "Decode"
+            ]
+          },
+          {
+            "explain": "Barcode, postcode, dress code and zip code. Zip is a red herring because zip files are about data, but here it makes 'zip code'.",
+            "name": "Words before 'code'",
+            "words": [
+              "Bar",
+              "Post",
+              "Dress",
+              "Zip"
+            ]
+          }
+        ],
+        "title": "Data in DNA"
+      },
+      "date": "2026-11-29",
+      "discussion": [
+        "Why do you think hard drives wear out after a few years? What problems could that cause for keeping important records?",
+        "If you could save one thing from today for people to read in 1,000 years, what would it be? Why?",
+        "Some people think we should keep everything we make on computers. Others think we should choose what to keep, because storage uses energy and money. What do you think?",
+        "A file saved in DNA can only be read if people still know the code that was used. How could scientists make sure people in the future can decode it?",
+        "Design challenge: invent a code that turns pairs of 0s and 1s into four symbols. Write a short message in binary, encode it, then swap with a partner to decode it."
+      ],
+      "extras": [
+        {
+          "answer": 1,
+          "explain": "The loop multiplies by 4 three times: 1 × 4 × 4 × 4 = 64. '12 patterns' is tempting if you add 4 each time instead of multiplying, but every new letter gives 4 choices for each pattern you already had.",
+          "lines": [
+            {
+              "code": "SET letters TO 3",
+              "indent": 0
+            },
+            {
+              "code": "SET patterns TO 1",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT letters TIMES",
+              "indent": 0
+            },
+            {
+              "code": "SET patterns TO patterns * 4",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND letters & \" letters make \" & patterns & \" patterns\" TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "options": [
+            "3 letters make 12 patterns",
+            "3 letters make 64 patterns",
+            "3 letters make 256 patterns",
+            "3 letters make 81 patterns"
+          ],
+          "question": "What does the program display?",
+          "strand": "Understanding the world through computational thinking",
+          "task": "This program works out how many different patterns can be made with 3 DNA letters, where each letter can be A, C, G or T. What does it display?",
+          "title": "How many DNA patterns?",
+          "trace": {
+            "cols": [
+              "Step",
+              "letters",
+              "patterns"
+            ],
+            "rows": [
+              [
+                "Start",
+                3,
+                1
+              ],
+              [
+                "Loop 1",
+                3,
+                4
+              ],
+              [
+                "Loop 2",
+                3,
+                16
+              ],
+              [
+                "Loop 3",
+                3,
+                64
+              ]
+            ]
+          },
+          "type": "predict",
+          "why": "DNA has 4 letters, so each extra letter multiplies the number of possible patterns by 4, just as each extra bit doubles them."
+        },
+        {
+          "blanks": [
+            {
+              "answer": 1,
+              "options": [
+                "4",
+                "2",
+                "8",
+                "1"
+              ]
+            },
+            {
+              "answer": 1,
+              "options": [
+                "<",
+                ">",
+                "=",
+                "<="
+              ]
+            }
+          ],
+          "explain": "Divide by 2 because each letter holds 2 bits, and split only when letters > 100. Choosing '<' is tempting because 'at most 100' sounds like 'less than', but then small files would be split and big ones wouldn't.",
+          "lines": [
+            {
+              "code": "RECEIVE bits FROM KEYBOARD",
+              "indent": 0
+            },
+            {
+              "code": "SET letters TO bits / {0}",
+              "indent": 0
+            },
+            {
+              "code": "SEND letters & \" letters needed\" TO DISPLAY",
+              "indent": 0
+            },
+            {
+              "code": "IF letters {1} 100 THEN",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Split into more strands\" TO DISPLAY",
+              "indent": 1
+            },
+            {
+              "code": "ELSE",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Fits in one strand\" TO DISPLAY",
+              "indent": 1
+            },
+            {
+              "code": "END IF",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "In this made-up machine, each DNA letter holds 2 bits and one strand can hold at most 100 letters. Fill the gaps so the program works out how many letters a file needs and whether it fits. Test: 160 bits should show '80 letters needed' and 'Fits in one strand'.",
+          "tests": [
+            {
+              "expect": [
+                "80 letters needed",
+                "Fits in one strand"
+              ],
+              "inputs": [
+                160
+              ]
+            },
+            {
+              "expect": [
+                "120 letters needed",
+                "Split into more strands"
+              ],
+              "inputs": [
+                240
+              ]
+            },
+            {
+              "expect": [
+                "100 letters needed",
+                "Fits in one strand"
+              ],
+              "inputs": [
+                200
+              ]
+            }
+          ],
+          "title": "Will it fit in one strand?",
+          "type": "complete",
+          "why": "Before the machine can build DNA, it has to work out how many letters a file needs, using the rule of 2 bits per letter."
+        },
+        {
+          "bits": 8,
+          "explain": "175 = 128 + 32 + 8 + 4 + 2 + 1, so the pattern is 10101111. A common slip is switching on 64 as well, but 128 + 64 is already 192, which is more than 175.",
+          "strand": "Understanding and analysing computing technology",
+          "target": 175,
+          "task": "Turn the 8 switches on or off to make 175 in binary.",
+          "title": "175 in binary",
+          "type": "binary",
+          "why": "The world may make about 175 zettabytes of data in 2026. That is a real number from the story that fits in 8 bits."
+        },
+        {
+          "explain": "The file must be turned into a code before any DNA can be built, and it can only be opened after the letters are read again. Putting 'Build real DNA' first is tempting, but the machine needs the code before it knows which letters to build.",
+          "steps": [
+            "Turn the file's 0s and 1s into a code of A, C, G and T.",
+            "Build real DNA in a lab to match the code.",
+            "Seal the DNA inside a small steel capsule.",
+            "Keep the capsule safely, with no power needed.",
+            "Years later, read the DNA letters again with a machine.",
+            "Turn the letters back into 0s and 1s to open the file."
+          ],
+          "strand": "Understanding and analysing computing technology",
+          "task": "Put the steps in order, from a computer file to DNA and back again.",
+          "title": "From file to DNA and back",
+          "type": "order",
+          "why": "Saving a file in DNA follows a clear process from start to finish, just like the steps of an algorithm."
+        }
+      ],
+      "headline": "Swiss machine saves computer files inside DNA",
+      "id": "2026-11-29-dna-data-microfactory",
+      "illustration": "frontier",
+      "imageAlt": "Illustration of a grid of blue and white squares standing for 0s and 1s, an arrow to a twisting DNA ladder, and another arrow to a sealed round capsule with the letters A, C, G and T underneath.",
+      "keywords": [
+        {
+          "meaning": "A number system that uses only 0 and 1. Computers store all data this way.",
+          "term": "Binary"
+        },
+        {
+          "meaning": "The chemical code inside living things. It is written with four letters: A, C, G and T.",
+          "term": "DNA"
+        },
+        {
+          "meaning": "To change information into a code, such as turning 0s and 1s into DNA letters.",
+          "term": "Encode"
+        },
+        {
+          "meaning": "A collection of important records kept safe for a long time.",
+          "term": "Archive"
+        }
+      ],
+      "newsDate": "5 November 2026",
+      "quiz": [
+        {
+          "answer": 2,
+          "explain": "The machine builds DNA in a lab to match the file's code. Flash memory is tempting because phones and USB sticks use it, but this machine stores data in DNA instead.",
+          "options": [
+            "Magnetic tape",
+            "Flash memory chips",
+            "DNA made in a lab",
+            "Tiny glass discs"
+          ],
+          "q": "What does the new machine use to store computer files?",
+          "strand": "The news"
+        },
+        {
+          "answer": 0,
+          "explain": "Saving one file takes several hours and costs a lot. 'It needs electricity all the time' is tempting, but the sealed capsules need no power at all. That is one of their big advantages.",
+          "options": [
+            "It is slow and very expensive",
+            "It needs electricity all the time",
+            "It can only store photos",
+            "The capsules must be kept frozen"
+          ],
+          "q": "Why is DNA storage only meant for precious archives for now?",
+          "strand": "The news"
+        },
+        {
+          "answer": 3,
+          "explain": "A single 0 or 1 is a bit, short for binary digit. 'A byte' is tempting, but a byte is a group of 8 bits.",
+          "options": [
+            "A byte",
+            "A pixel",
+            "A base",
+            "A bit"
+          ],
+          "q": "Computers store data as 0s and 1s. What is one 0 or 1 called?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 1,
+          "explain": "4 different letters match the 4 patterns that 2 bits can make, so each letter can stand for 2 bits. '4 bits' is tempting because there are 4 letters, but 4 bits would need 16 different symbols.",
+          "options": [
+            "1 bit",
+            "2 bits",
+            "4 bits",
+            "8 bits"
+          ],
+          "q": "DNA has 4 letters. Two bits also make 4 patterns: 00, 01, 10 and 11. How many bits can one DNA letter stand for?",
+          "strand": "Understanding the world through computational thinking"
+        },
+        {
+          "answer": 2,
+          "explain": "Backing storage like a hard drive keeps data without power. RAM is tempting because it holds data too, but it loses everything when the power goes off.",
+          "options": [
+            "RAM (main memory)",
+            "The processor",
+            "Backing storage, such as a hard drive",
+            "The screen"
+          ],
+          "q": "The sealed capsules keep data with no power. Which part of a normal computer also keeps data when it is switched off?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 3,
+          "explain": "Each letter holds 2 bits, so divide: 1,000 ÷ 2 = 500 letters. 2,000 is tempting if you multiply instead of divide, but that would mean each letter held only half a bit.",
+          "options": [
+            "2,000",
+            "250",
+            "1,000",
+            "500"
+          ],
+          "q": "Challenge: A file is 1,000 bits long. If each DNA letter stands for 2 bits, how many letters are needed?",
+          "strand": "Understanding the world through computational thinking"
+        }
+      ],
+      "sources": [
+        {
+          "title": "A microfactory that stores data in DNA (University of Geneva via EurekAlert!)",
+          "url": "https://www.eurekalert.org/news-releases/1150700"
+        },
+        {
+          "title": "Research team turns DNA into data storage (blue News)",
+          "url": "https://www.bluewin.ch/en/lifestyle/research-team-turns-dna-into-data-storage-li.3662564"
+        }
+      ],
+      "standfirst": "Scientists in Switzerland have helped build a small machine that saves computer files inside DNA.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><rect x=\"40\" y=\"70\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"74\" y=\"70\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"108\" y=\"70\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"142\" y=\"70\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"40\" y=\"110\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"74\" y=\"110\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"108\" y=\"110\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"142\" y=\"110\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"40\" y=\"150\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"74\" y=\"150\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"108\" y=\"150\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"142\" y=\"150\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"40\" y=\"190\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"74\" y=\"190\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"108\" y=\"190\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"142\" y=\"190\" width=\"26\" height=\"30\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M190 150 L240 150\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M232 136 L252 150 L232 164 Z\" fill=\"var(--ink)\"/><line x1=\"343.1\" y1=\"60\" x2=\"316.9\" y2=\"60\" stroke=\"var(--hot)\" stroke-width=\"5\"/><line x1=\"363.7\" y1=\"80\" x2=\"296.3\" y2=\"80\" stroke=\"var(--accent)\" stroke-width=\"5\"/><line x1=\"369.8\" y1=\"100\" x2=\"290.2\" y2=\"100\" stroke=\"var(--ill-2)\" stroke-width=\"5\"/><line x1=\"358.9\" y1=\"120\" x2=\"301.1\" y2=\"120\" stroke=\"var(--hot)\" stroke-width=\"5\"/><line x1=\"335.6\" y1=\"140\" x2=\"324.4\" y2=\"140\" stroke=\"var(--accent)\" stroke-width=\"5\"/><line x1=\"309.9\" y1=\"160\" x2=\"350.1\" y2=\"160\" stroke=\"var(--ill-2)\" stroke-width=\"5\"/><line x1=\"292.8\" y1=\"180\" x2=\"367.2\" y2=\"180\" stroke=\"var(--hot)\" stroke-width=\"5\"/><line x1=\"291.6\" y1=\"200\" x2=\"368.4\" y2=\"200\" stroke=\"var(--accent)\" stroke-width=\"5\"/><line x1=\"306.9\" y1=\"220\" x2=\"353.1\" y2=\"220\" stroke=\"var(--ill-2)\" stroke-width=\"5\"/><line x1=\"332.0\" y1=\"240\" x2=\"328.0\" y2=\"240\" stroke=\"var(--hot)\" stroke-width=\"5\"/><line x1=\"356.3\" y1=\"260\" x2=\"303.7\" y2=\"260\" stroke=\"var(--accent)\" stroke-width=\"5\"/><line x1=\"369.3\" y1=\"280\" x2=\"290.7\" y2=\"280\" stroke=\"var(--ill-2)\" stroke-width=\"5\"/><polyline points=\"330.0,50 337.9,56 345.6,62 352.6,68 358.7,74 363.7,80 367.3,86 369.4,92 370.0,98 369.0,104 366.4,110 362.3,116 357.0,122 350.6,128 343.4,134 335.6,140 327.7,146 319.8,152 312.3,158 305.5,164 299.7,170 295.1,176 291.9,182 290.3,188 290.2,194 291.6,200 294.7,206 299.1,212 304.7,218 311.4,224 318.8,230 326.7,236 334.7,242 342.5,248 349.8,254 356.3,260 361.7,266 365.9,272 368.7,278 369.9,284 369.6,290\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"5\"/><polyline points=\"330.0,50 322.1,56 314.4,62 307.4,68 301.3,74 296.3,80 292.7,86 290.6,92 290.0,98 291.0,104 293.6,110 297.7,116 303.0,122 309.4,128 316.6,134 324.4,140 332.3,146 340.2,152 347.7,158 354.5,164 360.3,170 364.9,176 368.1,182 369.7,188 369.8,194 368.4,200 365.3,206 360.9,212 355.3,218 348.6,224 341.2,230 333.3,236 325.3,242 317.5,248 310.2,254 303.7,260 298.3,266 294.1,272 291.3,278 290.1,284 290.4,290\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"5\"/><path d=\"M400 170 L440 170\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M432 156 L452 170 L432 184 Z\" fill=\"var(--ink)\"/><rect x=\"470\" y=\"110\" width=\"120\" height=\"120\" rx=\"60\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><rect x=\"490\" y=\"160\" width=\"80\" height=\"20\" rx=\"10\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"530\" cy=\"140\" r=\"8\" fill=\"var(--hot)\"/><circle cx=\"530\" cy=\"200\" r=\"8\" fill=\"var(--accent)\"/><text x=\"478\" y=\"275\" font-size=\"24\" font-family=\"monospace\" font-weight=\"bold\" fill=\"var(--ink)\">A</text><text x=\"506\" y=\"275\" font-size=\"24\" font-family=\"monospace\" font-weight=\"bold\" fill=\"var(--ink)\">C</text><text x=\"534\" y=\"275\" font-size=\"24\" font-family=\"monospace\" font-weight=\"bold\" fill=\"var(--ink)\">G</text><text x=\"562\" y=\"275\" font-size=\"24\" font-family=\"monospace\" font-weight=\"bold\" fill=\"var(--ink)\">T</text><rect x=\"30\" y=\"300\" width=\"580\" height=\"12\" rx=\"6\" fill=\"var(--card)\"/></svg>",
+      "tags": [
+        "Frontier tech",
+        "Data",
+        "Hardware",
+        "Binary",
+        "Algorithms"
+      ],
+      "theme": "frontier",
+      "whyItMatters": "We make more data every year, and keeping it safe uses lots of energy and equipment that wears out. DNA storage is still experimental, but it shows that data is just a code that can be stored in many different ways."
+    },
     {
       "body": [
         "Most of the internet travels as flashes of light. The light zooms through thin strands of glass called optical fibres. Now engineers in China say they have tested a new kind of fibre over a long distance.",
