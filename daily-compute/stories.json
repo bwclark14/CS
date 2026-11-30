@@ -1,6 +1,382 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "stories": [
+    {
+      "body": [
+        "Most games reach you through two senses: sight and hearing. Some controllers add a third by buzzing in your hands. Now an idea from Sony Interactive Entertainment, the company behind PlayStation, tries to add another feeling: wind.",
+        "A patent application reported on 17 November 2026 describes a curved band that wraps round the back of your neck. On its inside are small air outlets. Drawings in the patent show it being worn with a virtual reality (VR) headset.",
+        "The band does not decide anything by itself. A games console or PC sends it control signals. These say which outlets should blow, and when. In a racing or flying game, you might feel a breeze on your face that changes as you steer. If a character creeps up behind you, the puffs on the back of your neck could get stronger and come more often.",
+        "A diagram in the patent also lists a motion sensor and a microphone, but it does not clearly explain what they would be used for.",
+        "It is important to remember that a patent is not a product. Sony has not shown a working band, given a price or said when it might be sold. Companies patent lots of ideas to protect them, and many never reach the shops. Questions such as noise, comfort and battery life are not answered yet."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "Each is a way air can move past you, from a gentle breeze to a sudden gust. Fan might seem to fit here, but a fan is a device that makes wind, so it belongs with the output devices.",
+            "name": "Kinds of moving air",
+            "words": [
+              "Breeze",
+              "Gust",
+              "Draught",
+              "Puff"
+            ]
+          },
+          {
+            "explain": "Each sends something out from a computer to the world: sound, pictures, paper or moving air. Fan is the red herring, because it also looks like it belongs with the kinds of moving air.",
+            "name": "Output devices",
+            "words": [
+              "Speaker",
+              "Monitor",
+              "Printer",
+              "Fan"
+            ]
+          },
+          {
+            "explain": "Each sends information into a computer, from key presses to sound. Microphone may look like it pairs with speaker, but it takes sound in rather than sending it out.",
+            "name": "Input devices",
+            "words": [
+              "Keyboard",
+              "Mouse",
+              "Microphone",
+              "Joystick"
+            ]
+          },
+          {
+            "explain": "Neckband, wristband, rubber band and headband. Neck is the clue from the story, but none of the other groups has body parts, so Head fits here too.",
+            "name": "Words before 'band'",
+            "words": [
+              "Neck",
+              "Wrist",
+              "Rubber",
+              "Head"
+            ]
+          }
+        ],
+        "title": "Feel the Game"
+      },
+      "date": "2026-11-30",
+      "discussion": [
+        "Would puffs of air make a game feel more real to you, or would they get annoying? What kind of game would they suit best?",
+        "Why do you think companies patent ideas that they may never build?",
+        "Some players love surprise effects; others are easily startled or have sensitive skin. Who should decide how strong the effects are: the game maker or the player? What settings would be fair to everyone?",
+        "Design challenge: write a rule for a racing game that says when the band should blow harder and when it should blow more gently. Use IF ... THEN ... ELSE.",
+        "Games already use sight, sound and touch. Which other sense could a game use next, such as warmth or smell? Describe the input that would trigger it and the output device you would need."
+      ],
+      "extras": [
+        {
+          "distractors": [
+            {
+              "code": "SET distance TO distance + 2",
+              "indent": 1
+            }
+          ],
+          "explain": "The loop keeps going while the character is still some distance away, the IF picks the puff strength, and taking away 2 moves the character closer. 'SET distance TO distance + 2' is tempting because it also changes the distance, but it moves the character further away, so the loop would never end.",
+          "lines": [
+            {
+              "code": "RECEIVE distance FROM KEYBOARD",
+              "indent": 0
+            },
+            {
+              "code": "WHILE distance > 0 DO",
+              "indent": 0
+            },
+            {
+              "code": "IF distance <= 3 THEN",
+              "indent": 1
+            },
+            {
+              "code": "SEND \"Strong puff\" TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "ELSE",
+              "indent": 1
+            },
+            {
+              "code": "SEND \"Gentle puff\" TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "SET distance TO distance - 2",
+              "indent": 1
+            },
+            {
+              "code": "END WHILE",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "In this made-up example, a character creeps 2 steps closer each time. Put the lines in order so the program receives how many steps away it starts, then shows a puff for each move: 'Gentle puff' when it is more than 3 steps away, 'Strong puff' when it is 3 or fewer. Starting at 7 it should show Gentle puff, Gentle puff, Strong puff, Strong puff. One line doesn't belong.",
+          "tests": [
+            {
+              "expect": [
+                "Gentle puff",
+                "Gentle puff",
+                "Strong puff",
+                "Strong puff"
+              ],
+              "inputs": [
+                7
+              ]
+            },
+            {
+              "expect": [
+                "Gentle puff",
+                "Strong puff"
+              ],
+              "inputs": [
+                4
+              ]
+            }
+          ],
+          "title": "Stronger puffs as it gets closer",
+          "type": "parsons",
+          "why": "The patent describes puffs getting stronger as a character gets closer, which a program can model with a loop and selection."
+        },
+        {
+          "answer": 2,
+          "bug": 5,
+          "explain": "Line 6 uses <= so it gives strength 3 to every slow car and not to fast ones; 'IF speed >= 120 THEN' only gives strength 3 at 120 km/h or more. 'IF speed = 120 THEN' is tempting because 120 is the right number, but a car at 150 km/h would then stay at strength 2.",
+          "fixes": [
+            "IF speed >= 60 THEN",
+            "IF speed = 120 THEN",
+            "IF speed >= 120 THEN",
+            "IF speed > 60 THEN"
+          ],
+          "lines": [
+            {
+              "code": "SET strength TO 1",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE speed FROM KEYBOARD",
+              "indent": 0
+            },
+            {
+              "code": "IF speed >= 60 THEN",
+              "indent": 0
+            },
+            {
+              "code": "SET strength TO 2",
+              "indent": 1
+            },
+            {
+              "code": "END IF",
+              "indent": 0
+            },
+            {
+              "code": "IF speed <= 120 THEN",
+              "indent": 0
+            },
+            {
+              "code": "SET strength TO 3",
+              "indent": 1
+            },
+            {
+              "code": "END IF",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Wind strength: \" & strength TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "In this made-up racing game, the band should blow at strength 1 below 60 km/h, strength 2 from 60 km/h, and strength 3 from 120 km/h. In testing, a car at 150 km/h only gets strength 2, and a car at 30 km/h gets strength 3. Find the faulty line and choose the fix.",
+          "tests": [
+            {
+              "expect": [
+                "Wind strength: 3"
+              ],
+              "inputs": [
+                150
+              ]
+            },
+            {
+              "expect": [
+                "Wind strength: 1"
+              ],
+              "inputs": [
+                30
+              ]
+            },
+            {
+              "expect": [
+                "Wind strength: 2"
+              ],
+              "inputs": [
+                80
+              ]
+            }
+          ],
+          "title": "Wind strength gone wrong",
+          "type": "bug",
+          "why": "The console must choose the right wind strength for each speed, and a wrong comparison is an easy mistake to make in rules like this."
+        },
+        {
+          "explain": "Input brings information in, process makes decisions, and output sends something back to the player. The game checking where a character is can be tempting as output because it leads to a puff, but the checking itself is processing.",
+          "items": [
+            {
+              "bucket": 0,
+              "explain": "It collects information about you and sends it into the system, so it is input.",
+              "text": "A motion sensor noticing you turn your head"
+            },
+            {
+              "bucket": 0,
+              "explain": "Sound goes into the computer through the microphone, so it is input.",
+              "text": "A microphone picking up sound in the room"
+            },
+            {
+              "bucket": 1,
+              "explain": "Deciding what to do with information is processing.",
+              "text": "The console working out which air outlets to switch on"
+            },
+            {
+              "bucket": 1,
+              "explain": "Checking a condition inside the program is processing, even though it leads to an output later.",
+              "text": "The game checking if a character is right behind you"
+            },
+            {
+              "bucket": 2,
+              "explain": "This is the feeling the system sends out to you, so it is output.",
+              "text": "Air puffing out on to the back of your neck"
+            },
+            {
+              "bucket": 2,
+              "explain": "Pictures shown to the player are output, even though the headset is worn on your head like a sensor might be.",
+              "text": "The VR headset showing the game world"
+            }
+          ],
+          "strand": "Understanding and analysing computing technology",
+          "task": "Sort each part of the wind-band system into Input, Process or Output.",
+          "title": "Input, process or output?",
+          "type": "sort",
+          "why": "The band is part of a system where sensors, the console and output devices each have a job, which fits input, process and output."
+        }
+      ],
+      "headline": "Sony patent imagines a neckband that blows game wind",
+      "id": "2026-11-30-sony-wind-neckband-patent",
+      "illustration": "games",
+      "imageAlt": "Illustration of a player wearing a VR headset and a curved band round their neck, with wavy lines of air puffing out from the band. A game screen shows a car on a road, and a games console sends signal waves towards the player.",
+      "keywords": [
+        {
+          "meaning": "An official record of an invention. It stops others copying the idea for a time, but it does not mean the invention will ever be made.",
+          "term": "Patent"
+        },
+        {
+          "meaning": "Hardware that sends information from a computer out to a person, such as a screen, a speaker or, here, a band that blows air.",
+          "term": "Output device"
+        },
+        {
+          "meaning": "Effects you feel through touch, like a controller that buzzes when your car crashes in a game.",
+          "term": "Haptic feedback"
+        },
+        {
+          "meaning": "Technology, usually a headset, that makes you feel as if you are inside a computer-made world.",
+          "term": "Virtual reality (VR)"
+        }
+      ],
+      "newsDate": "17 November 2026",
+      "quiz": [
+        {
+          "answer": 2,
+          "explain": "The band has air outlets that puff air in time with what happens in the game. Playing sound is tempting because it is worn near your head, but the patent is about air, not speakers.",
+          "options": [
+            "Plays the game's sound through speakers near your ears",
+            "Measures how fast you breathe while you play",
+            "Blows air at your neck and face to match the game",
+            "Shows a map of the game on a small curved screen"
+          ],
+          "q": "What does the neckband in Sony's patent do?",
+          "strand": "The news"
+        },
+        {
+          "answer": 0,
+          "explain": "A patent protects an idea, and Sony has not shown a working band or a release date. Noise is a tempting answer because it is an open question, but Sony has not said anything about it.",
+          "options": [
+            "It is only a patent, and many patents never become products",
+            "Sony has said it would be too noisy to sell",
+            "It only works with games that have not been made yet",
+            "It has already been tested and did not work"
+          ],
+          "q": "Why might you never be able to buy this neckband?",
+          "strand": "The news"
+        },
+        {
+          "answer": 1,
+          "explain": "It takes instructions from the console and sends a feeling (air) out to the player, so it is an output device. Input is tempting because the diagram lists a motion sensor, but the air outlets are its main job and they give information out to you.",
+          "options": [
+            "An input device",
+            "An output device",
+            "A storage device",
+            "A processor"
+          ],
+          "q": "The neckband is mainly which kind of device?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 3,
+          "explain": "The program chooses what to do based on a condition, which is selection. Repetition is tempting because the check happens again and again during the game, but the IF itself is what makes the choice.",
+          "options": [
+            "Sequence",
+            "Repetition",
+            "Variable",
+            "Selection"
+          ],
+          "q": "A game uses the rule: IF a character is behind the player THEN blow the back outlets. Which programming idea is this?",
+          "strand": "Understanding the world through computational thinking"
+        },
+        {
+          "answer": 0,
+          "explain": "A good test checks the exact thing that should happen for both left and right. Driving straight for an hour is tempting because it is a long test, but it never checks the steering at all.",
+          "options": [
+            "Steer left, then right, and check the air comes from the matching side each time",
+            "Plug the band in and check that its light comes on",
+            "Drive straight ahead for an hour and check the band still works",
+            "Ask other players whether the band looks comfortable"
+          ],
+          "q": "A tester wants to check that the wind comes from the correct side when the player steers. Which is the best test?",
+          "strand": "Designing, building and testing computing solutions"
+        },
+        {
+          "answer": 2,
+          "explain": "3 bits give 2 x 2 x 2 = 8 patterns, enough for the 8 values 0 to 7. 7 bits is tempting because 7 is the biggest strength, but the number of bits is not the same as the biggest value.",
+          "options": [
+            "2 bits",
+            "7 bits",
+            "3 bits",
+            "8 bits"
+          ],
+          "q": "Challenge: Imagine a game sends the band a puff strength from 0 to 7. What is the smallest number of bits needed to store every strength?",
+          "strand": "Understanding and analysing computing technology"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sony patents a VR collar that blows air on your neck and face to boost immersion (TweakTown)",
+          "url": "https://www.tweaktown.com/news/114749/sony-patents-a-vr-collar-that-blows-air-on-your-neck-and-face-to-boost-immersion/index.html"
+        },
+        {
+          "title": "Sony patents a neckband that blows air on your neck during games (Gagadget)",
+          "url": "https://gagadget.com/en/734573-sony-patents-a-neckband-that-blows-air-on-your-neck-during-games/"
+        }
+      ],
+      "standfirst": "A new patent describes a band worn round your neck that puffs air at you while you play. For now it is only an idea, not something you can buy.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><rect x=\"430\" y=\"40\" width=\"180\" height=\"120\" rx=\"10\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><polygon points=\"500,150 540,150 525,60 515,60\" fill=\"var(--ill-2)\"/><line x1=\"520\" y1=\"145\" x2=\"520\" y2=\"130\" stroke=\"var(--card)\" stroke-width=\"3\"/><line x1=\"520\" y1=\"115\" x2=\"520\" y2=\"100\" stroke=\"var(--card)\" stroke-width=\"3\"/><rect x=\"510\" y=\"128\" width=\"20\" height=\"14\" rx=\"3\" fill=\"var(--hot)\"/><ellipse cx=\"230\" cy=\"130\" rx=\"70\" ry=\"80\" fill=\"var(--ill-2)\"/><rect x=\"200\" y=\"195\" width=\"60\" height=\"70\" fill=\"var(--ill-2)\"/><path d=\"M90 360 Q100 270 200 260 L260 260 Q360 270 370 360 Z\" fill=\"var(--ink)\"/><rect x=\"150\" y=\"95\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--ink)\"/><rect x=\"162\" y=\"105\" width=\"136\" height=\"40\" rx=\"12\" fill=\"var(--accent)\"/><rect x=\"140\" y=\"112\" width=\"14\" height=\"26\" rx=\"4\" fill=\"var(--ink)\"/><path d=\"M150 230 Q230 290 310 230\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"26\" stroke-linecap=\"round\"/><path d=\"M150 230 Q230 290 310 230\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-dasharray=\"2 18\"/><circle cx=\"175\" cy=\"246\" r=\"6\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"258\" r=\"6\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"255\" cy=\"258\" r=\"6\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><circle cx=\"285\" cy=\"246\" r=\"6\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M120 215 q-15 -10 -30 0 t-30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M120 193 q-15 -10 -30 0 t-30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M120 171 q-15 -10 -30 0 t-30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M340 215 q15 -10 30 0 t30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M340 193 q15 -10 30 0 t30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M340 171 q15 -10 30 0 t30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"470\" y=\"250\" width=\"110\" height=\"60\" rx=\"14\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"500\" cy=\"280\" r=\"9\" fill=\"var(--accent)\"/><circle cx=\"550\" cy=\"272\" r=\"6\" fill=\"var(--hot)\"/><circle cx=\"562\" cy=\"288\" r=\"6\" fill=\"var(--ill-2)\"/><path d=\"M455 255 A25 25 0 0 0 455 305\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\" opacity=\"0.7\"/><path d=\"M455 235 A45 45 0 0 0 455 325\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\" opacity=\"0.7\"/><path d=\"M455 215 A65 65 0 0 0 455 345\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\" opacity=\"0.7\"/></svg>",
+      "tags": [
+        "Games",
+        "Hardware",
+        "Input & output",
+        "Selection",
+        "Loops"
+      ],
+      "theme": "games",
+      "whyItMatters": "Games are getting better at using more of our senses, not just screens and speakers. Every new effect needs a computer to decide exactly what to send to an output device, and when, so the feeling matches what is happening in the game."
+    },
     {
       "body": [
         "Every photo, song and file on a computer is stored as 0s and 1s. Now scientists have built a machine that stores them in DNA. DNA is the chemical code inside living things. A Swiss university helped to build it.",
