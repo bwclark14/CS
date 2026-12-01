@@ -1,6 +1,367 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "stories": [
+    {
+      "body": [
+        "Mixed-reality headsets can show computer images on top of the real world around you. They are used to train people in skills like fixing machines. But most of them only use two of our senses: sight and hearing.",
+        "Researchers at the University of Bologna in Italy wanted to know whether adding a smell could help. Their study was shared on 17 November 2026. It also won a best paper award at a big international conference about mixed reality.",
+        "The team asked 48 adults aged 19 to 35 to learn how to solve a puzzle cube. None of them had solved one before. The headset showed a digital twin of a real cube: a virtual copy that moved when the real one moved. It showed each step and gave feedback on every move.",
+        "A scent diffuser filled the room with rosemary on the training day, on the test day the next day, on both days, or not at all. On the test day, people tried the cube again without the headset. People who smelled rosemary on the first day said they felt more involved and motivated.",
+        "The best results came when the smell was the same on both days. Those people were more accurate and found it easier to remember the steps. The scientists say this is an early result from a small group, with one smell and one task, so it needs more testing."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "These are all herbs that cooks use; rosemary is the one used in the study.",
+            "name": "Herbs",
+            "words": [
+              "Rosemary",
+              "Basil",
+              "Thyme",
+              "Mint"
+            ]
+          },
+          {
+            "explain": "Each of these gives information or a signal out of a computer system.",
+            "name": "Output devices",
+            "words": [
+              "Speaker",
+              "Printer",
+              "Projector",
+              "Buzzer"
+            ]
+          },
+          {
+            "explain": "Virtual reality, mixed reality, augmented reality and extended reality are all ways of blending computer images with what we see.",
+            "name": "___ reality",
+            "words": [
+              "Virtual",
+              "Mixed",
+              "Augmented",
+              "Extended"
+            ]
+          },
+          {
+            "explain": "Memory card, sound card, graphics card and postcard. Sound is the red herring: it seems to belong with the output devices, but it is not a device on its own.",
+            "name": "Words before 'card'",
+            "words": [
+              "Memory",
+              "Sound",
+              "Graphics",
+              "Post"
+            ]
+          }
+        ],
+        "title": "Scent and screens"
+      },
+      "date": "2026-12-01",
+      "discussion": [
+        "Which of your senses do computers use to give you information now? Which senses do they hardly use at all?",
+        "The study only had 48 people and tested one smell. What would you want to change or add before you trusted the result?",
+        "Some people think smells in training could help workers learn safety skills. Others worry that strong smells could bother people with allergies or headaches. How could a designer be fair to both?",
+        "A digital twin copies a real object inside a computer. What else in your school or town could be useful to have a digital twin of, and why?",
+        "Design challenge: plan a learning app that uses one extra sense, such as touch, sound or smell. What would it teach, what output device would it use, and how would you test whether it helps?"
+      ],
+      "extras": [
+        {
+          "distractors": [
+            {
+              "code": "SET correct TO 1",
+              "indent": 2
+            }
+          ],
+          "explain": "The score starts at 0 before the loop and goes up by 1 inside the IF, so it counts every right move. 'SET correct TO 1' is tempting because it looks like scoring a point, but it would reset the score to 1 each time instead of adding to it.",
+          "lines": [
+            {
+              "code": "SET correct TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT 5 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE move FROM KEYBOARD",
+              "indent": 1
+            },
+            {
+              "code": "IF move = \"right\" THEN",
+              "indent": 1
+            },
+            {
+              "code": "SET correct TO correct + 1",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Correct moves: \" & correct TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "Put the lines in order so the program checks 5 cube moves, adds 1 to the score each time a move is \"right\", then shows the score. One line doesn't belong.",
+          "tests": [
+            {
+              "expect": [
+                "Correct moves: 4"
+              ],
+              "inputs": [
+                "right",
+                "wrong",
+                "right",
+                "right",
+                "right"
+              ]
+            },
+            {
+              "expect": [
+                "Correct moves: 1"
+              ],
+              "inputs": [
+                "wrong",
+                "wrong",
+                "right",
+                "wrong",
+                "wrong"
+              ]
+            }
+          ],
+          "title": "Count the correct moves",
+          "type": "parsons",
+          "why": "The headset gave feedback on every move, and a program can count how many moves were correct using a loop with selection inside it."
+        },
+        {
+          "answer": 1,
+          "explain": "At 40 minutes the condition 40 < 45 is still true, so the loop runs once more, giving 5 puffs and 50 minutes. '4 puffs after 40 minutes' is tempting if you stop as soon as you get near 45, but the check happens before each repeat.",
+          "lines": [
+            {
+              "code": "SET minutes TO 0",
+              "indent": 0
+            },
+            {
+              "code": "SET puffs TO 0",
+              "indent": 0
+            },
+            {
+              "code": "WHILE minutes < 45 DO",
+              "indent": 0
+            },
+            {
+              "code": "SET minutes TO minutes + 10",
+              "indent": 1
+            },
+            {
+              "code": "SET puffs TO puffs + 1",
+              "indent": 1
+            },
+            {
+              "code": "END WHILE",
+              "indent": 0
+            },
+            {
+              "code": "SEND puffs & \" puffs after \" & minutes & \" minutes\" TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "options": [
+            "4 puffs after 40 minutes",
+            "5 puffs after 50 minutes",
+            "4 puffs after 45 minutes",
+            "5 puffs after 45 minutes"
+          ],
+          "question": "What is displayed?",
+          "strand": "Understanding the world through computational thinking",
+          "task": "Imagine a diffuser that releases one puff of scent every 10 minutes while a 45-minute lesson is running. Trace the program. What does it display?",
+          "title": "How many puffs?",
+          "trace": {
+            "cols": [
+              "Step",
+              "minutes",
+              "puffs"
+            ],
+            "rows": [
+              [
+                "Start",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "10",
+                "1"
+              ],
+              [
+                "2",
+                "20",
+                "2"
+              ],
+              [
+                "3",
+                "30",
+                "3"
+              ],
+              [
+                "4",
+                "40",
+                "4"
+              ],
+              [
+                "5",
+                "50",
+                "5"
+              ],
+              [
+                "Check",
+                "50",
+                "5"
+              ]
+            ]
+          },
+          "type": "predict",
+          "why": "A computer-controlled diffuser has to release scent at the right times, which is a loop that repeats while a condition is true."
+        },
+        {
+          "explain": "The groups must be set up before training, and the test happens the day after training, before the results are compared. It is tempting to put 'compare the results' after training, but there is nothing fair to compare until everyone has done the test the next day.",
+          "steps": [
+            "Choose volunteers who have never solved the puzzle cube",
+            "Split the volunteers into four groups",
+            "Train each person with the headset, with or without rosemary in the room",
+            "The next day, each person tries the real cube without the headset",
+            "Compare the results of the four groups"
+          ],
+          "strand": "Understanding the world through computational thinking",
+          "task": "Put the steps of the scientists' experiment in the right order.",
+          "title": "Steps of the experiment",
+          "type": "order",
+          "why": "A fair experiment follows a careful sequence of steps, just like an algorithm."
+        }
+      ],
+      "headline": "Could a smell help you remember a headset lesson?",
+      "id": "2026-12-01-rosemary-headset-memory",
+      "illustration": "data",
+      "imageAlt": "Illustration of a mixed-reality headset on a stand next to a floating puzzle cube with coloured squares. On the right, a scent diffuser gives off curling wisps beside a sprig of rosemary, with small sparkles above the cube.",
+      "keywords": [
+        {
+          "meaning": "Technology that places computer-made images into your view of the real world, so you can see both at once.",
+          "term": "Mixed reality"
+        },
+        {
+          "meaning": "A virtual copy of a real object that changes when the real object changes.",
+          "term": "Digital twin"
+        },
+        {
+          "meaning": "A device that gives information or effects out of a computer, such as a screen, a speaker or a scent diffuser.",
+          "term": "Output device"
+        },
+        {
+          "meaning": "A group in an experiment that does not get the change being tested, so the results can be compared fairly.",
+          "term": "Control group"
+        }
+      ],
+      "newsDate": "17 November 2026",
+      "quiz": [
+        {
+          "answer": 2,
+          "explain": "Volunteers learned to solve a puzzle cube, using a digital twin shown in the headset. A robot kit might be tempting because headsets are used for building skills, but this study used a cube.",
+          "options": [
+            "Fly a drone around a virtual room",
+            "Type faster on a virtual keyboard",
+            "Solve a colourful puzzle cube",
+            "Build a small robot from a kit"
+          ],
+          "q": "What did the volunteers in the study learn to do with the headset?",
+          "strand": "The news"
+        },
+        {
+          "answer": 0,
+          "explain": "The best results came when the smell matched on the training day and the test day. 'Only on the training day' is tempting because people felt more motivated then, but losing the smell the next day did not help them remember.",
+          "options": [
+            "When it was there on both days",
+            "Only on the training day",
+            "Only on the test day",
+            "When there was no smell at all"
+          ],
+          "q": "When was the rosemary smell linked to the best results?",
+          "strand": "The news"
+        },
+        {
+          "answer": 3,
+          "explain": "The diffuser gives something out into the world, so it is an output device, like a speaker. Input is tempting because we take in the smell with our noses, but from the computer system's point of view the smell is going out.",
+          "options": [
+            "An input device",
+            "A storage device",
+            "A processing device",
+            "An output device"
+          ],
+          "q": "In this experiment, what is the scent diffuser releasing rosemary into the room?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 1,
+          "explain": "A group without the change is a control group, so the scientists can see whether the smell made a difference. 'So more people could take part' is tempting, but the group was there to make the test fair, not bigger.",
+          "options": [
+            "To make the room easier to clean",
+            "To compare it with the groups that did",
+            "So more people could take part",
+            "To check the headset batteries lasted"
+          ],
+          "q": "Why did the scientists include a group that had no rosemary smell?",
+          "strand": "Designing, building and testing computing solutions"
+        },
+        {
+          "answer": 2,
+          "explain": "A digital twin is a virtual copy that stays in step with the real object. A photo is tempting because it shows the cube, but a photo does not change when the cube is turned.",
+          "options": [
+            "A second real cube kept as a spare",
+            "A photo of the cube taken at the start",
+            "A virtual copy that changes when the real cube changes",
+            "A video of an expert solving a different cube"
+          ],
+          "q": "The headset showed a digital twin of the cube. What is a digital twin?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 0,
+          "explain": "48 = 32 + 16, so the 32 and 16 columns are 1: 00110000. 01100000 is tempting if you put the 1s one column too far left, but that is 64 + 32 = 96.",
+          "options": [
+            "00110000",
+            "00110100",
+            "00011000",
+            "01100000"
+          ],
+          "q": "Challenge: The study had 48 volunteers. What is 48 as an 8-bit binary number?",
+          "strand": "Understanding and analysing computing technology"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Rosemary scent helps people remember a skill learned in mixed reality (University of Bologna release, EurekAlert!)",
+          "url": "https://www.eurekalert.org/news-releases/1152311"
+        },
+        {
+          "title": "Rosemary as a 'scent bookmark' for the brain: how smell helps us remember more (StudyFinds)",
+          "url": "https://studyfinds.com/rosemary-scent-bookmark-brain-remember/"
+        }
+      ],
+      "standfirst": "Scientists in Italy taught people to solve a puzzle cube with a mixed-reality headset, and found that the smell of rosemary in the room seemed to help them remember.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><rect x=\"0\" y=\"292\" width=\"640\" height=\"68\" fill=\"var(--ill-2)\" opacity=\"0.5\"/><rect x=\"40\" y=\"280\" width=\"560\" height=\"14\" rx=\"4\" fill=\"var(--ink)\"/><rect x=\"70\" y=\"150\" width=\"170\" height=\"80\" rx=\"34\" fill=\"var(--ink)\"/><rect x=\"84\" y=\"164\" width=\"66\" height=\"52\" rx=\"22\" fill=\"var(--accent)\"/><rect x=\"160\" y=\"164\" width=\"66\" height=\"52\" rx=\"22\" fill=\"var(--accent)\"/><path d=\"M70 190 Q40 150 90 128 L220 128 Q270 150 240 190\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"10\"/><rect x=\"148\" y=\"232\" width=\"14\" height=\"48\" fill=\"var(--ink)\"/><polygon points=\"330,90.0 356,103.0 330,116.0 304,103.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"304,103.0 330,116.0 304,129.0 278,116.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"278,116.0 304,129.0 278,142.0 252,129.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"356,103.0 382,116.0 356,129.0 330,116.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"330,116.0 356,129.0 330,142.0 304,129.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"304,129.0 330,142.0 304,155.0 278,142.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"382,116.0 408,129.0 382,142.0 356,129.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"356,129.0 382,142.0 356,155.0 330,142.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"330,142.0 356,155.0 330,168.0 304,155.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"252,129.0 278,142.0 278,168.0 252,155.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"330,168.0 356,155.0 356,181.0 330,194.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"252,155.0 278,168.0 278,194.0 252,181.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"330,194.0 356,181.0 356,207.0 330,220.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"252,181.0 278,194.0 278,220.0 252,207.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"330,220.0 356,207.0 356,233.0 330,246.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"278,142.0 304,155.0 304,181.0 278,168.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"356,155.0 382,142.0 382,168.0 356,181.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"278,168.0 304,181.0 304,207.0 278,194.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"356,181.0 382,168.0 382,194.0 356,207.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"278,194.0 304,207.0 304,233.0 278,220.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"356,207.0 382,194.0 382,220.0 356,233.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"304,155.0 330,168.0 330,194.0 304,181.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"382,142.0 408,129.0 408,155.0 382,168.0\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"304,181.0 330,194.0 330,220.0 304,207.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"382,168.0 408,155.0 408,181.0 382,194.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"304,207.0 330,220.0 330,246.0 304,233.0\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"382,194.0 408,181.0 408,207.0 382,220.0\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M240 175 L250 150\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-dasharray=\"8 6\"/><path d=\"M480 280 L500 210 L560 210 L580 280 Z\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><rect x=\"512\" y=\"196\" width=\"36\" height=\"16\" rx=\"5\" fill=\"var(--ink)\"/><circle cx=\"530\" cy=\"248\" r=\"8\" fill=\"var(--hot)\"/><path d=\"M516 192 q-14 -15.0 0 -30.0 q14 -15.0 0 -30.0\" fill=\"none\" stroke=\"var(--ill-2)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M530 192 q-14 -20.0 0 -40.0 q14 -20.0 0 -40.0\" fill=\"none\" stroke=\"var(--ill-2)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M544 192 q-14 -15.0 0 -30.0 q14 -15.0 0 -30.0\" fill=\"none\" stroke=\"var(--ill-2)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M430 278 Q440 230 470 200\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><ellipse cx=\"424.0\" cy=\"268\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(-30 424.0 268)\"/><ellipse cx=\"440.0\" cy=\"264\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(30 440.0 264)\"/><ellipse cx=\"430.5\" cy=\"256\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(-30 430.5 256)\"/><ellipse cx=\"446.5\" cy=\"252\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(30 446.5 252)\"/><ellipse cx=\"437.0\" cy=\"244\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(-30 437.0 244)\"/><ellipse cx=\"453.0\" cy=\"240\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(30 453.0 240)\"/><ellipse cx=\"443.5\" cy=\"232\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(-30 443.5 232)\"/><ellipse cx=\"459.5\" cy=\"228\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(30 459.5 228)\"/><ellipse cx=\"450.0\" cy=\"220\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(-30 450.0 220)\"/><ellipse cx=\"466.0\" cy=\"216\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(30 466.0 216)\"/><ellipse cx=\"456.5\" cy=\"208\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(-30 456.5 208)\"/><ellipse cx=\"472.5\" cy=\"204\" rx=\"9\" ry=\"3\" fill=\"var(--accent)\" transform=\"rotate(30 472.5 204)\"/><path d=\"M300 30 L303 37 L310 40 L303 43 L300 50 L297 43 L290 40 L297 37 Z\" fill=\"var(--hot)\"/><path d=\"M380 38 L383 45 L390 48 L383 51 L380 58 L377 51 L370 48 L377 45 Z\" fill=\"var(--hot)\"/><path d=\"M410 82 L413 89 L420 92 L413 95 L410 102 L407 95 L400 92 L407 89 Z\" fill=\"var(--hot)\"/></svg>",
+      "tags": [
+        "Hardware",
+        "Data",
+        "Input & output",
+        "Testing",
+        "Algorithms"
+      ],
+      "theme": "data",
+      "whyItMatters": "Most computers talk to us through screens and speakers, but scientists are testing whether smell could be another kind of output. The study is also a good example of a fair test: comparing groups to find out whether one change really makes a difference."
+    },
     {
       "body": [
         "Most games reach you through two senses: sight and hearing. Some controllers add a third by buzzing in your hands. Now an idea from Sony Interactive Entertainment, the company behind PlayStation, tries to add another feeling: wind.",
