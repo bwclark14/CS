@@ -1,6 +1,407 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "stories": [
+    {
+      "body": [
+        "Black Friday falls on Friday 27 November this year. Lots of shops cut their prices, and millions of people buy things online. Scammers know this too. This week the consumer group Which? warned shoppers about the tricks scammers use, and the UK's National Cyber Security Centre (NCSC) has shared advice to help people stay safe.",
+        "One trick is a fake shop website. It can look just like a real shop, with photos, a logo and amazing prices. But its web address is often slightly different from the real one, with a letter swapped or added. Anything you pay goes to the scammer, and the parcel never arrives.",
+        "Other tricks arrive as messages. A text might say a parcel is stuck and ask for a small fee. An email might promise a prize if you fill in a survey. Which? says some scam adverts on social media now use pictures made by AI, which makes them harder to spot. Many scam messages try to rush you, so you don't stop to think.",
+        "The experts' advice is simple. If a deal looks too good to be true, be suspicious. Don't click links in messages you weren't expecting. Instead, type the shop's address yourself or use its official app. Check reviews on sites you trust, and turn on 2-step verification so a stolen password alone isn't enough.",
+        "If something feels wrong, stop and tell an adult you trust. In the UK, scam texts can be forwarded for free to 7726, and fake shop websites can be reported to the NCSC so experts can check them."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "These are all part of buying something online. Delivery is a red herring too: fake delivery texts are a scam sign, but delivery itself is a normal part of shopping.",
+            "name": "Online shopping words",
+            "words": [
+              "Basket",
+              "Checkout",
+              "Receipt",
+              "Delivery"
+            ]
+          },
+          {
+            "explain": "Rushing you, a strange web address, prices too good to be true and surprise prizes are all clues that something might be a scam.",
+            "name": "Warning signs of a scam",
+            "words": [
+              "Hurry",
+              "Odd address",
+              "Huge discount",
+              "Prize offer"
+            ]
+          },
+          {
+            "explain": "These are all ways a computer can check it really is you before letting you into an account.",
+            "name": "Ways to prove who you are",
+            "words": [
+              "Password",
+              "Passkey",
+              "PIN",
+              "Face scan"
+            ]
+          },
+          {
+            "explain": "Black Friday, blackboard, blackbird and black hole. Friday is the red herring: it looks like a shopping word because of Black Friday sales.",
+            "name": "Words that come after 'Black'",
+            "words": [
+              "Friday",
+              "Board",
+              "Bird",
+              "Hole"
+            ]
+          }
+        ],
+        "title": "Shop safe online"
+      },
+      "date": "2026-12-02",
+      "discussion": [
+        "Why do you think scammers are especially busy around big sales like Black Friday?",
+        "A text says your parcel is stuck and you need to pay £1 to get it. What would you do, and why?",
+        "Some people think social media sites should check every advert before it appears. Others say there are far too many adverts to check them all. What do you think?",
+        "Scam adverts can now use pictures made by AI. How might that change the way we decide whether to trust what we see online?",
+        "Design challenge: Plan a 'deal checker' app. What inputs would it ask for, what decisions would it make, and what would it show the user?"
+      ],
+      "extras": [
+        {
+          "answer": 1,
+          "explain": "30 is less than 40 (half of 80), so the score goes up by 2. The advert rushes you, so it goes up by 1 more, making 3. 'Score: 2' is tempting if you stop after the first IF and forget the second check.",
+          "inputs": [
+            30,
+            "yes"
+          ],
+          "lines": [
+            {
+              "code": "SET score TO 0",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE price FROM KEYBOARD",
+              "indent": 0
+            },
+            {
+              "code": "IF price < 40 THEN",
+              "indent": 0
+            },
+            {
+              "code": "SET score TO score + 2",
+              "indent": 1
+            },
+            {
+              "code": "END IF",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE rushed FROM KEYBOARD",
+              "indent": 0
+            },
+            {
+              "code": "IF rushed = \"yes\" THEN",
+              "indent": 0
+            },
+            {
+              "code": "SET score TO score + 1",
+              "indent": 1
+            },
+            {
+              "code": "END IF",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Score: \" & score TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "options": [
+            "Score: 2",
+            "Score: 3",
+            "Score: 1",
+            "Score: 0"
+          ],
+          "question": "What is the final score the program displays?",
+          "strand": "Understanding the world through computational thinking",
+          "task": "This program gives a deal warning points. The normal price is 80, so a price under 40 is less than half. It receives the sale price (30) and whether the advert rushes you (\"yes\").",
+          "title": "How risky is this deal?",
+          "trace": {
+            "cols": [
+              "Step",
+              "price",
+              "rushed",
+              "score"
+            ],
+            "rows": [
+              [
+                "SET score TO 0",
+                "",
+                "",
+                "0"
+              ],
+              [
+                "RECEIVE price",
+                "30",
+                "",
+                "0"
+              ],
+              [
+                "30 < 40? Yes: add 2",
+                "30",
+                "",
+                "2"
+              ],
+              [
+                "RECEIVE rushed",
+                "30",
+                "yes",
+                "2"
+              ],
+              [
+                "rushed = yes? Yes: add 1",
+                "30",
+                "yes",
+                "3"
+              ],
+              [
+                "SEND Score: 3",
+                "30",
+                "yes",
+                "3"
+              ]
+            ]
+          },
+          "type": "predict",
+          "why": "Experts say a price that seems too good to be true and a message that rushes you are both warning signs, so this program adds up warning points."
+        },
+        {
+          "blanks": [
+            {
+              "answer": 1,
+              "options": [
+                "=",
+                "<>",
+                "<",
+                ">"
+              ]
+            },
+            {
+              "answer": 2,
+              "options": [
+                "-",
+                "*",
+                "+",
+                "/"
+              ]
+            }
+          ],
+          "explain": "The warning should happen when the address is NOT the same as the real one, so the first gap is <> (not equal), and each warning adds 1 to the count, so the second gap is +. '=' is the most tempting wrong choice, but it would warn about the real shop and let the fakes through.",
+          "lines": [
+            {
+              "code": "SET real TO \"toyshop.co.uk\"",
+              "indent": 0
+            },
+            {
+              "code": "SET warnings TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT 3 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE address FROM KEYBOARD",
+              "indent": 1
+            },
+            {
+              "code": "IF address {0} real THEN",
+              "indent": 1
+            },
+            {
+              "code": "SET warnings TO warnings {1} 1",
+              "indent": 2
+            },
+            {
+              "code": "SEND \"Warning: \" & address TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Warnings: \" & warnings TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "This program checks 3 web addresses against the real shop, 'toyshop.co.uk'. It should warn about each one that is different and count the warnings. Testing with toyshop.co.uk, toyshqp.co.uk and toy-shop.co.uk should give 2 warnings. Fill the gaps.",
+          "tests": [
+            {
+              "expect": [
+                "Warning: toyshqp.co.uk",
+                "Warning: toy-shop.co.uk",
+                "Warnings: 2"
+              ],
+              "inputs": [
+                "toyshop.co.uk",
+                "toyshqp.co.uk",
+                "toy-shop.co.uk"
+              ]
+            },
+            {
+              "expect": [
+                "Warning: toyshops.co.uk",
+                "Warnings: 1"
+              ],
+              "inputs": [
+                "toyshop.co.uk",
+                "toyshop.co.uk",
+                "toyshops.co.uk"
+              ]
+            }
+          ],
+          "title": "Spot the lookalike address",
+          "type": "complete",
+          "why": "Fake shop websites use web addresses that are nearly, but not exactly, the same as the real shop's, so a program can compare them."
+        },
+        {
+          "explain": "First you stop, so you don't click in a rush, then get help from an adult and check using a route you know is real. Only then do you report and delete it. Deleting it straight away is tempting, but forwarding it to 7726 first helps stop the scam reaching other people.",
+          "steps": [
+            "Stop and don't click the link",
+            "Tell an adult you trust",
+            "Open the delivery firm's official app or website yourself",
+            "Check whether there really is a parcel",
+            "If the text was fake, forward it to 7726",
+            "Delete the text"
+          ],
+          "strand": "Cyber resilience and internet safety",
+          "task": "You get a text saying a parcel is stuck and you must pay a small fee using a link. Put these steps in the safest order.",
+          "title": "A text says your parcel is stuck",
+          "type": "order",
+          "why": "The story explains that fake delivery texts are a common Black Friday trick, and staying safe means following steps in the right order."
+        }
+      ],
+      "headline": "Black Friday deals bring a rush of shopping scams",
+      "id": "2026-12-02-black-friday-scams",
+      "illustration": "cyber",
+      "imageAlt": "Illustration of a laptop showing an online shop page with a picture, a bright price tag and a buy button. A fishing hook on a line dangles down over the price tag, a large magnifying glass with a question mark checks the page from the side, and a shopping bag sits nearby.",
+      "keywords": [
+        {
+          "meaning": "A trick to get someone's money or personal details by pretending to be something trustworthy.",
+          "term": "Scam"
+        },
+        {
+          "meaning": "Fake messages, such as emails or texts, designed to get you to click a link or give away information.",
+          "term": "Phishing"
+        },
+        {
+          "meaning": "The name you type to visit a website, such as a shop's address. Fake sites often use one that is nearly the same.",
+          "term": "Web address"
+        },
+        {
+          "meaning": "An extra check when you log in, such as a code sent to a phone, so a password on its own isn't enough.",
+          "term": "2-step verification"
+        }
+      ],
+      "newsDate": "23 November 2026",
+      "quiz": [
+        {
+          "answer": 0,
+          "explain": "Fake shops copy the look of real ones, but their web address usually has a letter swapped or added. The photos are tempting, but scammers often copy real shops' pictures, so they can look perfect.",
+          "options": [
+            "The web address",
+            "The colour of the buttons",
+            "The size of the photos",
+            "The opening hours"
+          ],
+          "q": "What is often slightly wrong on a fake shop website?",
+          "strand": "The news"
+        },
+        {
+          "answer": 1,
+          "explain": "Fake delivery texts often ask for a small fee so it doesn't seem like a big risk. Turning on 2-step verification is good advice from the story, but it's what experts say to do, not what a scam text asks.",
+          "options": [
+            "Reply with your favourite shop",
+            "Pay a small fee to get the parcel",
+            "Turn on 2-step verification",
+            "Leave a review of the shop"
+          ],
+          "q": "According to the story, what might a scam text about a parcel ask you to do?",
+          "strand": "The news"
+        },
+        {
+          "answer": 2,
+          "explain": "Even if a scammer steals your password, they also need the second check, such as a code sent to your phone. A longer password helps too, but 2-step verification works by adding a separate check, not by changing the password.",
+          "options": [
+            "It makes your password twice as long",
+            "It hides the account from scammers",
+            "It needs a second check, not just the password",
+            "It changes your password every day"
+          ],
+          "q": "Why does 2-step verification make an account safer?",
+          "strand": "Cyber resilience and internet safety"
+        },
+        {
+          "answer": 3,
+          "explain": "Going to the official app or website yourself means you never use the scammer's link. Clicking but not typing details sounds careful, but the link itself could take you to a harmful page, so it's best not to click at all.",
+          "options": [
+            "Click the link but don't type your card details",
+            "Reply to the text asking if it's real",
+            "Forward it to your friends to warn them",
+            "Check the delivery firm's official app or website yourself"
+          ],
+          "q": "A text says your parcel is stuck and gives a link. What is the safest thing to do?",
+          "strand": "Cyber resilience and internet safety"
+        },
+        {
+          "answer": 1,
+          "explain": "The program makes a decision with IF, choosing whether to show the warning, so it uses selection. Repetition is tempting because programs often use loops, but nothing here is repeated.",
+          "options": [
+            "Repetition",
+            "Selection",
+            "Output only",
+            "Sequence only"
+          ],
+          "q": "A deal checker program shows 'Be careful!' only if the price is less than half the normal price. Which programming idea is this?",
+          "strand": "Understanding the world through computational thinking"
+        },
+        {
+          "answer": 1,
+          "explain": "t, o, y, s, h match (positions 1 to 5), then q does not match o at position 6, so it stops there. Position 5 is a common slip from counting the last matching letter instead of the first different one.",
+          "options": [
+            "Position 5",
+            "Position 6",
+            "Position 7",
+            "Position 13"
+          ],
+          "q": "Challenge: A checker compares a web address letter by letter with the real one, 'toyshop.co.uk', and stops at the first difference. Checking 'toyshqp.co.uk', at which letter position does it stop?",
+          "strand": "Understanding the world through computational thinking"
+        }
+      ],
+      "sources": [
+        {
+          "title": "4 ways scammers exploit Black Friday (Which?)",
+          "url": "https://www.which.co.uk/news/article/4-ways-scammers-exploit-black-friday-aUHKJ2q1vxk0"
+        },
+        {
+          "title": "Stay alert to holiday shopping cyber scams (National Cyber Security Centre)",
+          "url": "https://www.ncsc.gov.uk/news/stay-alert-to-holiday-shopping-cyber-scams"
+        }
+      ],
+      "standfirst": "Today is Black Friday, one of the busiest online shopping days of the year. Experts are warning families about fake shops and tricky messages, and sharing simple ways to stay safe.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\">\n<rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/>\n<rect x=\"150\" y=\"80\" width=\"300\" height=\"190\" rx=\"12\" fill=\"var(--ink)\"/>\n<rect x=\"164\" y=\"94\" width=\"272\" height=\"162\" rx=\"4\" fill=\"var(--card)\"/>\n<path d=\"M110 272 L490 272 L520 300 L80 300 Z\" fill=\"var(--ink)\"/>\n<rect x=\"270\" y=\"280\" width=\"60\" height=\"8\" rx=\"4\" fill=\"var(--ill-2)\"/>\n<rect x=\"174\" y=\"102\" width=\"252\" height=\"20\" rx=\"10\" fill=\"var(--ill-2)\"/>\n<circle cx=\"186\" cy=\"112\" r=\"5\" fill=\"var(--hot)\"/>\n<rect x=\"198\" y=\"108\" width=\"140\" height=\"8\" rx=\"4\" fill=\"var(--card)\"/>\n<rect x=\"180\" y=\"134\" width=\"90\" height=\"70\" rx=\"6\" fill=\"var(--accent)\"/>\n<path d=\"M200 190 L225 150 L250 190 Z\" fill=\"var(--card)\"/>\n<rect x=\"282\" y=\"138\" width=\"130\" height=\"10\" rx=\"5\" fill=\"var(--ink)\"/>\n<rect x=\"282\" y=\"156\" width=\"100\" height=\"8\" rx=\"4\" fill=\"var(--ill-2)\"/>\n<path d=\"M282 176 L352 176 L368 190 L352 204 L282 204 Z\" fill=\"var(--hot)\"/>\n<circle cx=\"358\" cy=\"190\" r=\"4\" fill=\"var(--card)\"/>\n<rect x=\"180\" y=\"216\" width=\"232\" height=\"28\" rx=\"14\" fill=\"var(--accent)\"/>\n<line x1=\"330\" y1=\"0\" x2=\"330\" y2=\"160\" stroke=\"var(--ink)\" stroke-width=\"3\"/>\n<path d=\"M330 160 L330 186 Q330 206 312 206 Q296 206 296 192\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n<path d=\"M296 192 L288 200 L300 202 Z\" fill=\"var(--ink)\"/>\n<circle cx=\"520\" cy=\"130\" r=\"46\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"12\"/>\n<circle cx=\"520\" cy=\"130\" r=\"40\" fill=\"var(--card)\" opacity=\"0.6\"/>\n<line x1=\"553\" y1=\"163\" x2=\"600\" y2=\"210\" stroke=\"var(--ink)\" stroke-width=\"16\" stroke-linecap=\"round\"/>\n<text x=\"520\" y=\"142\" font-size=\"34\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"var(--hot)\">?</text>\n<path d=\"M40 210 L110 210 L102 300 L48 300 Z\" fill=\"var(--hot)\"/>\n<path d=\"M58 210 Q58 180 75 180 Q92 180 92 210\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"6\"/>\n<rect x=\"56\" y=\"240\" width=\"38\" height=\"20\" rx=\"4\" fill=\"var(--card)\"/>\n<circle cx=\"560\" cy=\"290\" r=\"20\" fill=\"var(--accent)\"/>\n<path d=\"M550 290 L558 298 L572 282\" fill=\"none\" stroke=\"var(--card)\" stroke-width=\"5\"/>\n<circle cx=\"600\" cy=\"40\" r=\"6\" fill=\"var(--ill-2)\"/><circle cx=\"40\" cy=\"60\" r=\"8\" fill=\"var(--ill-2)\"/><circle cx=\"90\" cy=\"130\" r=\"5\" fill=\"var(--accent)\"/>\n</svg>",
+      "tags": [
+        "Online safety",
+        "Cyber security",
+        "Internet",
+        "Selection",
+        "Algorithms"
+      ],
+      "theme": "cyber",
+      "whyItMatters": "Scammers rely on people rushing and not checking details. Knowing how web addresses work and spotting warning signs are real computing skills that protect you and your family, on Black Friday and every other day."
+    },
     {
       "body": [
         "Mixed-reality headsets can show computer images on top of the real world around you. They are used to train people in skills like fixing machines. But most of them only use two of our senses: sight and hearing.",
