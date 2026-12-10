@@ -1,6 +1,436 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "stories": [
+  {
+   "body": [
+    "Imagine playing a game with no controller at all. In a study at Yale University in the USA, adult volunteers moved a character around a simple digital arena using only their brain activity. Nobody had surgery and nothing was put inside their heads.",
+    "Instead, each person lay inside a brain scanner called an fMRI machine. It took a new picture of their brain activity every 2 seconds. A computer turned each picture into a direction, and the character on the screen moved that way.",
+    "First, each player steered with an ordinary joystick while the scanner recorded their brain. An algorithm called T-PHATE then mapped the shape of that person's usual brain patterns. In three more sessions, players used thought alone, with a different way of linking patterns to moves each time.",
+    "When the moves were linked to patterns the brain already makes, people learned to steer in under an hour. When the moves were linked to patterns the brain does not normally make, people could not learn in the same time. Older systems needed up to 10 long sessions, and about a third of users never learned them at all.",
+    "The study was first published in June in the journal Nature Neuroscience and was reported again this week. It is early research. fMRI scanners are huge and expensive, so this is not something you could do at home. The scientists hope the idea could one day help build better brain-computer interfaces, including for people who find it hard to move or speak."
+   ],
+   "connections": {
+    "groups": [
+     {
+      "explain": "Players use all of these to send instructions into a game.",
+      "name": "Ways to control a game",
+      "words": [
+       "Joystick",
+       "Gamepad",
+       "Keyboard",
+       "Mouse"
+      ]
+     },
+     {
+      "explain": "These all send information out of a computer for people to see or hear.",
+      "name": "Output devices",
+      "words": [
+       "Screen",
+       "Speaker",
+       "Printer",
+       "Headphones"
+      ]
+     },
+     {
+      "explain": "An algorithm uses data and training to find patterns and build a model. Training is a red herring, because 'brain training' is a phrase, but the Brain group is already full.",
+      "name": "Machine learning words",
+      "words": [
+       "Pattern",
+       "Model",
+       "Training",
+       "Data"
+      ]
+     },
+     {
+      "explain": "Brainstorm, brainwave, brainteaser and brainbox. Training seems to fit here too, but none of these four words belongs with the machine learning group.",
+      "name": "Words that follow 'Brain'",
+      "words": [
+       "Storm",
+       "Wave",
+       "Teaser",
+       "Box"
+      ]
+     }
+    ],
+    "title": "Mind and Machine"
+   },
+   "date": "2026-12-10",
+   "discussion": [
+    "Why do you think people learned faster when the game used brain patterns they already had?",
+    "The scanner only gave a new picture every 2 seconds. How would that delay change the way you play a game? What kind of game would still work well?",
+    "Design challenge: you are making a game for a player who can only give two signals, such as 'yes' and 'no'. How could they still move a character around a maze?",
+    "Brain-controlled technology could help people who cannot move. What rules do you think should protect people's brain data and keep it private?",
+    "Would you want to play games with your mind one day, or do you prefer a controller? Explain your reasons."
+   ],
+   "extras": [
+    {
+     "answer": 2,
+     "bug": 7,
+     "explain": "The ELSE part should move the character left, so it must take 1 away: SET x TO x - 1. 'SET x TO x - 2' is tempting because it does move left, but each scan should only move one square, so 70, 30, 30 would give -3.",
+     "fixes": [
+      "SET x TO 0",
+      "SET x TO x - 2",
+      "SET x TO x - 1",
+      "SET x TO x * 1"
+     ],
+     "lines": [
+      {
+       "code": "SET x TO 0",
+       "indent": 0
+      },
+      {
+       "code": "REPEAT 3 TIMES",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE signal FROM SENSOR",
+       "indent": 1
+      },
+      {
+       "code": "IF signal > 50 THEN",
+       "indent": 1
+      },
+      {
+       "code": "SET x TO x + 1",
+       "indent": 2
+      },
+      {
+       "code": "SEND \"Right\" TO DISPLAY",
+       "indent": 2
+      },
+      {
+       "code": "ELSE",
+       "indent": 1
+      },
+      {
+       "code": "SET x TO x + 1",
+       "indent": 2
+      },
+      {
+       "code": "SEND \"Left\" TO DISPLAY",
+       "indent": 2
+      },
+      {
+       "code": "END IF",
+       "indent": 1
+      },
+      {
+       "code": "END REPEAT",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Position: \" & x TO DISPLAY",
+       "indent": 0
+      }
+     ],
+     "strand": "Designing, building and testing computing solutions",
+     "task": "This program reads 3 scan signals. The character should move right (add 1) when the signal is over 50 and left (take 1) otherwise. Testing with 70, 30, 30 should show 'Position: -1' but it shows 'Position: 3'. Find the faulty line and choose the fix.",
+     "tests": [
+      {
+       "expect": [
+        "Right",
+        "Left",
+        "Left",
+        "Position: -1"
+       ],
+       "inputs": [
+        70,
+        30,
+        30
+       ]
+      },
+      {
+       "expect": [
+        "Right",
+        "Right",
+        "Left",
+        "Position: 1"
+       ],
+       "inputs": [
+        80,
+        80,
+        20
+       ]
+      }
+     ],
+     "title": "The character only goes right",
+     "type": "bug",
+     "why": "The game turns each brain scan into a left or right move, and a mistake in that mapping would make the character go the wrong way."
+    },
+    {
+     "blanks": [
+      {
+       "answer": 0,
+       "options": [
+        "=",
+        "<>",
+        "<",
+        ">"
+       ]
+      },
+      {
+       "answer": 1,
+       "options": [
+        "-",
+        "+",
+        "*",
+        "/"
+       ]
+      },
+      {
+       "answer": 3,
+       "options": [
+        "=",
+        "<",
+        "<>",
+        ">="
+       ]
+      }
+     ],
+     "explain": "A move counts when it is equal (=) to the target, each match adds (+) 1, and the player passes when correct is greater than or equal to (>=) 3. '=' is tempting in the last gap because 3 is in the task, but then a perfect score of 4 would be told to keep practising.",
+     "lines": [
+      {
+       "code": "SET correct TO 0",
+       "indent": 0
+      },
+      {
+       "code": "REPEAT 4 TIMES",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE target FROM KEYBOARD",
+       "indent": 1
+      },
+      {
+       "code": "RECEIVE move FROM SENSOR",
+       "indent": 1
+      },
+      {
+       "code": "IF move {0} target THEN",
+       "indent": 1
+      },
+      {
+       "code": "SET correct TO correct {1} 1",
+       "indent": 2
+      },
+      {
+       "code": "END IF",
+       "indent": 1
+      },
+      {
+       "code": "END REPEAT",
+       "indent": 0
+      },
+      {
+       "code": "IF correct {2} 3 THEN",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Mapping learned\" TO DISPLAY",
+       "indent": 1
+      },
+      {
+       "code": "ELSE",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Keep practising\" TO DISPLAY",
+       "indent": 1
+      },
+      {
+       "code": "END IF",
+       "indent": 0
+      }
+     ],
+     "strand": "Designing, building and testing computing solutions",
+     "task": "In a practice round of 4 moves, the program receives the target direction and the direction the player's brain signal gave. It counts the matches. A player who gets at least 3 out of 4 should see 'Mapping learned'. Fill the gaps.",
+     "tests": [
+      {
+       "expect": [
+        "Mapping learned"
+       ],
+       "inputs": [
+        "left",
+        "left",
+        "right",
+        "right",
+        "up",
+        "up",
+        "down",
+        "down"
+       ]
+      },
+      {
+       "expect": [
+        "Mapping learned"
+       ],
+       "inputs": [
+        "left",
+        "left",
+        "right",
+        "right",
+        "up",
+        "up",
+        "down",
+        "up"
+       ]
+      },
+      {
+       "expect": [
+        "Keep practising"
+       ],
+       "inputs": [
+        "left",
+        "left",
+        "right",
+        "up",
+        "up",
+        "down",
+        "down",
+        "right"
+       ]
+      }
+     ],
+     "title": "Has the player learned it?",
+     "type": "complete",
+     "why": "In the study each player first practised, and the computer needed to check whether their brain moves matched the moves they were aiming for."
+    },
+    {
+     "explain": "The computer must learn each player's patterns before it can decode them, so the joystick session and the mapping come first; then the scan, decode, move and adjust loop runs. Putting the new scan first is tempting, but without the mapping the computer would not know what the pattern means.",
+     "steps": [
+      "The player steers with a joystick while the scanner records their brain",
+      "The algorithm maps the shape of that player's usual brain patterns",
+      "The scanner takes a new picture of brain activity",
+      "The computer turns the pattern into a direction",
+      "The character moves on the screen",
+      "The player sees the move and adjusts their thinking"
+     ],
+     "strand": "Understanding the world through computational thinking",
+     "task": "Put these steps in the order the Yale system used them. The last four steps then repeat every 2 seconds.",
+     "title": "From thought to movement",
+     "type": "order",
+     "why": "The story describes a process that runs in a repeating loop, every 2 seconds, after a set-up stage."
+    }
+   ],
+   "headline": "Volunteers steer a game character using only their brains",
+   "id": "2026-12-10-brain-steers-game",
+   "illustration": "games",
+   "imageAlt": "Illustration of a large ring-shaped brain scanner with a bed passing through it and a brain shape in the middle. Wavy signal lines lead to a screen showing a grid-shaped game arena, where a round character moves along an arrow. A small clock marked 2s sits below, with a looping arrow beside it.",
+   "keywords": [
+    {
+     "meaning": "A system that lets brain activity control a computer directly, without hands or a controller.",
+     "term": "Brain-computer interface"
+    },
+    {
+     "meaning": "A large hospital-style machine that measures which parts of the brain are busy, without any surgery.",
+     "term": "fMRI scanner"
+    },
+    {
+     "meaning": "A repeating cycle where a system senses something, acts, checks the result and adjusts.",
+     "term": "Feedback loop"
+    },
+    {
+     "meaning": "A rule that links one thing to another, such as a brain pattern to a move in a game.",
+     "term": "Mapping"
+    }
+   ],
+   "newsDate": "2 December 2026",
+   "quiz": [
+    {
+     "answer": 1,
+     "explain": "An fMRI scanner measured their brain activity from outside, with no surgery. The joystick is tempting because players did use one, but only in the first session to record their brain patterns.",
+     "options": [
+      "A small chip was placed inside their heads",
+      "An fMRI scanner read their brain activity",
+      "They pressed a joystick with very small movements",
+      "A camera followed where their eyes were looking"
+     ],
+     "q": "How did players steer the game character during the thought-only sessions?",
+     "strand": "The news"
+    },
+    {
+     "answer": 2,
+     "explain": "People could not learn the mapping that used patterns their brain does not usually make. The joystick-session patterns are tempting, but those were the natural patterns that people learned quickly.",
+     "options": [
+      "Moves linked to patterns their brain already makes",
+      "Moves linked to patterns from their joystick session",
+      "Moves linked to patterns their brain does not normally make",
+      "Moves linked to their most common brain patterns"
+     ],
+     "q": "Which kind of mapping did people struggle to learn in the time given?",
+     "strand": "The news"
+    },
+    {
+     "answer": 3,
+     "explain": "A joystick sends information into the computer, so it is an input. A monitor is the most tempting wrong answer because you use it all the time while playing, but it shows information out, so it is an output.",
+     "options": [
+      "Monitor",
+      "Speaker",
+      "Printer",
+      "Joystick"
+     ],
+     "q": "In a normal game, which of these is an input device?",
+     "strand": "Understanding and analysing computing technology"
+    },
+    {
+     "answer": 1,
+     "explain": "One minute is 60 seconds, and 60 divided by 2 is 30. 120 is tempting if you multiply by 2 instead of dividing.",
+     "options": [
+      "20",
+      "30",
+      "60",
+      "120"
+     ],
+     "q": "The scanner sends a new brain picture every 2 seconds. How many pictures does it send in one minute?",
+     "strand": "Understanding the world through computational thinking"
+    },
+    {
+     "answer": 0,
+     "explain": "The system keeps repeating the same steps and uses each result to adjust the next one, which is a feedback loop. Selection is tempting because the computer does choose a direction, but selection is a single decision, not the whole repeating cycle.",
+     "options": [
+      "A feedback loop",
+      "A selection",
+      "A variable",
+      "A storage device"
+     ],
+     "q": "Scan, turn into a direction, move, look, adjust, then scan again. What is this repeating cycle called?",
+     "strand": "Understanding the world through computational thinking"
+    },
+    {
+     "answer": 1,
+     "explain": "Keeping the same people means the mapping is the main thing that changes, which makes it a fairer test. Letting players choose a favourite sounds friendly, but it would make the comparison less fair, not more.",
+     "options": [
+      "So the scanner could run faster each time",
+      "So the difference was caused by the mapping, not the player",
+      "So each player could choose their favourite mapping",
+      "So there would be less brain data to store"
+     ],
+     "q": "Challenge: The scientists compared three mappings, with each tested in its own session by the same people. Why test all three with the same people?",
+     "strand": "Designing, building and testing computing solutions"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Yale brain-computer interface for controlling video games with the mind (ScienceDaily)",
+     "url": "https://www.sciencedaily.com/releases/2026/11/261128193140.htm"
+    },
+    {
+     "title": "A brain-computer interface that works with, not against, the brain (Yale News)",
+     "url": "https://news.yale.edu/2026/06/09/brain-computer-interface-works-not-against-brain"
+    }
+   ],
+   "standfirst": "Scientists at Yale University let people move a video game character just by thinking. A clever algorithm learned the brain patterns each person already uses.",
+   "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><circle cx=\"170\" cy=\"190\" r=\"118\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"6\"/><circle cx=\"170\" cy=\"190\" r=\"62\" fill=\"var(--ill-bg)\" stroke=\"var(--ink)\" stroke-width=\"5\"/><rect x=\"40\" y=\"300\" width=\"260\" height=\"22\" rx=\"6\" fill=\"var(--ink)\"/><rect x=\"20\" y=\"210\" width=\"300\" height=\"20\" rx=\"8\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><ellipse cx=\"170\" cy=\"172\" rx=\"40\" ry=\"30\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M170 145 C160 160 180 172 170 198\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M140 168 Q150 158 160 168\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M180 178 Q190 168 200 178\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M300 120 q15 -25 30 0 t30 0 t30 0\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M300 150 q15 -25 30 0 t30 0 t30 0\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"410\" y=\"60\" width=\"200\" height=\"160\" rx=\"12\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"6\"/><rect x=\"425\" y=\"75\" width=\"170\" height=\"130\" fill=\"var(--ill-2)\"/><line x1=\"459\" y1=\"75\" x2=\"459\" y2=\"205\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><line x1=\"493\" y1=\"75\" x2=\"493\" y2=\"205\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><line x1=\"527\" y1=\"75\" x2=\"527\" y2=\"205\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><line x1=\"561\" y1=\"75\" x2=\"561\" y2=\"205\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><line x1=\"425\" y1=\"107.5\" x2=\"595\" y2=\"107.5\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><line x1=\"425\" y1=\"140.0\" x2=\"595\" y2=\"140.0\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><line x1=\"425\" y1=\"172.5\" x2=\"595\" y2=\"172.5\" stroke=\"var(--ill-bg)\" stroke-width=\"2\"/><circle cx=\"476\" cy=\"155\" r=\"13\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M496 155 L540 155 L530 145 M540 155 L530 165\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polygon points=\"560,95 572,110 548,110\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"495\" y=\"220\" width=\"30\" height=\"30\" fill=\"var(--ink)\"/><rect x=\"460\" y=\"248\" width=\"100\" height=\"12\" rx=\"5\" fill=\"var(--ink)\"/><circle cx=\"420\" cy=\"305\" r=\"30\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"5\"/><line x1=\"420\" y1=\"305\" x2=\"420\" y2=\"285\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"420\" y1=\"305\" x2=\"436\" y2=\"312\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"470\" y=\"315\" font-size=\"28\" font-family=\"sans-serif\" fill=\"var(--ink)\">2s</text><path d=\"M560 290 a30 30 0 1 1 -40 -25\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"5\"/><polygon points=\"512,258 528,262 516,274\" fill=\"var(--accent)\"/></svg>",
+   "tags": [
+    "Games",
+    "Frontier tech",
+    "Machine learning",
+    "Input & output",
+    "Loops"
+   ],
+   "theme": "games",
+   "whyItMatters": "Every game controller is an input device, and this study treats the brain itself as one. It shows that computers work best when they are designed around the way people already think, rather than forcing people to change. That idea matters for games, accessibility and any technology people use every day."
+  },
   {
    "body": [
     "December has started, and so have the Santa trackers. These are websites and apps that count down to Christmas and then show Santa's journey on a map on Christmas Eve. They are games made for fun, but there is plenty of real computing behind them.",
