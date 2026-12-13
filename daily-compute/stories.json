@@ -1,6 +1,405 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "stories": [
+  {
+   "body": [
+    "Lidar is a way of mapping the ground by firing laser pulses from above. Some of the light slips through gaps in thick forest. That means lidar maps can show hills, walls and mounds hidden under the trees. NASA has collected lidar data over parts of Mexico, and anyone can look at it.",
+    "In October, a computer scientist who works at Google tried an experiment in his spare time. He set 48 AI agents to work on the lidar data. AI agents are AI programs that can carry out a series of tasks on their own. In about 72 hours, they flagged a hilltop that seemed to have a pyramid and a flat plaza.",
+    "The agents could not find any record of the site, so they called it new. They even wrote a report in Spanish for Mexico's national institute for history and archaeology. Soon, websites were sharing the story of an AI 'discovery' of a lost Maya site.",
+    "Then came a twist. Archaeologists had already described the site in a scientific paper in 2025. The AI agents had missed it when they searched for earlier research. The scientist corrected his claim.",
+    "So what went right, and what went wrong? The agents were good at spotting shapes in a huge amount of data. But checking that something is really new takes careful research and expert knowledge. The hilltop has still not been checked on the ground."
+   ],
+   "connections": {
+    "groups": [
+     {
+      "explain": "These were all great civilisations in Central and South America long ago.",
+      "name": "Ancient peoples of the Americas",
+      "words": [
+       "Maya",
+       "Aztec",
+       "Inca",
+       "Olmec"
+      ]
+     },
+     {
+      "explain": "Archaeologists use these to dig carefully and find small objects.",
+      "name": "Archaeologists' tools",
+      "words": [
+       "Trowel",
+       "Brush",
+       "Sieve",
+       "Spade"
+      ]
+     },
+     {
+      "explain": "These words are all about making sure a claim is true before you share it.",
+      "name": "Checking information",
+      "words": [
+       "Source",
+       "Evidence",
+       "Expert",
+       "Reference"
+      ]
+     },
+     {
+      "explain": "Website, campsite, building site and dig site. Dig is a red herring because it sounds like an archaeologist's tool, but here it makes 'dig site'.",
+      "name": "Words before 'site'",
+      "words": [
+       "Web",
+       "Camp",
+       "Building",
+       "Dig"
+      ]
+     }
+    ],
+    "title": "Lost cities and lasers"
+   },
+   "date": "2026-12-13",
+   "discussion": [
+    "The AI agents decided the site was new because they couldn't find a record of it. Why is 'I couldn't find it' not the same as 'it doesn't exist'?",
+    "Some people say AI tools let anyone help make discoveries. Others worry that AI spreads mistakes quickly and ignores experts' work. What do you think, and why?",
+    "If an AI tool told you a surprising fact for a school project, what three things could you do to check it?",
+    "Lidar can see through forests. What else could people use it to find or map?",
+    "Design challenge: write a checklist an AI helper should follow before it announces that it has discovered something new."
+   ],
+   "extras": [
+    {
+     "answer": 2,
+     "explain": "Only 12 and 10 are more than 8, so 2 squares are flagged. 'Flagged: 3' is tempting if you count 8, but 8 is not greater than 8.",
+     "inputs": [
+      3,
+      12,
+      8,
+      10
+     ],
+     "lines": [
+      {
+       "code": "SET flagged TO 0",
+       "indent": 0
+      },
+      {
+       "code": "REPEAT 4 TIMES",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE height FROM SENSOR",
+       "indent": 1
+      },
+      {
+       "code": "IF height > 8 THEN",
+       "indent": 1
+      },
+      {
+       "code": "SET flagged TO flagged + 1",
+       "indent": 2
+      },
+      {
+       "code": "END IF",
+       "indent": 1
+      },
+      {
+       "code": "END REPEAT",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Flagged: \" & flagged TO DISPLAY",
+       "indent": 0
+      }
+     ],
+     "options": [
+      "Flagged: 3",
+      "Flagged: 4",
+      "Flagged: 2",
+      "Flagged: 1"
+     ],
+     "question": "What does the program display?",
+     "strand": "Understanding the world through computational thinking",
+     "task": "This made-up program checks 4 squares of a lidar map. It flags a square if a mound is taller than 8 metres. The heights entered are 3, 12, 8 and 10. What does it display?",
+     "title": "How many mounds?",
+     "trace": {
+      "cols": [
+       "Step",
+       "height",
+       "flagged"
+      ],
+      "rows": [
+       [
+        "Start",
+        "-",
+        0
+       ],
+       [
+        "Loop 1",
+        3,
+        0
+       ],
+       [
+        "Loop 2",
+        12,
+        1
+       ],
+       [
+        "Loop 3",
+        8,
+        1
+       ],
+       [
+        "Loop 4",
+        10,
+        2
+       ]
+      ]
+     },
+     "type": "predict",
+     "why": "The AI agents flagged spots on a lidar map, which is a loop with a decision inside it."
+    },
+    {
+     "blanks": [
+      {
+       "answer": 0,
+       "options": [
+        ">",
+        "<",
+        "=",
+        "<>"
+       ]
+      },
+      {
+       "answer": 1,
+       "options": [
+        ">",
+        "=",
+        "<>",
+        "<"
+       ]
+      }
+     ],
+     "explain": "The mound must be taller than 8 (>) and the number of records must equal 0 (=). '<>' is tempting for the first gap because 12 is not 8, but it would also flag small mounds like 5.",
+     "lines": [
+      {
+       "code": "RECEIVE height FROM SENSOR",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE records FROM KEYBOARD",
+       "indent": 0
+      },
+      {
+       "code": "IF height {0} 8 AND records {1} 0 THEN",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Possible new site - ask experts\" TO DISPLAY",
+       "indent": 1
+      },
+      {
+       "code": "ELSE",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Too small or already known\" TO DISPLAY",
+       "indent": 1
+      },
+      {
+       "code": "END IF",
+       "indent": 0
+      }
+     ],
+     "strand": "Designing, building and testing computing solutions",
+     "task": "Fill the gaps so the program only says 'Possible new site' when a mound is taller than 8 metres AND there are 0 earlier records of it. Test: height 12 with 0 records should show 'Possible new site - ask experts'.",
+     "tests": [
+      {
+       "expect": [
+        "Possible new site - ask experts"
+       ],
+       "inputs": [
+        12,
+        0
+       ]
+      },
+      {
+       "expect": [
+        "Too small or already known"
+       ],
+       "inputs": [
+        12,
+        1
+       ]
+      },
+      {
+       "expect": [
+        "Too small or already known"
+       ],
+       "inputs": [
+        5,
+        0
+       ]
+      }
+     ],
+     "title": "Is it really new?",
+     "type": "complete",
+     "why": "The agents' mistake was calling a site new without checking for earlier research, so a good program should check both things."
+    },
+    {
+     "explain": "Facts can be checked against evidence, while opinions are views people could disagree with. The statement about news websites is the trickiest, because it sounds reasonable, but it is still a judgement.",
+     "statements": [
+      {
+       "explain": "This is a fact reported by more than one news source.",
+       "fact": true,
+       "text": "48 AI agents searched NASA's lidar data."
+      },
+      {
+       "explain": "This is a fact that can be checked by finding the paper.",
+       "fact": true,
+       "text": "The site had already been described in a 2025 scientific paper."
+      },
+      {
+       "explain": "This is an opinion about the future. Many people would disagree.",
+       "fact": false,
+       "text": "AI agents will soon replace archaeologists."
+      },
+      {
+       "explain": "This is a fact about how lidar works.",
+       "fact": true,
+       "text": "Lidar can show shapes hidden under trees."
+      },
+      {
+       "explain": "This is an opinion. It sounds sensible, but people could judge it differently.",
+       "fact": false,
+       "text": "News websites were wrong to call it a discovery so quickly."
+      },
+      {
+       "explain": "This is an opinion about what should happen, not something that can be proved.",
+       "fact": false,
+       "text": "Everyone should be allowed to search lidar data for lost cities."
+      }
+     ],
+     "strand": "Searching, processing and managing information responsibly",
+     "task": "Decide whether each statement is a fact that can be checked or an opinion.",
+     "title": "Fact or opinion?",
+     "type": "factop",
+     "why": "The story raises questions about trusting AI and giving credit, so it helps to separate facts from opinions."
+    }
+   ],
+   "headline": "AI agents 'discover' an ancient Maya site that was already known",
+   "id": "2026-12-13-ai-agents-maya-site",
+   "illustration": "ai",
+   "imageAlt": "Illustration of a flying sensor firing dashed laser beams down through dark trees onto a hidden stepped pyramid and flat plaza on a hill, with an open book with a tick on one side and a magnifying glass with a question mark on the other.",
+   "keywords": [
+    {
+     "meaning": "A way of measuring and mapping the ground using laser light that bounces back to a sensor.",
+     "term": "Lidar"
+    },
+    {
+     "meaning": "An AI program that can plan and carry out a series of tasks on its own.",
+     "term": "AI agent"
+    },
+    {
+     "meaning": "Facts and measurements, such as heights on a map, that a computer can store and process.",
+     "term": "Data"
+    },
+    {
+     "meaning": "Where a piece of information comes from, such as a website, book or scientific paper.",
+     "term": "Source"
+    }
+   ],
+   "newsDate": "12 November 2026",
+   "quiz": [
+    {
+     "answer": 2,
+     "explain": "The agents searched NASA's lidar data, which maps the shape of the ground. Ancient written records are tempting because archaeologists use them, but the agents were looking at measurements of hills and mounds.",
+     "options": [
+      "Ancient written records",
+      "Old photos from museums",
+      "Lidar maps of the ground",
+      "Videos posted online"
+     ],
+     "q": "What did the AI agents search to find the hilltop site?",
+     "strand": "The news"
+    },
+    {
+     "answer": 0,
+     "explain": "A scientific paper from 2025 had already described the site. 'A natural hill' is tempting, but nobody has shown that. The hilltop simply hasn't been checked on the ground yet.",
+     "options": [
+      "Archaeologists had described it in a 2025 paper",
+      "The site turned out to be a natural hill",
+      "The lidar data came from the wrong country",
+      "Another AI had found it a year earlier"
+     ],
+     "q": "Why was the AI 'discovery' not really new?",
+     "strand": "The news"
+    },
+    {
+     "answer": 3,
+     "explain": "Checking a reliable source, like an expert website or book, is the best test. Asking the same AI tool again is tempting, but it may just repeat the same mistake.",
+     "options": [
+      "Share it quickly before others do",
+      "Trust it if it gives lots of detail",
+      "Ask the same AI tool if it is sure",
+      "Check it against a reliable source"
+     ],
+     "q": "An AI tool tells you a surprising fact. What is the best thing to do first?",
+     "strand": "Searching, processing and managing information responsibly"
+    },
+    {
+     "answer": 1,
+     "explain": "The sensor measures light coming in, so it is input data. Output is tempting because the laser fires light out, but the useful data is the reflection that the sensor receives.",
+     "options": [
+      "Output data",
+      "Input data",
+      "A stored program",
+      "A network"
+     ],
+     "q": "Lidar fires laser light and measures the light that bounces back. In a computer system, the measured light is…",
+     "strand": "Understanding and analysing computing technology"
+    },
+    {
+     "answer": 1,
+     "explain": "Doing the same steps again and again is repetition, using a loop. Selection is tempting because each test makes a decision, but the repeating part is the loop.",
+     "options": [
+      "Selection",
+      "Repetition",
+      "Sequence only",
+      "Output"
+     ],
+     "q": "An AI agent checks 50 map squares, one after another, doing the same test each time. Which programming idea does this use?",
+     "strand": "Understanding the world through computational thinking"
+    },
+    {
+     "answer": 3,
+     "explain": "1,200 ÷ 48 = 25, because 48 × 25 = 1,200. 24 is tempting as a near miss, but 48 × 24 is only 1,152, so 48 squares would be left over.",
+     "options": [
+      "24",
+      "52",
+      "30",
+      "25"
+     ],
+     "q": "Challenge: 48 AI agents share 1,200 map squares equally. How many squares does each agent check?",
+     "strand": "Understanding the world through computational thinking"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Google researcher discovers unmapped Maya site in Mexico using 48 AI agents (TechRadar)",
+     "url": "https://techradar.com/ai-platforms-assistants/google-researcher-discovers-unmapped-maya-site-in-mexico-using-48-ai-agents-project-takes-less-than-72-hours-after-agents-scour-nasa-lidar-data"
+    },
+    {
+     "title": "48 AI Agents Flag a Maya Site in 72 Hours—but Miss a Key Paper (Winzheng)",
+     "url": "https://www.winzheng.com/en/article/ai-agents-maya-lidar-discovery-72-hours"
+    }
+   ],
+   "standfirst": "A swarm of AI programs spotted what looked like a hidden pyramid in Mexico in just three days. But archaeologists had already written about it.",
+   "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"64\" y1=\"0\" x2=\"64\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"128\" y1=\"0\" x2=\"128\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"192\" y1=\"0\" x2=\"192\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"256\" y1=\"0\" x2=\"256\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"320\" y1=\"0\" x2=\"320\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"384\" y1=\"0\" x2=\"384\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"448\" y1=\"0\" x2=\"448\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"512\" y1=\"0\" x2=\"512\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"576\" y1=\"0\" x2=\"576\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"640\" y1=\"0\" x2=\"640\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"0\" x2=\"640\" y2=\"0\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"60\" x2=\"640\" y2=\"60\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"120\" x2=\"640\" y2=\"120\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"180\" x2=\"640\" y2=\"180\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"240\" x2=\"640\" y2=\"240\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"300\" x2=\"640\" y2=\"300\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><line x1=\"0\" y1=\"360\" x2=\"640\" y2=\"360\" stroke=\"var(--ill-2)\" stroke-width=\"1\" opacity=\"0.4\"/><rect x=\"270\" y=\"22\" width=\"100\" height=\"22\" rx=\"11\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"235\" y=\"28\" width=\"35\" height=\"10\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"28\" width=\"35\" height=\"10\" fill=\"var(--accent)\"/><line x1=\"320\" y1=\"44\" x2=\"170\" y2=\"235\" stroke=\"var(--hot)\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><line x1=\"320\" y1=\"44\" x2=\"240\" y2=\"235\" stroke=\"var(--hot)\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><line x1=\"320\" y1=\"44\" x2=\"320\" y2=\"235\" stroke=\"var(--hot)\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><line x1=\"320\" y1=\"44\" x2=\"400\" y2=\"235\" stroke=\"var(--hot)\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><line x1=\"320\" y1=\"44\" x2=\"470\" y2=\"235\" stroke=\"var(--hot)\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\"/><path d=\"M60 300 Q320 170 580 300 Z\" fill=\"var(--ill-2)\"/><polygon points=\"250,262 390,262 375,245 265,245\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"265,245 375,245 360,228 280,228\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><polygon points=\"280,228 360,228 345,211 295,211\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"310\" y=\"199\" width=\"20\" height=\"12\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"410\" y=\"262\" width=\"80\" height=\"8\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><line x1=\"120\" y1=\"250\" x2=\"120\" y2=\"290\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"120\" cy=\"250\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><line x1=\"170\" y1=\"235\" x2=\"170\" y2=\"275\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"170\" cy=\"235\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><line x1=\"215\" y1=\"240\" x2=\"215\" y2=\"280\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"215\" cy=\"240\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><line x1=\"440\" y1=\"238\" x2=\"440\" y2=\"278\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"440\" cy=\"238\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><line x1=\"500\" y1=\"248\" x2=\"500\" y2=\"288\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"500\" cy=\"248\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><line x1=\"545\" y1=\"262\" x2=\"545\" y2=\"302\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"545\" cy=\"262\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><line x1=\"95\" y1=\"285\" x2=\"95\" y2=\"325\" stroke=\"var(--ink)\" stroke-width=\"4\"/><circle cx=\"95\" cy=\"285\" r=\"24\" fill=\"var(--ink)\" opacity=\"0.75\"/><rect x=\"0\" y=\"300\" width=\"640\" height=\"60\" fill=\"var(--ink)\" opacity=\"0.85\"/><path d=\"M40 70 L100 60 L100 140 L40 150 Z\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><path d=\"M100 60 L160 70 L160 150 L100 140 Z\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"50\" y1=\"80\" x2=\"90\" y2=\"74\" stroke=\"var(--ill-2)\" stroke-width=\"3\"/><line x1=\"50\" y1=\"95\" x2=\"90\" y2=\"89\" stroke=\"var(--ill-2)\" stroke-width=\"3\"/><line x1=\"50\" y1=\"110\" x2=\"90\" y2=\"104\" stroke=\"var(--ill-2)\" stroke-width=\"3\"/><polyline points=\"112,100 125,115 150,82\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"545\" cy=\"105\" r=\"42\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"8\"/><circle cx=\"545\" cy=\"105\" r=\"36\" fill=\"var(--card)\" opacity=\"0.5\"/><line x1=\"575\" y1=\"135\" x2=\"615\" y2=\"175\" stroke=\"var(--ink)\" stroke-width=\"12\" stroke-linecap=\"round\"/><text x=\"531\" y=\"116\" font-family=\"monospace\" font-size=\"30\" font-weight=\"bold\" fill=\"var(--hot)\">?</text></svg>",
+   "tags": [
+    "AI",
+    "History",
+    "Data",
+    "Algorithms",
+    "Selection"
+   ],
+   "theme": "ai",
+   "whyItMatters": "AI can search huge amounts of data very quickly, but it can still miss things and sound more certain than it should. When an AI tool says something is new or true, a person should check its sources before sharing it."
+  },
   {
    "body": [
     "Big fishing ships can spend days searching the ocean before they find any fish. On 3 December 2026, Shanghai Ocean University and a Chinese fishing company showed off a robot boat built to do that searching for them.",
