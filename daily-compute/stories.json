@@ -1,6 +1,370 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "stories": [
+    {
+      "body": [
+        "Imagine a robot about the size of a bee, buzzing from flower to flower. Engineers at the Massachusetts Institute of Technology (MIT) in the USA are getting closer to that idea. On 18 November 2026 they described a new insect-sized flying robot in the journal Science Robotics.",
+        "The robot weighs less than a paperclip. It has four flapping wings, each driven by soft 'artificial muscles'. The team made these muscles 50% bigger than before, which gives the wings 46% more lift. That extra lift lets the robot carry something new: its own electronics.",
+        "Earlier versions of the robot could not carry any navigation electronics. They had to fly inside a room full of special motion-capture cameras, which tracked the robot and told a separate computer where it was. The new robot carries a 244-milligram package with three sensors and a microcontroller, a very small computer. One sensor tracks how the robot is tilting and turning. Another watches the ground below to work out how fast it is moving sideways. A third bounces light off the ground to measure its height.",
+        "Small computers are not very powerful, so the team simplified the calculations. They found something surprising: quick, slightly rough position estimates made very often worked better than slower, more careful ones. In tests the robot hovered, followed paths, and was steered with a joystick around plants before landing on a sunflower. Its position was only out by a few centimetres.",
+        "There is still a long way to go. The robot is attached by a wire to a power supply, because it does not have a battery yet. It has no camera, so it cannot spot obstacles by itself. The team hopes future versions could fly outdoors and help to pollinate crops such as almonds and blueberries, or check plants for pests."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "Each is a small insect, like the ones that inspired the robot. Bug is the red herring: it is also a computing word for a mistake in code, but it is not one of the programming building blocks.",
+            "name": "Small insects",
+            "words": [
+              "Wasp",
+              "Moth",
+              "Gnat",
+              "Bug"
+            ]
+          },
+          {
+            "explain": "Each one measures something (sound, pictures, turning or brightness) and sends it into a computer as input.",
+            "name": "Sensors that collect data",
+            "words": [
+              "Microphone",
+              "Camera",
+              "Gyroscope",
+              "Light sensor"
+            ]
+          },
+          {
+            "explain": "These are the core ideas used to build programs, like the one that keeps the robot steady. A bug is something that goes wrong in a program, not a building block.",
+            "name": "Programming building blocks",
+            "words": [
+              "Sequence",
+              "Selection",
+              "Loop",
+              "Variable"
+            ]
+          },
+          {
+            "explain": "Butterfly, dragonfly, firefly and housefly. They are all flying insects too, but on their own the tiles are not insects, so they belong here.",
+            "name": "Words before 'fly'",
+            "words": [
+              "Butter",
+              "Dragon",
+              "Fire",
+              "House"
+            ]
+          }
+        ],
+        "title": "Tiny Flyer"
+      },
+      "date": "2026-12-15",
+      "discussion": [
+        "The robot works out its position with quick, rough estimates rather than slow, careful ones. Why might being fast matter more than being perfect for something that is flying?",
+        "Tiny flying robots might one day help pollinate crops. Do you think that is a good idea, or should we focus on protecting real bees? What might farmers, beekeepers and wildlife groups each say?",
+        "Small robots like this could also be used to watch places or people. What rules do you think there should be about where tiny flying robots are allowed to go?",
+        "Design challenge: the robot has no camera yet. Which extra sensor would you add so it could avoid bumping into leaves, and how would its program use that sensor? Write one IF ... THEN rule.",
+        "The robot is still attached to a power wire. What problems would the engineers need to solve to make it fly with a battery instead?"
+      ],
+      "extras": [
+        {
+          "distractors": [
+            {
+              "code": "IF height > 50 THEN",
+              "indent": 1
+            }
+          ],
+          "explain": "The height must be read inside the loop so a new value is checked each time, and 'height < 50' means 'too low', so the robot flaps faster. 'IF height > 50 THEN' is tempting because it also compares with 50, but it would tell the robot to flap faster when it is already too high.",
+          "lines": [
+            {
+              "code": "REPEAT 3 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE height FROM SENSOR",
+              "indent": 1
+            },
+            {
+              "code": "IF height < 50 THEN",
+              "indent": 1
+            },
+            {
+              "code": "SEND \"Flap faster\" TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "ELSE",
+              "indent": 1
+            },
+            {
+              "code": "SEND \"Flap slower\" TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "In this made-up example, the robot wants to hover at 50 cm. Put the lines in order so it reads its height from the sensor 3 times and shows 'Flap faster' when it is below 50 cm, or 'Flap slower' when it is 50 cm or more. With heights 40, 55 and 48 it should show Flap faster, Flap slower, Flap faster. One line doesn't belong.",
+          "tests": [
+            {
+              "expect": [
+                "Flap faster",
+                "Flap slower",
+                "Flap faster"
+              ],
+              "inputs": [
+                40,
+                55,
+                48
+              ]
+            },
+            {
+              "expect": [
+                "Flap slower",
+                "Flap faster",
+                "Flap slower"
+              ],
+              "inputs": [
+                50,
+                20,
+                70
+              ]
+            }
+          ],
+          "title": "Hold your height",
+          "type": "parsons",
+          "why": "The robot measures its height with a sensor and adjusts again and again, which is a loop with selection inside it."
+        },
+        {
+          "answer": 2,
+          "explain": "The drift only goes over 10 on the fourth loop (12 cm), so the IF takes away 5 once, giving 7 cm after 4 checks. '12 cm after 4 checks' is tempting if you forget the IF runs inside the loop, and '9 cm after 3 checks' comes from stopping one loop too early.",
+          "lines": [
+            {
+              "code": "SET drift TO 0",
+              "indent": 0
+            },
+            {
+              "code": "SET checks TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT 4 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "SET drift TO drift + 3",
+              "indent": 1
+            },
+            {
+              "code": "SET checks TO checks + 1",
+              "indent": 1
+            },
+            {
+              "code": "IF drift > 10 THEN",
+              "indent": 1
+            },
+            {
+              "code": "SET drift TO drift - 5",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND drift & \" cm after \" & checks & \" checks\" TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "options": [
+            "12 cm after 4 checks",
+            "9 cm after 3 checks",
+            "7 cm after 4 checks",
+            "2 cm after 4 checks"
+          ],
+          "question": "What does the program display?",
+          "strand": "Understanding the world through computational thinking",
+          "task": "In this made-up model, the robot drifts 3 cm sideways at each check. If the drift gets bigger than 10 cm, it corrects by moving back 5 cm. Read the program and work out what it displays.",
+          "title": "Drift and correct",
+          "trace": {
+            "cols": [
+              "Step",
+              "drift",
+              "checks",
+              "drift > 10?"
+            ],
+            "rows": [
+              [
+                "Start",
+                "0",
+                "0",
+                "-"
+              ],
+              [
+                "Loop 1",
+                "3",
+                "1",
+                "No"
+              ],
+              [
+                "Loop 2",
+                "6",
+                "2",
+                "No"
+              ],
+              [
+                "Loop 3",
+                "9",
+                "3",
+                "No"
+              ],
+              [
+                "Loop 4",
+                "12 then 7",
+                "4",
+                "Yes"
+              ]
+            ]
+          },
+          "type": "predict",
+          "why": "The robot drifts slightly between checks and corrects itself, which a program can model with variables, a loop and an IF."
+        },
+        {
+          "bits": 8,
+          "explain": "244 = 128 + 64 + 32 + 16 + 4, so the binary is 11110100. A tempting slip is 11110010, which puts the 1 in the 2s column instead of the 4s column and only makes 242.",
+          "strand": "Understanding and analysing computing technology",
+          "target": 244,
+          "task": "The robot's sensors and microcontroller together weigh 244 milligrams. Convert 244 into 8-bit binary.",
+          "title": "244 milligrams in binary",
+          "type": "binary",
+          "why": "The robot's whole electronics package weighs 244 milligrams, a real number from the story that fits in 8 bits."
+        }
+      ],
+      "headline": "Insect-sized robot now carries its own sensors and computer",
+      "id": "2026-12-15-insect-robot-onboard-sensors",
+      "illustration": "drone",
+      "imageAlt": "Illustration of a tiny flying robot with four blurred wings and a small circuit board on its back. A dotted beam points down from the robot to measure its height, a thin red wire trails to a power box on the ground, and a sunflower stands nearby. A paperclip shape in the corner shows how small the robot is.",
+      "keywords": [
+        {
+          "meaning": "A device that measures something in the world, such as height, movement or light, and turns it into data a computer can use.",
+          "term": "Sensor"
+        },
+        {
+          "meaning": "A very small, simple computer on a single chip, built to control one device, like a washing machine or this robot.",
+          "term": "Microcontroller"
+        },
+        {
+          "meaning": "A repeating cycle where a system measures what is happening, compares it with what it wants, and adjusts, over and over.",
+          "term": "Feedback loop"
+        },
+        {
+          "meaning": "A set of cameras that track exactly where an object is in a room, often used in labs, films and video games.",
+          "term": "Motion capture"
+        }
+      ],
+      "newsDate": "18 November 2026",
+      "quiz": [
+        {
+          "answer": 0,
+          "explain": "The big change is that the sensors and the microcontroller are now carried on the robot itself. Using motion-capture cameras is tempting, but that is how the OLD robots flew, and the new one does not need them.",
+          "options": [
+            "Fly using its own onboard sensors and computer",
+            "Fly using motion-capture cameras around the room",
+            "Fly outdoors for hours on its own battery",
+            "Find and pollinate flowers without any help"
+          ],
+          "q": "What can the new MIT robot do that earlier versions could not?",
+          "strand": "The news"
+        },
+        {
+          "answer": 1,
+          "explain": "The robot has no battery yet, so it gets its power through a wire. The joystick option is tempting because people steered it with one in a test, but the wire for power is what keeps it tied to the lab.",
+          "options": [
+            "Its wings are too weak to lift it off the ground",
+            "It is still attached by a wire to a power supply",
+            "It can only fly when a joystick is plugged in",
+            "Its sensors only work inside a dark room"
+          ],
+          "q": "Why can the robot not fly freely outdoors yet?",
+          "strand": "The news"
+        },
+        {
+          "answer": 2,
+          "explain": "A sensor collects information from the world and sends it into the computer, so it is input. Output is tempting because the sensor sends light out, but its job is to bring a measurement IN to the microcontroller.",
+          "options": [
+            "An output device",
+            "A storage device",
+            "An input device",
+            "A processor"
+          ],
+          "q": "One of the robot's sensors bounces light off the ground to measure its height. In computing terms, that sensor is mainly...",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 1,
+          "explain": "Doing the measure-and-adjust steps over and over is repetition, also called a loop. Selection is tempting because the robot does make choices, but the key idea here is that the cycle repeats.",
+          "options": [
+            "Selection",
+            "Repetition",
+            "Sequence",
+            "Storage"
+          ],
+          "q": "The robot keeps measuring its position and adjusting its wings, again and again, the whole time it flies. Which programming idea does this repeating cycle use most?",
+          "strand": "Understanding the world through computational thinking"
+        },
+        {
+          "answer": 3,
+          "explain": "A good test repeats the exact task and measures the result, so you can see how far off it is. Watching one take-off is tempting because it is quick, but 'looks steady' is a guess, not a measurement.",
+          "options": [
+            "Watch it take off once and see if it looks steady",
+            "Check that the height sensor switches on before flying",
+            "Fly it in many different rooms and count how many it visits",
+            "Hover it at 30 cm several times and measure how far it drifts"
+          ],
+          "q": "A tester wants to check that the robot really can hold a steady height of 30 cm. Which is the best test?",
+          "strand": "Designing, building and testing computing solutions"
+        },
+        {
+          "answer": 2,
+          "explain": "A flying robot moves all the time, so if it only finds out where it is now and then, small errors grow before it can correct them. 'Cannot do careful calculations at all' is tempting, but it can do them, just too slowly to keep up.",
+          "options": [
+            "Rough estimates use less memory, so the robot weighs less",
+            "Careful estimates would make the sensors wear out faster",
+            "Between slow updates the robot can drift a long way off course",
+            "A microcontroller cannot do any careful calculations at all"
+          ],
+          "q": "Challenge: The team found that quick, rough position estimates made very often worked better than slow, careful ones. Which is the best reason?",
+          "strand": "Understanding and analysing computing technology"
+        }
+      ],
+      "sources": [
+        {
+          "title": "This featherweight, flying robot carries its own sensors and computers (MIT News)",
+          "url": "https://news.mit.edu/2026/featherweight-flying-robot-carries-its-own-sensors-and-computers-1118"
+        },
+        {
+          "title": "MIT microrobot flies without motion capture using onboard sensors (Unite.AI)",
+          "url": "https://www.unite.ai/mit-microrobot-flies-without-motion-capture-using-onboard-sensors/"
+        }
+      ],
+      "standfirst": "Engineers have built a flying robot lighter than a paperclip that carries its own sensors and tiny computer. Until now, robots this small needed cameras around the room to tell them where they were.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><rect x=\"0\" y=\"318\" width=\"640\" height=\"42\" fill=\"var(--ill-2)\"/><rect x=\"478\" y=\"200\" width=\"8\" height=\"120\" fill=\"var(--ink)\"/><ellipse cx=\"458\" cy=\"262\" rx=\"24\" ry=\"9\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(-25 458 262)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(0 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(30 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(60 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(90 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(120 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(150 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(180 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(210 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(240 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(270 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(300 482 200) translate(0 0)\"/><ellipse cx=\"482\" cy=\"162\" rx=\"14\" ry=\"38\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\" transform=\"rotate(330 482 200) translate(0 0)\"/><circle cx=\"482\" cy=\"200\" r=\"30\" fill=\"var(--ink)\"/><circle cx=\"472\" cy=\"190\" r=\"3\" fill=\"var(--card)\"/><circle cx=\"490\" cy=\"192\" r=\"3\" fill=\"var(--card)\"/><circle cx=\"480\" cy=\"208\" r=\"3\" fill=\"var(--card)\"/><circle cx=\"496\" cy=\"206\" r=\"3\" fill=\"var(--card)\"/><circle cx=\"468\" cy=\"206\" r=\"3\" fill=\"var(--card)\"/><rect x=\"232\" y=\"132\" width=\"88\" height=\"40\" rx=\"10\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"246\" y=\"118\" width=\"60\" height=\"16\" rx=\"3\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"252\" y=\"122\" width=\"8\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"266\" y=\"122\" width=\"8\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"280\" y=\"122\" width=\"8\" height=\"8\" fill=\"var(--ink)\"/><rect x=\"294\" y=\"122\" width=\"8\" height=\"8\" fill=\"var(--ink)\"/><ellipse cx=\"190\" cy=\"118\" rx=\"58\" ry=\"18\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\" opacity=\"0.85\" transform=\"rotate(-18 190 118)\"/><ellipse cx=\"196\" cy=\"168\" rx=\"54\" ry=\"16\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\" opacity=\"0.85\" transform=\"rotate(14 196 168)\"/><ellipse cx=\"362\" cy=\"118\" rx=\"58\" ry=\"18\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\" opacity=\"0.85\" transform=\"rotate(18 362 118)\"/><ellipse cx=\"356\" cy=\"168\" rx=\"54\" ry=\"16\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"2\" opacity=\"0.85\" transform=\"rotate(-14 356 168)\"/><path d=\"M120 96 q-10 22 0 44\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/><path d=\"M432 96 q10 22 0 44\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/><path d=\"M106 102 q-10 22 0 44\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/><path d=\"M446 102 q10 22 0 44\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\"/><path d=\"M276 172 L256 318 L296 318 Z\" fill=\"var(--accent)\" opacity=\"0.25\"/><line x1=\"276\" y1=\"174\" x2=\"276\" y2=\"316\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><line x1=\"330\" y1=\"176\" x2=\"330\" y2=\"316\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M324 184 L330 174 L336 184 Z\" fill=\"var(--ink)\"/><path d=\"M324 308 L330 318 L336 308 Z\" fill=\"var(--ink)\"/><path d=\"M240 168 C 170 230, 110 220, 80 290\" fill=\"none\" stroke=\"var(--hot)\" stroke-width=\"3\"/><rect x=\"44\" y=\"282\" width=\"72\" height=\"38\" rx=\"6\" fill=\"var(--ink)\"/><path d=\"M84 290 l-10 12 h8 l-6 12 l14 -16 h-8 l6 -8 z\" fill=\"var(--hot)\"/><rect x=\"560\" y=\"296\" width=\"54\" height=\"16\" rx=\"8\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"568\" y=\"300\" width=\"38\" height=\"8\" rx=\"4\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\"/></svg>",
+      "tags": [
+        "Robots",
+        "Frontier tech",
+        "Sensors",
+        "Loops",
+        "Selection"
+      ],
+      "theme": "robots",
+      "whyItMatters": "Every robot needs to know where it is before it can decide what to do next. Squeezing sensors and a computer into something lighter than a paperclip is a big step towards tiny robots that can work on their own, outside a lab."
+    },
     {
       "body": [
         "Humpback whales are huge, but telling them apart is hard. The answer is under the tail. When a humpback dives, it often lifts its tail out of the water. The black-and-white pattern underneath is different for every whale. It works a bit like a fingerprint.",
