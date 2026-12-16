@@ -1,6 +1,397 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "stories": [
+    {
+      "body": [
+        "The Geminid meteor shower is one of the best of the year. It reached its peak on the night of 13 to 14 December and carries on until 17 December, though with far fewer meteors. Under a clear, dark sky, people could see up to about 50 shooting stars an hour. This year a thin crescent Moon set early, which kept the sky nice and dark.",
+        "Shooting stars are not really stars. They are tiny bits of dust and rock that hit Earth's air at about 35 kilometres a second and burn up in a flash of light. Most meteor showers come from the dust of icy comets. The Geminids are unusual, because they come from an asteroid of rock and metal called 3200 Phaethon, which is almost 5 kilometres wide. Scientists still aren't sure how it sheds its dust, and a Japanese space mission to visit it is planned to launch in 2028.",
+        "People were not the only ones watching. The Global Meteor Network is a project where volunteers fix cameras to their homes, pointing at the night sky. Each camera is linked to a Raspberry Pi, a small, cheap computer, which runs free software that spots meteors in the video automatically. In 2025 the network had 1,365 cameras in countries all around the world.",
+        "One camera only sees a meteor as a streak on a flat picture. But when two or more cameras in different places catch the same meteor, a computer can compare the views and work out its path in 3D, and even where in space it came from. In 2025 the network worked out the paths of 966,063 meteors. UK cameras helped with 139,838 of them.",
+        "The results are shared online every day for anyone to use. Building a camera from parts costs around 200 euros, so lots of amateur astronomers have made their own and joined in."
+      ],
+      "connections": {
+        "groups": [
+          {
+            "explain": "You can spot all of these in the night sky. Meteor looks like it belongs here too, but it is needed in the last group.",
+            "name": "Things in the night sky",
+            "words": [
+              "Comet",
+              "Planet",
+              "Moon",
+              "Star"
+            ]
+          },
+          {
+            "explain": "Each of these sends information into a computer, just like the meteor cameras send video to their Raspberry Pi.",
+            "name": "Input devices",
+            "words": [
+              "Camera",
+              "Microphone",
+              "Keyboard",
+              "Scanner"
+            ]
+          },
+          {
+            "explain": "These are all hardware inside a computer: the processor does the work, memory and storage hold data, and the fan keeps it cool.",
+            "name": "Parts inside a computer",
+            "words": [
+              "Processor",
+              "Memory",
+              "Storage",
+              "Fan"
+            ]
+          },
+          {
+            "explain": "Meteor shower, rain shower, baby shower and power shower. Meteor is the red herring, because it also seems to belong with things in the night sky.",
+            "name": "Words before 'shower'",
+            "words": [
+              "Meteor",
+              "Rain",
+              "Baby",
+              "Power"
+            ]
+          }
+        ],
+        "title": "Shooting stars"
+      },
+      "date": "2026-12-16",
+      "discussion": [
+        "Computers in the network watch every frame of video all night. Which jobs are computers better at than people, and which jobs are people still better at?",
+        "One camera sees only a flat streak, but two cameras in different places can work out a 3D path. Can you think of another time when two viewpoints tell you more than one? (Hint: think about your own two eyes.)",
+        "The Global Meteor Network shares its data online for free, every day. Some people think all science data should be free for anyone to use. Others say it takes time and money to collect, and could be misunderstood. What do you think, and why?",
+        "Street lights and screens make meteors harder to see. If you were planning a meteor-watching evening with a trusted adult, what would you do to get the best view and stay safe and warm?",
+        "Design challenge: plan a sky camera for your school roof. What would its input, process and output be? How could its program tell the difference between a meteor, an aeroplane and a car's headlights?"
+      ],
+      "extras": [
+        {
+          "blanks": [
+            {
+              "answer": 1,
+              "options": [
+                "4",
+                "5",
+                "6",
+                "60"
+              ]
+            },
+            {
+              "answer": 2,
+              "options": [
+                ">",
+                "<=",
+                ">=",
+                "="
+              ]
+            },
+            {
+              "answer": 0,
+              "options": [
+                "count + 1",
+                "brightness",
+                "count + brightness",
+                "1"
+              ]
+            }
+          ],
+          "explain": "There are 5 flashes so the loop repeats 5 times, '60 or more' means >=, and count + 1 adds one to the running total. > is the most tempting wrong choice, but it leaves out a flash of exactly 60, so the first test would show 'Meteors spotted: 2'.",
+          "lines": [
+            {
+              "code": "SET count TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT {0} TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE brightness FROM SENSOR",
+              "indent": 1
+            },
+            {
+              "code": "IF brightness {1} 60 THEN",
+              "indent": 1
+            },
+            {
+              "code": "SET count TO {2}",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Meteors spotted: \" & count TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "In this made-up example, a camera checks 5 flashes of light. Only a flash with a brightness of 60 or more counts as a meteor. Fill the gaps. With brightness readings 70, 20, 60, 90 and 10 it should show 'Meteors spotted: 3'.",
+          "tests": [
+            {
+              "expect": [
+                "Meteors spotted: 3"
+              ],
+              "inputs": [
+                70,
+                20,
+                60,
+                90,
+                10
+              ]
+            },
+            {
+              "expect": [
+                "Meteors spotted: 4"
+              ],
+              "inputs": [
+                60,
+                60,
+                61,
+                59,
+                100,
+                80
+              ]
+            }
+          ],
+          "title": "Count the meteors",
+          "type": "complete",
+          "why": "The network's software has to decide which flashes of light are meteors and keep count, which needs a loop with a decision inside."
+        },
+        {
+          "answer": 3,
+          "bug": 4,
+          "explain": "With OR, one camera saying \"yes\" is enough, but a 3D path needs both views, so the condition must use AND. Checking only camera A is the most tempting fix, but it would still try to work out a path when camera B missed the meteor, so the first test would find 2 paths instead of 1.",
+          "fixes": [
+            "IF cameraA = \"yes\" THEN",
+            "IF cameraA = \"yes\" AND cameraB = \"no\" THEN",
+            "IF cameraA <> \"yes\" AND cameraB <> \"yes\" THEN",
+            "IF cameraA = \"yes\" AND cameraB = \"yes\" THEN"
+          ],
+          "lines": [
+            {
+              "code": "SET paths TO 0",
+              "indent": 0
+            },
+            {
+              "code": "REPEAT 3 TIMES",
+              "indent": 0
+            },
+            {
+              "code": "RECEIVE cameraA FROM SENSOR",
+              "indent": 1
+            },
+            {
+              "code": "RECEIVE cameraB FROM SENSOR",
+              "indent": 1
+            },
+            {
+              "code": "IF cameraA = \"yes\" OR cameraB = \"yes\" THEN",
+              "indent": 1
+            },
+            {
+              "code": "SEND \"Work out 3D path\" TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "SET paths TO paths + 1",
+              "indent": 2
+            },
+            {
+              "code": "ELSE",
+              "indent": 1
+            },
+            {
+              "code": "SEND \"Not enough views\" TO DISPLAY",
+              "indent": 2
+            },
+            {
+              "code": "END IF",
+              "indent": 1
+            },
+            {
+              "code": "END REPEAT",
+              "indent": 0
+            },
+            {
+              "code": "SEND \"Paths found: \" & paths TO DISPLAY",
+              "indent": 0
+            }
+          ],
+          "strand": "Designing, building and testing computing solutions",
+          "task": "This made-up program checks 3 meteors. For each one it receives \"yes\" or \"no\" from camera A, then from camera B. A path can only be worked out if BOTH cameras saw the meteor. In testing, it tries to work out a path even when only one camera saw it. Find the faulty line and choose the fix.",
+          "tests": [
+            {
+              "expect": [
+                "Work out 3D path",
+                "Not enough views",
+                "Not enough views",
+                "Paths found: 1"
+              ],
+              "inputs": [
+                "yes",
+                "yes",
+                "yes",
+                "no",
+                "no",
+                "yes"
+              ]
+            },
+            {
+              "expect": [
+                "Not enough views",
+                "Work out 3D path",
+                "Work out 3D path",
+                "Paths found: 2"
+              ],
+              "inputs": [
+                "no",
+                "no",
+                "yes",
+                "yes",
+                "yes",
+                "yes"
+              ]
+            }
+          ],
+          "title": "Two cameras or nothing",
+          "type": "bug",
+          "why": "The network can only work out a meteor's 3D path when two cameras both see it, so the program must check both cameras at once."
+        },
+        {
+          "bits": 8,
+          "explain": "35 = 32 + 2 + 1, so the bits are 00100011. Switching on the 4 instead of the 2 is a tempting slip, but 32 + 4 + 1 makes 37.",
+          "strand": "Understanding and analysing computing technology",
+          "target": 35,
+          "task": "Geminid meteors hit Earth's air at about 35 kilometres a second. Switch on the right bits to make 35 in 8-bit binary.",
+          "title": "35 kilometres a second",
+          "type": "binary",
+          "why": "Geminid meteors hit Earth's air at about 35 kilometres a second, a real number from the story that fits in 8 bits."
+        }
+      ],
+      "headline": "Thousands of tiny computers watch the Geminid shooting stars",
+      "id": "2026-12-16-geminids-meteor-cameras",
+      "illustration": "data",
+      "imageAlt": "Illustration of a night sky full of stars and meteor streaks, with a small rocky asteroid. Two houses each have a camera on the roof, and dashed lines from both cameras meet at the same bright meteor. A small circuit board on the ground is wired to both cameras.",
+      "keywords": [
+        {
+          "meaning": "A streak of light in the sky made when a tiny piece of space dust or rock burns up in Earth's air. People often call it a shooting star.",
+          "term": "Meteor"
+        },
+        {
+          "meaning": "A time each year when Earth passes through a trail of dust and many meteors seem to come from the same part of the sky.",
+          "term": "Meteor shower"
+        },
+        {
+          "meaning": "A small, cheap computer on a single board, often used for school projects and for controlling gadgets like cameras.",
+          "term": "Raspberry Pi"
+        },
+        {
+          "meaning": "Working out where something is by looking at it from two or more different places and comparing the views.",
+          "term": "Triangulation"
+        }
+      ],
+      "newsDate": "10 December 2026",
+      "quiz": [
+        {
+          "answer": 1,
+          "explain": "The Geminids come from the asteroid 3200 Phaethon. An icy comet is tempting because that is where most meteor showers come from, which is exactly why the Geminids are unusual.",
+          "options": [
+            "They come from the dust of an icy comet",
+            "They come from an asteroid made of rock and metal",
+            "They are pieces of rock knocked off the Moon",
+            "They are bits of old satellites burning up"
+          ],
+          "q": "What is unusual about where the Geminid meteors come from?",
+          "strand": "The news"
+        },
+        {
+          "answer": 3,
+          "explain": "The peak was the night of 13 to 14 December. 4 and 17 December are tempting because they are in the story too, but they are roughly when the shower starts and ends.",
+          "options": [
+            "The night of 4 to 5 December",
+            "The night of 17 to 18 December",
+            "The night of 24 to 25 December",
+            "The night of 13 to 14 December"
+          ],
+          "q": "When did the 2026 Geminid meteor shower reach its peak?",
+          "strand": "The news"
+        },
+        {
+          "answer": 0,
+          "explain": "The camera collects pictures from the real world and sends them into the computer, so it is input. Output is tempting because the camera 'gives' video, but output devices, like screens, show results to people.",
+          "options": [
+            "An input device",
+            "An output device",
+            "A storage device",
+            "A processor"
+          ],
+          "q": "A meteor camera records video of the sky and sends it to a Raspberry Pi. What kind of device is the camera?",
+          "strand": "Understanding and analysing computing technology"
+        },
+        {
+          "answer": 2,
+          "explain": "One camera gives a flat streak with no distance, but two views from different places let the computer work out a 3D path. A spare picture is tempting because backups are useful, but that is not why two views are needed.",
+          "options": [
+            "So there is a spare picture in case one camera breaks",
+            "Because one camera cannot record fast-moving objects",
+            "Because one flat picture can't show how far away it is",
+            "So the computer has twice as much storage to use"
+          ],
+          "q": "Why does the network need two or more cameras to see the same meteor before it can work out the meteor's path?",
+          "strand": "Understanding the world through computational thinking"
+        },
+        {
+          "answer": 1,
+          "explain": "The figure of about 50 an hour is for a clear, dark sky at the best time, so cloud, street lights or a different time of night mean fewer meteors. Saying your friend counted wrongly is tempting, but both the count and the report can be right under different conditions.",
+          "options": [
+            "The report must be wrong, because you counted them yourself",
+            "The figure is for a clear, dark sky, and your sky may differ",
+            "The report is right, so you must have counted wrongly",
+            "Meteor numbers are made up, so no report can be trusted"
+          ],
+          "q": "A friend watched for an hour and saw only 10 meteors. They say the news report of up to 50 an hour must be wrong. What is the most sensible reply?",
+          "strand": "Searching, processing and managing information responsibly"
+        },
+        {
+          "answer": 2,
+          "explain": "There are 60 seconds in a minute, so 25 x 60 = 1,500 frames. 15,000 is tempting if you slip a place value, and 85 comes from adding 25 and 60 instead of multiplying.",
+          "options": [
+            "250",
+            "85",
+            "1,500",
+            "15,000"
+          ],
+          "q": "Challenge: a meteor camera films 25 frames (pictures) every second. How many frames does it take in one minute?",
+          "strand": "Understanding the world through computational thinking"
+        }
+      ],
+      "sources": [
+        {
+          "title": "NASA: Dark Skies, Dazzling Streaks: Your Guide to the 2026 Geminids",
+          "url": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/"
+        },
+        {
+          "title": "eMeteorNews: Global Meteor Network report 2025",
+          "url": "https://www.emeteornews.net/2026/02/06/global-meteor-network-report-2025/"
+        }
+      ],
+      "standfirst": "The Geminid meteor shower lit up the December sky this week. While people looked up, a worldwide network of small computers and cameras was busy turning shooting stars into data.",
+      "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><circle cx=\"40\" cy=\"30\" r=\"2\" fill=\"var(--card)\"/><circle cx=\"120\" cy=\"60\" r=\"1.5\" fill=\"var(--card)\"/><circle cx=\"210\" cy=\"25\" r=\"2\" fill=\"var(--card)\"/><circle cx=\"300\" cy=\"70\" r=\"1.5\" fill=\"var(--card)\"/><circle cx=\"380\" cy=\"30\" r=\"2\" fill=\"var(--card)\"/><circle cx=\"470\" cy=\"55\" r=\"1.5\" fill=\"var(--card)\"/><circle cx=\"590\" cy=\"35\" r=\"2\" fill=\"var(--card)\"/><circle cx=\"610\" cy=\"120\" r=\"1.5\" fill=\"var(--card)\"/><circle cx=\"30\" cy=\"140\" r=\"1.5\" fill=\"var(--card)\"/><circle cx=\"250\" cy=\"130\" r=\"1.5\" fill=\"var(--card)\"/><path d=\"M70 80 l18 -10 l20 6 l6 18 l-12 16 l-22 2 l-14 -14 z\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><circle cx=\"86\" cy=\"92\" r=\"4\" fill=\"var(--ink)\" opacity=\"0.5\"/><circle cx=\"100\" cy=\"84\" r=\"3\" fill=\"var(--ink)\" opacity=\"0.5\"/><line x1=\"520\" y1=\"40\" x2=\"420\" y2=\"120\" stroke=\"var(--accent)\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"600\" y1=\"70\" x2=\"540\" y2=\"118\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"330\" y1=\"40\" x2=\"280\" y2=\"80\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\"/><line x1=\"200\" y1=\"90\" x2=\"160\" y2=\"122\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"420\" cy=\"120\" r=\"9\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><path d=\"M0 300 Q160 270 320 292 T640 282 L640 360 L0 360 Z\" fill=\"var(--ill-2)\"/><rect x=\"110\" y=\"250\" width=\"70\" height=\"50\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M102 252 L145 218 L188 252 Z\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><rect x=\"136\" y=\"272\" width=\"18\" height=\"28\" fill=\"var(--ink)\"/><rect x=\"470\" y=\"250\" width=\"70\" height=\"50\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><path d=\"M462 252 L505 218 L548 252 Z\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linejoin=\"round\"/><rect x=\"496\" y=\"272\" width=\"18\" height=\"28\" fill=\"var(--ink)\"/><rect x=\"152\" y=\"196\" width=\"34\" height=\"22\" rx=\"4\" fill=\"var(--ink)\" transform=\"rotate(-25 169 207)\"/><circle cx=\"182\" cy=\"198\" r=\"6\" fill=\"var(--accent)\"/><rect x=\"452\" y=\"196\" width=\"34\" height=\"22\" rx=\"4\" fill=\"var(--ink)\" transform=\"rotate(-60 469 207)\"/><circle cx=\"472\" cy=\"190\" r=\"6\" fill=\"var(--accent)\"/><line x1=\"182\" y1=\"198\" x2=\"420\" y2=\"120\" stroke=\"var(--card)\" stroke-width=\"3\" stroke-dasharray=\"8 7\"/><line x1=\"472\" y1=\"190\" x2=\"420\" y2=\"120\" stroke=\"var(--card)\" stroke-width=\"3\" stroke-dasharray=\"8 7\"/><rect x=\"270\" y=\"310\" width=\"100\" height=\"40\" rx=\"5\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"300\" y=\"318\" width=\"26\" height=\"22\" fill=\"var(--ink)\"/><rect x=\"276\" y=\"312\" width=\"6\" height=\"4\" fill=\"var(--card)\"/><rect x=\"291\" y=\"312\" width=\"6\" height=\"4\" fill=\"var(--card)\"/><rect x=\"306\" y=\"312\" width=\"6\" height=\"4\" fill=\"var(--card)\"/><rect x=\"321\" y=\"312\" width=\"6\" height=\"4\" fill=\"var(--card)\"/><rect x=\"336\" y=\"312\" width=\"6\" height=\"4\" fill=\"var(--card)\"/><rect x=\"351\" y=\"312\" width=\"6\" height=\"4\" fill=\"var(--card)\"/><path d=\"M186 300 Q230 330 270 330 M466 300 Q420 330 370 330\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\"/></svg>",
+      "tags": [
+        "Space",
+        "Data",
+        "Sensors",
+        "Selection",
+        "Loops",
+        "Binary"
+      ],
+      "theme": "space",
+      "whyItMatters": "Computers are brilliant at patient jobs, like checking every frame of video all night long. Lots of cheap cameras working together, and sharing their data openly, can tell scientists more than one camera ever could. It shows how sensors, data and teamwork turn a beautiful sight into science."
+    },
     {
       "body": [
         "Imagine a robot about the size of a bee, buzzing from flower to flower. Engineers at the Massachusetts Institute of Technology (MIT) in the USA are getting closer to that idea. On 18 November 2026 they described a new insect-sized flying robot in the journal Science Robotics.",
