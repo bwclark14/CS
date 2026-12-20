@@ -3,6 +3,475 @@
  "stories": [
   {
    "body": [
+    "Every weather forecast starts with readings. Satellites, weather stations, buoys at sea, ships, aircraft and weather balloons measure things like temperature, wind and air pressure all around the world.",
+    "Usually, powerful supercomputers first turn all those readings into one detailed picture of the air right now. Then they use the rules of physics to work out what happens next. This can take hours of computer time.",
+    "The European Centre for Medium-Range Weather Forecasts (ECMWF) is testing a different idea, called AI-DOP. It is a machine learning model that learned to forecast straight from the readings themselves. It looks at the last 30 hours of observations, in five 6-hour chunks, then predicts what comes next. New readings are processed every 10 minutes, so a forecast can be ready within minutes of fresh data arriving.",
+    "But an AI is only as good as the data it is given. In one test, a few buoys sent air pressure readings that were far too low. The AI drew small fake areas of low pressure that did not exist. A quality check that throws out readings far from what was expected fixed the problem. When the team removed a whole group of satellite readings, the forecasts got noticeably worse, especially further ahead.",
+    "AI-DOP is still a prototype, not the main forecast. In one test it predicted a big autumn storm three days ahead about as well as the usual systems, but the team says one example does not prove it works every time. Experts say AI forecasting will need good weather sensors all over the world, not just fast computers."
+   ],
+   "connections": {
+    "groups": [
+     {
+      "explain": "These are all types of weather. Snow and Thunder look like they belong here too, but they are needed in the last group.",
+      "name": "Kinds of weather",
+      "words": [
+       "Drizzle",
+       "Sleet",
+       "Fog",
+       "Mist"
+      ]
+     },
+     {
+      "explain": "Each one measures the weather and sends readings that forecasts are built from, like the ones AI-DOP uses.",
+      "name": "Where weather data comes from",
+      "words": [
+       "Satellite",
+       "Buoy",
+       "Barometer",
+       "Rain gauge"
+      ]
+     },
+     {
+      "explain": "Programs use these checks to spot data that is missing, the wrong kind or not sensible before it is used.",
+      "name": "Ways to validate data",
+      "words": [
+       "Range check",
+       "Type check",
+       "Length check",
+       "Presence check"
+      ]
+     },
+     {
+      "explain": "Brainstorm, snowstorm, thunderstorm and sandstorm. Snow and Thunder are the red herrings, because they also look like kinds of weather.",
+      "name": "___storm",
+      "words": [
+       "Brain",
+       "Snow",
+       "Thunder",
+       "Sand"
+      ]
+     }
+    ],
+    "title": "Weather data"
+   },
+   "date": "2026-12-20",
+   "discussion": [
+    "Why do you think a few wrong buoy readings could change a whole weather forecast? Can you think of a time when one wrong fact spoiled a bigger piece of work?",
+    "Some parts of the world have far fewer weather stations than others. Some people think AI will make forecasts fairer for everyone. Others worry the places with the least data will get the worst forecasts. What do you think, and what could help?",
+    "If you were in charge of a weather forecast, would you trust a fast AI forecast or a slower traditional one? Would your answer change if a big storm was coming?",
+    "The team said one good storm forecast does not prove the AI always works. How many tests do you think you would need before you trusted a new forecast, and what would you measure?",
+    "Design challenge: plan a simple weather station for your school playground. Which sensors would it have, and what checks would your program make to spot a broken sensor?"
+   ],
+   "extras": [
+    {
+     "answer": 1,
+     "explain": "Only 996 is outside 1000 to 1020, so 3 are kept and 1 is rejected. 'Kept 2, rejected 2' is tempting if you reject 1020, but 1020 is not more than 1020, so it is kept.",
+     "inputs": [
+      1005,
+      996,
+      1020,
+      1013
+     ],
+     "lines": [
+      {
+       "code": "SET guess TO 1010",
+       "indent": 0
+      },
+      {
+       "code": "SET kept TO 0",
+       "indent": 0
+      },
+      {
+       "code": "SET rejected TO 0",
+       "indent": 0
+      },
+      {
+       "code": "REPEAT 4 TIMES",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE pressure FROM SENSOR",
+       "indent": 1
+      },
+      {
+       "code": "IF pressure < guess - 10 OR pressure > guess + 10 THEN",
+       "indent": 1
+      },
+      {
+       "code": "SET rejected TO rejected + 1",
+       "indent": 2
+      },
+      {
+       "code": "ELSE",
+       "indent": 1
+      },
+      {
+       "code": "SET kept TO kept + 1",
+       "indent": 2
+      },
+      {
+       "code": "END IF",
+       "indent": 1
+      },
+      {
+       "code": "END REPEAT",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Kept \" & kept & \", rejected \" & rejected TO DISPLAY",
+       "indent": 0
+      }
+     ],
+     "options": [
+      "Kept 2, rejected 2",
+      "Kept 3, rejected 1",
+      "Kept 4, rejected 0",
+      "Kept 1, rejected 3"
+     ],
+     "question": "What will be displayed?",
+     "strand": "Understanding the world through computational thinking",
+     "task": "This made-up program checks 4 buoy readings of air pressure. It expected about 1010. A reading more than 10 below or more than 10 above that is rejected. The readings are 1005, 996, 1020 and 1013.",
+     "title": "Check the buoys",
+     "trace": {
+      "cols": [
+       "Step",
+       "pressure",
+       "rejected?",
+       "kept",
+       "rejected"
+      ],
+      "rows": [
+       [
+        "Start",
+        "-",
+        "-",
+        "0",
+        "0"
+       ],
+       [
+        "Loop 1",
+        "1005",
+        "no",
+        "1",
+        "0"
+       ],
+       [
+        "Loop 2",
+        "996",
+        "yes",
+        "1",
+        "1"
+       ],
+       [
+        "Loop 3",
+        "1020",
+        "no",
+        "2",
+        "1"
+       ],
+       [
+        "Loop 4",
+        "1013",
+        "no",
+        "3",
+        "1"
+       ]
+      ]
+     },
+     "type": "predict",
+     "why": "A quality check that threw out pressure readings far from what was expected stopped the AI drawing fake low-pressure areas."
+    },
+    {
+     "answer": 2,
+     "bug": 5,
+     "explain": "SET total TO temp throws away the old total each time, so only the last good reading is left. 'SET total TO total + 1' is tempting because it looks like a running total, but it counts readings instead of adding their values, so it would show 3.",
+     "fixes": [
+      "SET total TO total + 1",
+      "SET total TO temp + 1",
+      "SET total TO total + temp",
+      "SET total TO total - temp"
+     ],
+     "lines": [
+      {
+       "code": "SET total TO 0",
+       "indent": 0
+      },
+      {
+       "code": "SET count TO 0",
+       "indent": 0
+      },
+      {
+       "code": "REPEAT 4 TIMES",
+       "indent": 0
+      },
+      {
+       "code": "RECEIVE temp FROM SENSOR",
+       "indent": 1
+      },
+      {
+       "code": "IF temp > -50 AND temp < 60 THEN",
+       "indent": 1
+      },
+      {
+       "code": "SET total TO temp",
+       "indent": 2
+      },
+      {
+       "code": "SET count TO count + 1",
+       "indent": 2
+      },
+      {
+       "code": "END IF",
+       "indent": 1
+      },
+      {
+       "code": "END REPEAT",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Good readings: \" & count TO DISPLAY",
+       "indent": 0
+      },
+      {
+       "code": "SEND \"Total: \" & total TO DISPLAY",
+       "indent": 0
+      }
+     ],
+     "strand": "Designing, building and testing computing solutions",
+     "task": "A weather station program receives 4 temperature readings. It ignores impossible readings (not between -50 and 60) and adds up the good ones. In testing, readings 5, 7, 999 and 4 showed 'Total: 4' instead of 'Total: 16'. Find the faulty line and choose the fix.",
+     "tests": [
+      {
+       "expect": [
+        "Good readings: 3",
+        "Total: 16"
+       ],
+       "inputs": [
+        5,
+        7,
+        999,
+        4
+       ]
+      },
+      {
+       "expect": [
+        "Good readings: 3",
+        "Total: 15"
+       ],
+       "inputs": [
+        10,
+        -80,
+        2,
+        3
+       ]
+      }
+     ],
+     "title": "The total that kept forgetting",
+     "type": "bug",
+     "why": "Weather computers must add up and check thousands of sensor readings, and one wrong line can spoil the result."
+    },
+    {
+     "explain": "Facts can be checked against evidence, such as test results. Opinions often use words like 'should', 'more important' or 'will'. The fake low-pressure statement is the tricky one: it sounds like a criticism, but it is a fact the team measured.",
+     "statements": [
+      {
+       "explain": "This is how the system works, and the forecasting centre describes it.",
+       "fact": true,
+       "text": "AI-DOP looks at the last 30 hours of weather readings before it forecasts."
+      },
+      {
+       "explain": "This is a prediction about the future, and many people would disagree.",
+       "fact": false,
+       "text": "AI forecasts will soon replace weather scientists."
+      },
+      {
+       "explain": "The team saw this happen in a test and reported it.",
+       "fact": true,
+       "text": "Some buoy readings that were far too low created fake low-pressure areas."
+      },
+      {
+       "explain": "This is a judgement about what matters most, so people can reasonably disagree.",
+       "fact": false,
+       "text": "Fast forecasts are more important than accurate ones."
+      },
+      {
+       "explain": "The forecasting centre says it is still experimental.",
+       "fact": true,
+       "text": "AI-DOP is still a prototype, not the main forecast."
+      },
+      {
+       "explain": "'Should' tells you this is someone's view about what ought to happen.",
+       "fact": false,
+       "text": "Every country should pay for more weather stations."
+      }
+     ],
+     "strand": "Searching, processing and managing information responsibly",
+     "task": "Decide whether each statement is a fact that can be checked, or an opinion that people might disagree with.",
+     "title": "AI weather: fact or opinion?",
+     "type": "factop",
+     "why": "AI forecasting is exciting news, so it helps to separate what the tests showed from what people think or hope."
+    },
+    {
+     "explain": "Input is data coming in from sensors, process is what the computer does with it, and output is the result people see. The quality check is the most tempting one to misplace: a reading is thrown away, but that is the computer working on the data, so it is process.",
+     "items": [
+      {
+       "bucket": 0,
+       "explain": "The buoy's sensor collects data from the real world, so it is input.",
+       "text": "A buoy at sea measures air pressure"
+      },
+      {
+       "bucket": 0,
+       "explain": "This is a sensor reading going into the system, so it is input.",
+       "text": "A weather balloon records the temperature high in the sky"
+      },
+      {
+       "bucket": 1,
+       "explain": "Checking and rejecting data is something the computer does to the data, so it is process. It is tempting to call it output because a reading leaves, but nothing is shown to anyone.",
+       "text": "A quality check throws out a reading that is far too low"
+      },
+      {
+       "bucket": 1,
+       "explain": "Working with the data to make a prediction is processing.",
+       "text": "The AI finds patterns in the last 30 hours of readings"
+      },
+      {
+       "bucket": 2,
+       "explain": "The map shows the result to people, so it is output.",
+       "text": "A forecast map appears on a TV weather report"
+      },
+      {
+       "bucket": 2,
+       "explain": "The warning is the result being displayed, so it is output.",
+       "text": "A phone app shows a storm warning"
+      }
+     ],
+     "strand": "Understanding and analysing computing technology",
+     "task": "Sort each part of the AI weather forecasting system into Input, Process or Output.",
+     "title": "Weather data: in, process, out",
+     "type": "sort",
+     "why": "AI-DOP is a computer system that takes in sensor readings, processes them and gives out forecasts, so its parts fit input, process and output."
+    }
+   ],
+   "headline": "Forecasters test an AI that learns straight from weather sensors",
+   "id": "2026-12-20-ai-weather-from-sensors",
+   "illustration": "data",
+   "imageAlt": "Illustration of a satellite, a weather balloon, a cloud, a weather station and a floating buoy, each sending dashed lines of data into a computer box that shows a coloured grid map. One reading on the way has been crossed out.",
+   "keywords": [
+    {
+     "meaning": "A measurement of the real world, such as temperature or wind speed, taken by a sensor or a person.",
+     "term": "Observation"
+    },
+    {
+     "meaning": "Checking that data is sensible before a program uses it, for example that a reading is within a possible range.",
+     "term": "Data validation"
+    },
+    {
+     "meaning": "A kind of AI where a computer learns patterns from lots of examples, instead of a person writing every rule.",
+     "term": "Machine learning"
+    },
+    {
+     "meaning": "An early test version of a new idea, built to find problems before anything is used for real.",
+     "term": "Prototype"
+    }
+   ],
+   "newsDate": "3 November 2026",
+   "quiz": [
+    {
+     "answer": 0,
+     "explain": "AI-DOP learned to forecast straight from observations. Using the rules of physics is tempting, but that is how traditional forecasts work after building a picture of the air first.",
+     "options": [
+      "It makes forecasts straight from the readings sent in by sensors",
+      "It uses only satellite photos of clouds to make its forecasts",
+      "It needs a person to check every forecast before it is made",
+      "It works out the weather using the rules of physics alone"
+     ],
+     "q": "What is different about the AI-DOP forecasting system?",
+     "strand": "The news"
+    },
+    {
+     "answer": 1,
+     "explain": "The bad readings made the AI draw small low-pressure areas that were not real, until a quality check threw them out. The AI refusing to forecast is tempting, but it carried on and used the bad data, which is why checking matters.",
+     "options": [
+      "The buoys stopped sending any readings at all",
+      "The forecast showed fake areas of low pressure",
+      "The AI refused to make any forecast that day",
+      "The satellites sent the wrong readings as well"
+     ],
+     "q": "What went wrong when some buoys sent air pressure readings that were far too low?",
+     "strand": "The news"
+    },
+    {
+     "answer": 2,
+     "explain": "A sensor collects data from the real world and sends it into the computer, so it is input. Output is tempting because the sensor sends readings out of the balloon, but those readings are input for the forecasting computer.",
+     "options": [
+      "An output device",
+      "A processor",
+      "An input device",
+      "A storage device"
+     ],
+     "q": "A weather balloon carries a sensor that measures temperature high in the sky. In a computer system, what is that sensor?",
+     "strand": "Understanding and analysing computing technology"
+    },
+    {
+     "answer": 0,
+     "explain": "Checking that a value is between a lowest and highest limit is a range check, a type of data validation. A length check is tempting, but that counts how many characters something has, not how big a number is.",
+     "options": [
+      "A range check",
+      "A loop",
+      "A length check",
+      "A search"
+     ],
+     "q": "A program accepts a temperature reading only if it is between -50 and 60 degrees. What is this kind of check called?",
+     "strand": "Searching, processing and managing information responsibly"
+    },
+    {
+     "answer": 3,
+     "explain": "Machine learning finds patterns in many past examples. A programmer typing in rules is tempting, but that is how a rule-based program works, not machine learning.",
+     "options": [
+      "A programmer types in a rule for every type of weather",
+      "It copies the forecast from the TV each morning",
+      "It looks out of the window using a camera",
+      "It finds patterns in lots of past weather data"
+     ],
+     "q": "How does a machine learning weather model learn to make forecasts?",
+     "strand": "Understanding and analysing computing technology"
+    },
+    {
+     "answer": 1,
+     "explain": "There are 6 lots of 10 minutes in an hour, and 6 x 24 = 144. 240 is tempting if you multiply 24 by 10, but that mixes up minutes per check with checks per hour.",
+     "options": [
+      "240",
+      "144",
+      "60",
+      "100"
+     ],
+     "q": "Challenge: new weather readings are processed every 10 minutes, all day and all night. How many times is that in 24 hours?",
+     "strand": "Understanding the world through computational thinking"
+    }
+   ],
+   "sources": [
+    {
+     "title": "ECMWF: From observations to forecasts: bringing AI-DOP into real time (3 November 2026)",
+     "url": "https://www.ecmwf.int/node/38431"
+    },
+    {
+     "title": "Vaisala: Why observations matter more than ever in the age of AI forecasting",
+     "url": "https://www.vaisala.com/en/expert-article/why-observations-matter-more-ever-age-ai-forecasting"
+    }
+   ],
+   "standfirst": "Weather scientists are testing an AI that makes forecasts straight from the readings sent in by satellites, balloons, buoys and weather stations. It shows why good data matters so much.",
+   "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/><rect x=\"70\" y=\"40\" width=\"34\" height=\"26\" rx=\"4\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"26\" y=\"45\" width=\"40\" height=\"16\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"108\" y=\"45\" width=\"40\" height=\"16\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><ellipse cx=\"230\" cy=\"70\" rx=\"30\" ry=\"36\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"230\" y1=\"106\" x2=\"230\" y2=\"140\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"221\" y=\"140\" width=\"18\" height=\"14\" rx=\"2\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><g fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"><circle cx=\"380\" cy=\"80\" r=\"30\"/><circle cx=\"415\" cy=\"66\" r=\"36\"/><circle cx=\"452\" cy=\"82\" r=\"28\"/><rect x=\"380\" y=\"82\" width=\"74\" height=\"28\" stroke=\"none\"/></g><path d=\"M392 122 l-6 14 M414 122 l-6 14 M436 122 l-6 14\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M0 300 Q40 288 80 300 T160 300 T240 300 T320 300 L320 360 L0 360 Z\" fill=\"var(--ill-2)\"/><path d=\"M120 296 L170 296 L160 316 L130 316 Z\" fill=\"var(--hot)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><rect x=\"141\" y=\"256\" width=\"8\" height=\"40\" fill=\"var(--ink)\"/><circle cx=\"145\" cy=\"252\" r=\"7\" fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"250\" y=\"250\" width=\"40\" height=\"40\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"270\" y1=\"250\" x2=\"270\" y2=\"215\" stroke=\"var(--ink)\" stroke-width=\"3\"/><g fill=\"var(--accent)\" stroke=\"var(--ink)\" stroke-width=\"2\"><circle cx=\"252\" cy=\"212\" r=\"7\"/><circle cx=\"288\" cy=\"212\" r=\"7\"/></g><line x1=\"252\" y1=\"212\" x2=\"288\" y2=\"212\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"440\" y=\"170\" width=\"170\" height=\"150\" rx=\"14\" fill=\"var(--card)\" stroke=\"var(--ink)\" stroke-width=\"4\"/><rect x=\"458\" y=\"188\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--accent)\"/><rect x=\"486\" y=\"188\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"514\" y=\"188\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--hot)\"/><rect x=\"542\" y=\"188\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"570\" y=\"188\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--accent)\"/><rect x=\"458\" y=\"218\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--hot)\"/><rect x=\"486\" y=\"218\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"514\" y=\"218\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--accent)\"/><rect x=\"542\" y=\"218\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"570\" y=\"218\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--hot)\"/><rect x=\"458\" y=\"248\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--accent)\"/><rect x=\"486\" y=\"248\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"514\" y=\"248\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--hot)\"/><rect x=\"542\" y=\"248\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"570\" y=\"248\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--accent)\"/><rect x=\"458\" y=\"278\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--hot)\"/><rect x=\"486\" y=\"278\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"514\" y=\"278\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--accent)\"/><rect x=\"542\" y=\"278\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--ill-2)\"/><rect x=\"570\" y=\"278\" width=\"24\" height=\"26\" rx=\"3\" fill=\"var(--hot)\"/><circle cx=\"372\" cy=\"230\" r=\"14\" fill=\"var(--card)\" stroke=\"var(--hot)\" stroke-width=\"4\"/><path d=\"M362 220 L382 240 M382 220 L362 240\" stroke=\"var(--hot)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M105 55 Q400 200 438 245\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/><path d=\"M238 150 Q400 200 438 245\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/><path d=\"M452 112 Q400 200 438 245\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/><path d=\"M150 248 Q400 200 438 245\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/><path d=\"M290 262 Q400 200 438 245\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2\" stroke-dasharray=\"6 6\" opacity=\"0.7\"/></svg>",
+   "tags": [
+    "AI",
+    "Frontier tech",
+    "Weather",
+    "Sensors",
+    "Machine learning",
+    "Testing"
+   ],
+   "theme": "data",
+   "whyItMatters": "Forecasts help farmers, pilots, ships and families plan their day and stay safe. AI could make forecasts much faster and cheaper to run, but this story shows that a computer can only be as good as the data going in. Checking data before you use it is one of the most important jobs in computing."
+  },
+  {
+   "body": [
     "Bluebottles are small blue sea creatures that float on top of the water. Their long tentacles can give a painful sting. Lifesavers in Australia treat tens of thousands of stings each year, and most are from bluebottles.",
     "Now researchers at UNSW Sydney, a university, have worked with Surf Life Saving Australia to build a bluebottle forecast. It was launched on 3 December, as the Australian summer began. It covers beaches in New South Wales and Queensland and looks up to three days ahead.",
     "The forecast uses artificial intelligence (AI). The team trained it on years of records of stings that lifesavers had treated. They also gave it data about wind, ocean currents and the features of each beach. The AI learned which patterns usually come before a busy bluebottle day.",
@@ -23959,407 +24428,7 @@
    ],
    "theme": "robots",
    "whyItMatters": "Robots that move around people need to be safe as well as clever. SANDO shows how breaking a hard problem into clear steps, and repeating them many times a second, lets a computer make safe decisions in a world that keeps changing."
-  },
-  {
-   "body": [
-    "Every computer has a CPU, the central processing unit. It is the part that carries out instructions, like a brain following a recipe. Most of the CPUs in Europe's biggest computers have been designed by companies in the USA.",
-    "In September, a French company called SiPearl delivered the first samples of a new CPU called Rhea1. It was designed in Europe, and it is being built into JUPITER, Europe's fastest working supercomputer, at a research centre in Jülich, Germany.",
-    "Rhea1 has 80 cores. A core is like a separate worker inside the chip. With 80 of them, the chip can split a huge job into pieces and work on many pieces at the same time.",
-    "JUPITER is an exascale supercomputer. That means it can do at least a billion billion calculations every second. Scientists use machines like this to predict the weather, study climate change, design medicines and train AI.",
-    "Europe wanted its own chip so it relies less on other countries for important technology. A second chip, Rhea2, is planned for another supercomputer in France."
-   ],
-   "connections": {
-    "groups": [
-     {
-      "explain": "Key hardware: the processor, memory, graphics processor and the solid-state drive that stores files.",
-      "name": "Parts inside a computer",
-      "words": [
-       "CPU",
-       "RAM",
-       "GPU",
-       "SSD"
-      ]
-     },
-     {
-      "explain": "Each unit is about a thousand times bigger than the one before.",
-      "name": "Units of data",
-      "words": [
-       "Byte",
-       "Kilobyte",
-       "Megabyte",
-       "Gigabyte"
-      ]
-     },
-     {
-      "explain": "Big scientific problems that need billions of calculations.",
-      "name": "Supercomputers help study…",
-      "words": [
-       "Weather",
-       "Medicines",
-       "Climate",
-       "Volcanoes"
-      ]
-     },
-     {
-      "explain": "Each has a core in its centre. CPU was the red herring: chips have cores too, but it belongs with the computer parts.",
-      "name": "Things with a core",
-      "words": [
-       "Apple",
-       "Earth",
-       "Pear",
-       "Reactor"
-      ]
-     }
-    ],
-    "title": "Super computing"
-   },
-   "date": "2026-10-20",
-   "discussion": [
-    "Why might a country or region want to design its own computer chips instead of buying them from elsewhere?",
-    "If a supercomputer could answer one question for you, what would you ask it to work on?",
-    "Splitting a big job between 80 workers sounds faster. Can you think of a job that does not get faster with more workers?",
-    "Supercomputers use huge amounts of electricity. How should scientists balance this against what they discover?"
-   ],
-   "extras": [
-    {
-     "alternatives": [
-      [
-       1,
-       0,
-       2,
-       3,
-       4,
-       5,
-       6
-      ],
-      [
-       0,
-       1,
-       2,
-       4,
-       3,
-       5,
-       6
-      ],
-      [
-       1,
-       0,
-       2,
-       4,
-       3,
-       5,
-       6
-      ]
-     ],
-     "distractors": [
-      {
-       "code": "SET rounds TO rounds - 1",
-       "indent": 1
-      }
-     ],
-     "explain": "Both counters are set up before the loop. Each time round, 8 pieces are finished and 1 is added to rounds. The answer is 10. Taking 1 away from rounds would count backwards and give -10.",
-     "lines": [
-      {
-       "code": "SET piecesLeft TO 80",
-       "indent": 0
-      },
-      {
-       "code": "SET rounds TO 0",
-       "indent": 0
-      },
-      {
-       "code": "WHILE piecesLeft > 0 DO",
-       "indent": 0
-      },
-      {
-       "code": "SET piecesLeft TO piecesLeft - 8",
-       "indent": 1
-      },
-      {
-       "code": "SET rounds TO rounds + 1",
-       "indent": 1
-      },
-      {
-       "code": "END WHILE",
-       "indent": 0
-      },
-      {
-       "code": "SEND \"Rounds needed: \" & rounds TO DISPLAY",
-       "indent": 0
-      }
-     ],
-     "strand": "Designing, building and testing computing solutions",
-     "task": "A job has 80 pieces and the chip has 8 free cores. Each round, every core finishes one piece. Put the lines in order to count how many rounds the job takes. One line doesn't belong.",
-     "title": "Sharing work between cores",
-     "type": "parsons",
-     "why": "Builds a program that splits a big job between cores."
-    },
-    {
-     "answer": 2,
-     "bug": 2,
-     "explain": "< means 'less than', so the chip slowed down whenever it was cooler than 90°C. Using > 90 slows it only when it's hotter. Using = 90 would only work at exactly 90°C, and speed is the wrong thing to test.",
-     "fixes": [
-      "IF temperature = 90 THEN",
-      "IF speed > 90 THEN",
-      "IF temperature > 90 THEN",
-      "IF temperature < 9 THEN"
-     ],
-     "lines": [
-      {
-       "code": "SET speed TO 3",
-       "indent": 0
-      },
-      {
-       "code": "RECEIVE temperature FROM SENSOR",
-       "indent": 0
-      },
-      {
-       "code": "IF temperature < 90 THEN",
-       "indent": 0
-      },
-      {
-       "code": "SET speed TO speed - 1",
-       "indent": 1
-      },
-      {
-       "code": "SEND \"Too hot! Speed now \" & speed TO DISPLAY",
-       "indent": 1
-      },
-      {
-       "code": "ELSE",
-       "indent": 0
-      },
-      {
-       "code": "SEND \"Temperature OK\" TO DISPLAY",
-       "indent": 1
-      },
-      {
-       "code": "END IF",
-       "indent": 0
-      }
-     ],
-     "strand": "Designing, building and testing computing solutions",
-     "task": "A chip should slow down when it gets hotter than 90°C, to protect itself. In testing it slows down when it's cool, and keeps racing when it's hot! Find the bug, then choose the fix.",
-     "tests": [
-      {
-       "expect": [
-        "Too hot! Speed now 2"
-       ],
-       "inputs": [
-        95
-       ]
-      },
-      {
-       "expect": [
-        "Temperature OK"
-       ],
-       "inputs": [
-        50
-       ]
-      }
-     ],
-     "title": "Too hot to handle",
-     "type": "bug",
-     "why": "Real chips protect themselves from overheating with exactly this kind of check."
-    },
-    {
-     "bits": 8,
-     "explain": "80 = 64 + 16, so in binary it's 01010000. Each place is worth double the one to its right.",
-     "strand": "Understanding and analysing computing technology",
-     "target": 80,
-     "task": "Switch bits on to make 80, the number of cores in the Rhea1 chip.",
-     "title": "80 cores in binary",
-     "type": "binary",
-     "why": "Rhea1's 80 cores give a real number from the story to convert."
-    },
-    {
-     "blanks": [
-      {
-       "answer": 2,
-       "options": [
-        ">=",
-        "<",
-        ">",
-        "="
-       ]
-      },
-      {
-       "answer": 1,
-       "options": [
-        "-",
-        "+",
-        "*",
-        "/"
-       ]
-      },
-      {
-       "answer": 3,
-       "options": [
-        "temperature",
-        "70",
-        "\"fanSpeed\"",
-        "fanSpeed"
-       ]
-      }
-     ],
-     "explain": "The loop keeps going while the temperature is more than 70, so the test is > 70. Using >= would keep the fan speeding up even at exactly 70°C. Adding 1 speeds the fan up each time. The last gap needs the variable fanSpeed without quotes: in quotes it would display the word \"fanSpeed\" instead of the number.",
-     "lines": [
-      {
-       "code": "SET fanSpeed TO 0",
-       "indent": 0
-      },
-      {
-       "code": "RECEIVE temperature FROM SENSOR",
-       "indent": 0
-      },
-      {
-       "code": "WHILE temperature {0} 70 DO",
-       "indent": 0
-      },
-      {
-       "code": "SET fanSpeed TO fanSpeed {1} 1",
-       "indent": 1
-      },
-      {
-       "code": "RECEIVE temperature FROM SENSOR",
-       "indent": 1
-      },
-      {
-       "code": "END WHILE",
-       "indent": 0
-      },
-      {
-       "code": "SEND \"Fan speed: \" & {2} TO DISPLAY",
-       "indent": 0
-      }
-     ],
-     "strand": "Designing, building and testing computing solutions",
-     "task": "While the chip is hotter than 70°C, the fan speeds up by 1 and the temperature is checked again. When the chip has cooled to 70°C or below, the program shows the fan speed.",
-     "tests": [
-      {
-       "expect": [
-        "Fan speed: 3"
-       ],
-       "inputs": [
-        85,
-        80,
-        72,
-        70
-       ]
-      }
-     ],
-     "title": "Cooling fan",
-     "type": "complete",
-     "why": "Chips need cooling to keep working, and a fan that speeds up while the chip stays hot is a natural WHILE loop."
-    }
-   ],
-   "headline": "Europe's own brain chip arrives for its fastest supercomputer",
-   "id": "2026-10-20-jupiter-rhea1-chip",
-   "illustration": "chip",
-   "imageAlt": "Illustration of a large processor chip with a grid of 80 small cores, sitting in front of rows of supercomputer cabinets.",
-   "keywords": [
-    {
-     "meaning": "Central processing unit: the part of a computer that carries out program instructions.",
-     "term": "CPU"
-    },
-    {
-     "meaning": "One processing unit inside a CPU. More cores means more tasks can run at the same time.",
-     "term": "Core"
-    },
-    {
-     "meaning": "A very powerful computer made from thousands of processors working together.",
-     "term": "Supercomputer"
-    },
-    {
-     "meaning": "Able to do at least a billion billion (10^18) calculations every second.",
-     "term": "Exascale"
-    }
-   ],
-   "newsDate": "22 September 2026",
-   "quiz": [
-    {
-     "answer": 1,
-     "explain": "CPU stands for Central Processing Unit, the part that carries out the instructions in a program.",
-     "options": [
-      "Computer Processing Unit",
-      "Central Processing Unit",
-      "Central Program Utility",
-      "Core Processing Unit"
-     ],
-     "q": "What does CPU stand for?",
-     "strand": "Understanding and analysing computing technology"
-    },
-    {
-     "answer": 2,
-     "explain": "Rhea1 has 80 cores, so it can work on many parts of a job at the same time.",
-     "options": [
-      "8",
-      "64",
-      "80",
-      "800"
-     ],
-     "q": "How many cores does the new Rhea1 chip have?",
-     "strand": "The news"
-    },
-    {
-     "answer": 3,
-     "explain": "Splitting work so several parts happen at once is called parallel processing. Cores don't add memory or storage, and one instruction still runs at the same speed.",
-     "options": [
-      "Each core stores a different part of the job's files",
-      "More cores give the computer more memory",
-      "Each core makes single instructions run faster",
-      "Different parts of the job can run at the same time"
-     ],
-     "q": "Why do lots of cores help a computer finish big jobs faster?",
-     "strand": "Understanding and analysing computing technology"
-    },
-    {
-     "answer": 0,
-     "explain": "All 80 pieces run at once, so it takes about 1 second. Real jobs rarely split this perfectly, but the idea is the same.",
-     "options": [
-      "About 1 second instead of 80",
-      "About 40 seconds instead of 80",
-      "About 79 seconds instead of 80",
-      "80 seconds either way"
-     ],
-     "q": "A job has 80 equal pieces. Each core does one piece in 1 second. Roughly how long do 80 cores take, compared with 1 core?",
-     "strand": "Understanding the world through computational thinking"
-    },
-    {
-     "answer": 3,
-     "explain": "1010000 = 64 + 16 = 80. The others are 96, 72 and 84. Place values from the left are 64, 32, 16, 8, 4, 2, 1.",
-     "options": [
-      "1100000",
-      "1001000",
-      "1010100",
-      "1010000"
-     ],
-     "q": "Challenge: which binary number equals 80?",
-     "strand": "Understanding and analysing computing technology"
-    }
-   ],
-   "sources": [
-    {
-     "title": "Bull: SiPearl delivers the first Rhea1 CPUs for integration into JUPITER",
-     "url": "https://www.bull.com/en/press-releases/sipearl-delivers-the-first-rhea1-cpus-to-bull-for-integration-into-jupiter-europes-fastest-operating-supercomputer"
-    },
-    {
-     "title": "Electronics World: SiPearl's first Rhea1 CPUs to go into JUPITER",
-     "url": "https://www.electronicsworld.co.uk/sipearls-first-rhea1-cpus-to-go-into-jupiter-europes-fastest-operating-supercomputer/42574/"
-    }
-   ],
-   "standfirst": "A processor with 80 cores, designed in Europe, is being fitted into JUPITER, a giant computer in Germany that can do a billion billion sums every second.",
-   "svg": "<svg viewBox=\"0 0 640 360\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect width=\"640\" height=\"360\" fill=\"var(--ill-bg)\"/>\n<rect x=\"20\" y=\"30\" width=\"90\" height=\"200\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"30\" y1=\"50\" x2=\"100\" y2=\"50\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"68\" x2=\"100\" y2=\"68\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"86\" x2=\"100\" y2=\"86\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"104\" x2=\"100\" y2=\"104\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"122\" x2=\"100\" y2=\"122\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"140\" x2=\"100\" y2=\"140\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"158\" x2=\"100\" y2=\"158\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"176\" x2=\"100\" y2=\"176\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"194\" x2=\"100\" y2=\"194\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"30\" y1=\"212\" x2=\"100\" y2=\"212\" stroke=\"var(--card)\" stroke-width=\"5\"/><rect x=\"130\" y=\"30\" width=\"90\" height=\"200\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"140\" y1=\"50\" x2=\"210\" y2=\"50\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"68\" x2=\"210\" y2=\"68\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"86\" x2=\"210\" y2=\"86\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"104\" x2=\"210\" y2=\"104\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"122\" x2=\"210\" y2=\"122\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"140\" x2=\"210\" y2=\"140\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"158\" x2=\"210\" y2=\"158\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"176\" x2=\"210\" y2=\"176\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"194\" x2=\"210\" y2=\"194\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"140\" y1=\"212\" x2=\"210\" y2=\"212\" stroke=\"var(--card)\" stroke-width=\"5\"/><rect x=\"240\" y=\"30\" width=\"90\" height=\"200\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"250\" y1=\"50\" x2=\"320\" y2=\"50\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"68\" x2=\"320\" y2=\"68\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"86\" x2=\"320\" y2=\"86\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"104\" x2=\"320\" y2=\"104\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"122\" x2=\"320\" y2=\"122\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"140\" x2=\"320\" y2=\"140\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"158\" x2=\"320\" y2=\"158\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"176\" x2=\"320\" y2=\"176\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"194\" x2=\"320\" y2=\"194\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"250\" y1=\"212\" x2=\"320\" y2=\"212\" stroke=\"var(--card)\" stroke-width=\"5\"/><rect x=\"350\" y=\"30\" width=\"90\" height=\"200\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"360\" y1=\"50\" x2=\"430\" y2=\"50\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"68\" x2=\"430\" y2=\"68\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"86\" x2=\"430\" y2=\"86\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"104\" x2=\"430\" y2=\"104\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"122\" x2=\"430\" y2=\"122\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"140\" x2=\"430\" y2=\"140\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"158\" x2=\"430\" y2=\"158\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"176\" x2=\"430\" y2=\"176\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"194\" x2=\"430\" y2=\"194\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"360\" y1=\"212\" x2=\"430\" y2=\"212\" stroke=\"var(--card)\" stroke-width=\"5\"/><rect x=\"460\" y=\"30\" width=\"90\" height=\"200\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"470\" y1=\"50\" x2=\"540\" y2=\"50\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"68\" x2=\"540\" y2=\"68\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"86\" x2=\"540\" y2=\"86\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"104\" x2=\"540\" y2=\"104\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"122\" x2=\"540\" y2=\"122\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"140\" x2=\"540\" y2=\"140\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"158\" x2=\"540\" y2=\"158\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"176\" x2=\"540\" y2=\"176\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"194\" x2=\"540\" y2=\"194\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"470\" y1=\"212\" x2=\"540\" y2=\"212\" stroke=\"var(--card)\" stroke-width=\"5\"/><rect x=\"570\" y=\"30\" width=\"90\" height=\"200\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/><line x1=\"580\" y1=\"50\" x2=\"650\" y2=\"50\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"68\" x2=\"650\" y2=\"68\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"86\" x2=\"650\" y2=\"86\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"104\" x2=\"650\" y2=\"104\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"122\" x2=\"650\" y2=\"122\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"140\" x2=\"650\" y2=\"140\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"158\" x2=\"650\" y2=\"158\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"176\" x2=\"650\" y2=\"176\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"194\" x2=\"650\" y2=\"194\" stroke=\"var(--card)\" stroke-width=\"5\"/><line x1=\"580\" y1=\"212\" x2=\"650\" y2=\"212\" stroke=\"var(--card)\" stroke-width=\"5\"/>\n<rect x=\"200\" y=\"100\" width=\"240\" height=\"220\" rx=\"16\" fill=\"var(--ink)\"/>\n<rect x=\"220\" y=\"120\" width=\"200\" height=\"180\" rx=\"12\" fill=\"var(--card)\" stroke=\"var(--hot)\" stroke-width=\"5\"/>\n<rect x=\"250\" y=\"138\" width=\"140\" height=\"118\" rx=\"6\" fill=\"var(--ill-2)\" stroke=\"var(--ink)\" stroke-width=\"3\"/>\n<rect x=\"262\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"262\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"262\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"262\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"262\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"262\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"262\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"262\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"274\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"274\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"274\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"274\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"274\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"274\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"274\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"274\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"286\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"286\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"298\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"298\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"298\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"298\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"298\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"298\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"298\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"298\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"310\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"310\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"322\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"322\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"322\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"322\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"322\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"322\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"322\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"322\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"334\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"334\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"334\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"334\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"334\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"334\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"334\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"334\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"346\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"346\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"358\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"358\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"358\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"358\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"358\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"358\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"358\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"358\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"150\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"162\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"174\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"186\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"198\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--hot)\"/><rect x=\"370\" y=\"210\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"222\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/><rect x=\"370\" y=\"234\" width=\"9\" height=\"9\" rx=\"1\" fill=\"var(--accent)\"/>\n<rect x=\"250\" y=\"266\" width=\"140\" height=\"18\" rx=\"4\" fill=\"var(--ink)\"/>\n<rect x=\"186\" y=\"116\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"116\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"136\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"136\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"156\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"156\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"176\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"176\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"196\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"196\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"216\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"216\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"236\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"236\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"256\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"256\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"276\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"276\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"186\" y=\"296\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/><rect x=\"440\" y=\"296\" width=\"14\" height=\"8\" fill=\"var(--hot)\"/>\n<path d=\"M454 200 C520 200 520 300 600 300\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"6\"/><path d=\"M186 220 C120 220 120 310 40 310\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"6\"/></svg>",
-   "tags": [
-    "Hardware",
-    "Supercomputers",
-    "Frontier tech",
-    "Parallel processing",
-    "Binary"
-   ],
-   "theme": "hardware",
-   "whyItMatters": "Supercomputers help answer some of the biggest questions in science. Who designs and makes the chips inside them matters too, because countries want to be sure they can always get the technology they depend on."
   }
  ],
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }
