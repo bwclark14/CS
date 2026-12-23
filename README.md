@@ -51,3 +51,15 @@ A rebuilt Future Proof for learners aged 11–14 (S1–S3), laid out like The Da
 - `future-proof-2/index.html`: the pupils' unit. Each mission is its own page within the file (`index.html#m1` to `#m12`)
 - `future-proof-2/teacher.html`: teacher notes, KDU map (Third and Fourth Level), AI and safeguarding tiers, answer notes, a check-before-use list, and a tool to open a class's time capsules and export them as CSV. Not linked from the pupils' page
 - `future-proof-2/src/`: the source pieces; run `sh future-proof-2/src/build.sh` to rebuild both pages after editing them
+
+## Head to Head
+
+A live quiz for two players. The quizmaster runs it from one screen, AirPlayed to a TV; each player joins by QR code and gets their own questions on their phone. Five rounds of five questions each, with sudden death for a tie.
+
+- TV screen: https://bwclark14.github.io/CS/quiz/host.html
+- Players: https://bwclark14.github.io/CS/quiz/ (or the QR code)
+- Edit questions and pictures: https://bwclark14.github.io/CS/quiz/setup.html. Changes stay in that browser, so run the quiz from the same one
+- `quiz/pack.json`: the original questions, encrypted because this repository is public. `quiz/tools/pack.mjs` locks and unlocks it with the passphrase. Never commit an unlocked copy
+- `quiz/js/game.js`: the rules. Run the tests with `node --test quiz/tests/*.test.mjs`
+
+Phones and the TV talk through three public MQTT relays at once, using messages encrypted with the room code. The relays are free services with no guarantee, so do a trial run beforehand. Logos are from Simple Icons (CC0) and belong to their owners; the superhero and film pictures are original drawings.
