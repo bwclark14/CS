@@ -62,4 +62,4 @@ A live quiz for two players. The quizmaster runs it from one screen, AirPlayed t
 - `quiz/pack.json`: the original questions, encrypted because this repository is public. `quiz/tools/pack.mjs` locks and unlocks it with the passphrase. Never commit an unlocked copy
 - `quiz/js/game.js`: the rules. Run the tests with `node --test quiz/tests/*.test.mjs`
 
-Phones and the TV talk through three public MQTT relays at once, using messages encrypted with the room code. The relays are free services with no guarantee, so do a trial run beforehand. Logos are from Simple Icons (CC0) and belong to their owners; the superhero and film pictures are original drawings.
+Phones and the TV talk through three public MQTT relays at once, using messages encrypted with the room code. The relays are free services with no guarantee, so do a trial run beforehand. Logos are from Simple Icons (CC0) and belong to their owners; the superhero pictures are original drawings and the film stills (inside the encrypted pack) belong to their owners.

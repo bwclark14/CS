@@ -14,7 +14,7 @@
 
 ## Constraints
 - Static hosting (GitHub Pages) and a public repo: the question pack is committed encrypted, and phones receive only their current question.
-- Pictures are original drawings or CC0 icon data; the setup page lets the quizmaster replace them.
+- Pictures are original drawings, CC0 icon data or film stills supplied by the quizmaster; the setup page lets the quizmaster replace them.
 
 ## Approaches
 1. **Static pages + public MQTT relays (chosen).** No server or account; works across Wi-Fi and mobile data. Relays carry no guarantee, so three are used at once and messages are encrypted with a key derived from the room code.
