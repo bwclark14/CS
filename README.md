@@ -51,3 +51,10 @@ A rebuilt Future Proof for learners aged 11–14 (S1–S3), laid out like The Da
 - `future-proof-2/index.html`: the pupils' unit. Each mission is its own page within the file (`index.html#m1` to `#m12`)
 - `future-proof-2/teacher.html`: teacher notes, KDU map (Third and Fourth Level), AI and safeguarding tiers, answer notes, a check-before-use list, and a tool to open a class's time capsules and export them as CSV. Not linked from the pupils' page
 - `future-proof-2/src/`: the source pieces; run `sh future-proof-2/src/build.sh` to rebuild both pages after editing them
+
+## N5 Maths Marker
+
+A personal marking tool for National 5 Applications of Mathematics (SQA) past papers. Choose a year and Paper 1 or 2, add that year's SQA marking instructions (and optionally the question paper) as a PDF or a PDF link, photograph your answers, and Claude marks each question against the marking instructions, with per-mark feedback and a total for the paper.
+
+- Site: https://bwclark14.github.io/CS/n5-maths-marker/
+- `n5-maths-marker/index.html`: the whole app in one page. It needs your own Anthropic API key (Settings), which is kept only in your browser. PDFs and past results are saved in the browser too.

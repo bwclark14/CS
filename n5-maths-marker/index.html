@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N5 Maths Marker</title>
+<meta name="description" content="Photograph your National 5 Applications of Mathematics past paper answers and have them marked against the SQA marking instructions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231d3a5f%22/%3E%3Cpath d=%22M8 17l5 5 11-12%22 stroke=%22%23ffd166%22 stroke-width=%223.5%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f3ee; --card:#ffffff; --ink:#1c2430; --muted:#5d6878; --line:#dcd8cf;
+  --accent:#1d3a5f; --accent-ink:#ffffff; --hi:#ffd166;
+  --good:#1f7a4d; --good-bg:#e3f4ea; --part:#9a6200; --part-bg:#fdf1d8; --bad:#b3261e; --bad-bg:#fbe6e4;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161c; --card:#1b212a; --ink:#e8ecf1; --muted:#9aa5b4; --line:#2e3742;
+    --accent:#8fb4e8; --accent-ink:#0f1a28; --hi:#ffd166;
+    --good:#6fd39f; --good-bg:#16332440; --part:#f2c063; --part-bg:#3a2d1240; --bad:#f28b82; --bad-bg:#3d1a1840;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161c; --card:#1b212a; --ink:#e8ecf1; --muted:#9aa5b4; --line:#2e3742;
+  --accent:#8fb4e8; --accent-ink:#0f1a28; --hi:#ffd166;
+  --good:#6fd39f; --good-bg:#16332440; --part:#f2c063; --part-bg:#3a2d1240; --bad:#f28b82; --bad-bg:#3d1a1840;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:1.6rem;margin:8px 0 2px;letter-spacing:-.01em}
+header p{margin:0 0 18px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 16px}
+.card h2{font-size:1.05rem;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.85rem;flex:none}
+label{font-weight:600;font-size:.92rem;display:block;margin:0 0 6px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1 1 200px}
+select,input[type=text],input[type=password],input[type=url]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--bg);color:var(--ink);padding:10px 8px;font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:6px 10px;font-size:.88rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.big{width:100%;padding:15px;font-size:1.05rem}
+.hint{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.hint a,.card a{color:var(--accent)}
+.doc{border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:12px}
+.doc .status{font-size:.9rem;margin-top:8px}
+.ok{color:var(--good);font-weight:600}
+.or{text-align:center;color:var(--muted);font-size:.85rem;margin:8px 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:var(--bg)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;left:6px;top:6px;background:#000a;color:#fff;font-size:.75rem;padding:1px 7px;border-radius:20px}
+.thumb button{position:absolute;right:6px;top:6px;border:0;background:#000a;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:15px;line-height:1}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#progress{display:none;margin-top:12px;color:var(--muted);font-size:.95rem}
+#progress.on{display:flex;gap:10px;align-items:center}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;flex:none}
+@keyframes s{to{transform:rotate(360deg)}}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;margin-top:12px;display:none;white-space:pre-wrap}
+.err.on{display:block}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring div{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:1.6rem}
+.ring small{color:var(--muted)}
+.summary{flex:1 1 240px}
+.summary p{margin:0 0 8px}
+.q{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}
+.q summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
+.q summary::-webkit-details-marker{display:none}
+.q .qn{font-weight:700;min-width:44px}
+.q .qt{flex:1;color:var(--muted);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{font-weight:700;font-size:.88rem;padding:2px 10px;border-radius:20px;white-space:nowrap}
+.pill.full{background:var(--good-bg);color:var(--good)}
+.pill.part{background:var(--part-bg);color:var(--part)}
+.pill.zero{background:var(--bad-bg);color:var(--bad)}
+.q .body{padding:4px 14px 14px;border-top:1px solid var(--line)}
+.q ul{padding-left:0;list-style:none;margin:8px 0}
+.q li{display:flex;gap:8px;margin:4px 0;font-size:.93rem}
+.q li i{font-style:normal;flex:none;width:20px;text-align:center}
+.q li.y i{color:var(--good)} .q li.n i{color:var(--bad)}
+.q .fb{margin:8px 0 0}
+.q .nt{font-size:.85rem;color:var(--muted);margin-top:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#history li{margin:4px 0}
+details.settings summary{cursor:pointer;font-weight:600}
+.warn{font-size:.85rem;color:var(--muted)}
+footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:24px}
+@media print{.card:not(#resultsCard),header p,footer,.bar{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>N5 Maths Marker</h1>
+  <p>National 5 Applications of Mathematics past papers, marked against the SQA marking instructions.</p>
+</header>
+
+<section class="card">
+  <details class="settings" id="settingsBox">
+    <summary>Settings: Claude API key <span id="keyState" class="hint"></span></summary>
+    <div style="margin-top:12px">
+      <label for="apiKey">Anthropic API key</label>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
+      <p class="hint">Get one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>. It is saved only in this browser and sent only to Anthropic. Marking a whole paper usually costs well under £1.</p>
+      <div class="bar"><button class="btn small" id="saveKey">Save key</button><button class="btn small ghost" id="clearKey">Remove key</button></div>
+    </div>
+  </details>
+</section>
+
+<section class="card">
+  <h2><span class="step">1</span>Choose the paper</h2>
+  <div class="row">
+    <div>
+      <label for="year">Year</label>
+      <select id="year"></select>
+    </div>
+    <div>
+      <label>Paper</label>
+      <div class="seg" role="group" aria-label="Paper">
+        <button type="button" data-paper="1" aria-pressed="true">Paper 1<br><small>non-calculator</small></button>
+        <button type="button" data-paper="2" aria-pressed="false">Paper 2<br><small>calculator</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="step">2</span>Add the SQA documents</h2>
+  <p class="hint" style="margin-top:0">Open the <a id="sqaLink" href="https://www.sqa.org.uk/pastpapers/findpastpaper.htm?subject=Applications+of+Mathematics&searchText=&level=N5&includeMiVal=" target="_blank" rel="noopener">SQA past papers page</a>, find <b id="yrLabel"></b>, and either download each PDF and add it here, or copy the link to the PDF and paste it. Each one is remembered on this device, so you only add it once.</p>
+
+  <div class="doc" id="docMI">
+    <label>Marking instructions <span class="hint">(required)</span></label>
+    <div class="row" style="align-items:center">
+      <span class="btn ghost small filebtn">Choose PDF<input type="file" accept="application/pdf" data-doc="mi"></span>
+      <input type="url" placeholder="…or paste the PDF link" data-url="mi">
+    </div>
+    <div class="status" data-status="mi"></div>
+  </div>
+
+  <div class="doc" id="docQP">
+    <label>Question paper <span class="hint">(recommended: helps the marker read your answers in context)</span></label>
+    <div class="row" style="align-items:center">
+      <span class="btn ghost small filebtn">Choose PDF<input type="file" accept="application/pdf" data-doc="qp"></span>
+      <input type="url" placeholder="…or paste the PDF link" data-url="qp">
+    </div>
+    <div class="status" data-status="qp"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="step">3</span>Photograph your work</h2>
+  <p class="hint" style="margin-top:0">One photo per page, in order. Good light, flat page, whole page in shot. Write question numbers clearly.</p>
+  <div class="bar" style="margin-top:8px">
+    <span class="btn filebtn">📷 Take photo<input id="camera" type="file" accept="image/*" capture="environment"></span>
+    <span class="btn ghost filebtn">Add from photos<input id="gallery" type="file" accept="image/*" multiple></span>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
+
+<section class="card">
+  <h2><span class="step">4</span>Mark it</h2>
+  <button class="btn big" id="markBtn">Mark my paper</button>
+  <div id="progress"><div class="spin"></div><span id="progressText">Marking…</span></div>
+  <div class="err" id="err"></div>
+</section>
+
+<section class="card" id="resultsCard" hidden>
+  <h2>Results <span class="hint" id="resTitle"></span></h2>
+  <div class="score">
+    <div class="ring" id="ring"><div><span><b id="scoreNum">0</b><br><small id="scoreOf">/ 0</small></span></div></div>
+    <div class="summary">
+      <p><b id="pct"></b></p>
+      <p id="overall"></p>
+    </div>
+  </div>
+  <div id="questions"></div>
+  <div id="notes" class="hint"></div>
+  <div class="bar">
+    <button class="btn small ghost" id="expandAll">Expand all</button>
+    <button class="btn small ghost" onclick="window.print()">Print</button>
+  </div>
+  <p class="warn">AI marking can make mistakes, especially with hard-to-read handwriting. Check any mark that surprises you against the marking instructions.</p>
+</section>
+
+<section class="card" id="historyCard" hidden>
+  <h2>Previous attempts</h2>
+  <ul id="history" style="padding-left:18px;margin:0"></ul>
+</section>
+
+<footer>Past papers and marking instructions © SQA. This tool is not affiliated with SQA.</footer>
+</main>
+
+<script type="module">
+import Anthropic from "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.8.0/+esm";
+
+const YEARS = ["2025","2024","2023","2022","2019","2018","Specimen"];
+const MODEL = "claude-opus-5-5";
+const $ = s => document.querySelector(s);
+
+/* ---------- safe storage ---------- */
+const ls = {
+  get(k, d=null){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+let dbP = null;
+function db(){
+  if (!dbP) dbP = new Promise((res, rej) => {
+    try{
+      const r = indexedDB.open("n5marker", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("docs");
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }catch(e){ rej(e); }
+  });
+  return dbP;
+}
+async function idbGet(k){ try{ const d = await db(); return await new Promise(r => { const q = d.transaction("docs").objectStore("docs").get(k); q.onsuccess = () => r(q.result ?? null); q.onerror = () => r(null); }); }catch{ return null; } }
+async function idbSet(k, v){ try{ const d = await db(); await new Promise(r => { const t = d.transaction("docs","readwrite"); t.objectStore("docs").put(v, k); t.oncomplete = r; t.onerror = r; }); }catch{} }
+async function idbDel(k){ try{ const d = await db(); await new Promise(r => { const t = d.transaction("docs","readwrite"); t.objectStore("docs").delete(k); t.oncomplete = r; t.onerror = r; }); }catch{} }
+
+/* ---------- state ---------- */
+const state = { year: ls.get("year", YEARS[0]), paper: ls.get("paper", "1"), photos: [], docs: { mi: null, qp: null } };
+if (!YEARS.includes(state.year)) state.year = YEARS[0];
+
+// Marking instructions normally cover both papers in a year; the question paper is per paper.
+const docKey = t => t === "mi" ? `mi:${state.year}` : `qp:${state.year}:${state.paper}`;
+const paperName = () => `${state.year} Paper ${state.paper} (${state.paper === "1" ? "non-calculator" : "calculator"})`;
+
+/* ---------- API key ---------- */
+function showKeyState(){
+  const k = ls.get("apiKey", "");
+  $("#keyState").textContent = k ? "· saved ✓" : "· not set";
+  $("#apiKey").value = k;
+  if (!k) $("#settingsBox").open = true;
+}
+$("#saveKey").onclick = () => { ls.set("apiKey", $("#apiKey").value.trim()); showKeyState(); $("#settingsBox").open = false; };
+$("#clearKey").onclick = () => { ls.del("apiKey"); showKeyState(); };
+
+/* ---------- paper selection ---------- */
+const yearSel = $("#year");
+YEARS.forEach(y => yearSel.add(new Option(y === "Specimen" ? "Specimen paper" : y, y)));
+yearSel.value = state.year;
+yearSel.onchange = () => { state.year = yearSel.value; ls.set("year", state.year); refreshPaper(); };
+document.querySelectorAll("[data-paper]").forEach(b => b.onclick = () => { state.paper = b.dataset.paper; ls.set("paper", state.paper); refreshPaper(); });
+
+async function refreshPaper(){
+  document.querySelectorAll("[data-paper]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.paper === state.paper)));
+  $("#yrLabel").textContent = `${state.year === "Specimen" ? "the specimen" : state.year} question paper (Paper ${state.paper}) and marking instructions`;
+  for (const t of ["mi","qp"]) { state.docs[t] = await idbGet(docKey(t)); renderDoc(t); }
+  renderHistory();
+}
+
+/* ---------- documents ---------- */
+function renderDoc(t){
+  const d = state.docs[t], el = document.querySelector(`[data-status="${t}"]`);
+  el.innerHTML = "";
+  if (!d) { el.innerHTML = `<span class="hint">Not added yet for ${t === "mi" ? state.year : paperName()}.</span>`; return; }
+  const s = document.createElement("span");
+  s.className = "ok";
+  s.textContent = "✓ " + (d.kind === "file" ? d.name : d.url);
+  const x = document.createElement("button");
+  x.className = "btn small ghost"; x.textContent = "Remove"; x.style.marginLeft = "10px";
+  x.onclick = async () => { await idbDel(docKey(t)); state.docs[t] = null; renderDoc(t); };
+  el.append(s, x);
+}
+document.querySelectorAll("input[data-doc]").forEach(inp => inp.onchange = async () => {
+  const f = inp.files[0]; inp.value = "";
+  if (!f) return;
+  if (f.size > 25 * 1024 * 1024) return showErr("That PDF is over 25 MB, which is too big to send.");
+  const data = await fileToBase64(f);
+  const d = { kind: "file", name: f.name, data };
+  const t = inp.dataset.doc;
+  await idbSet(docKey(t), d); state.docs[t] = d; renderDoc(t);
+});
+document.querySelectorAll("input[data-url]").forEach(inp => inp.onchange = async () => {
+  const url = inp.value.trim(); inp.value = "";
+  if (!url) return;
+  if (!/^https:\/\/\S+$/i.test(url)) return showErr("Paste a full link starting with https://");
+  const d = { kind: "url", url }, t = inp.dataset.url;
+  await idbSet(docKey(t), d); state.docs[t] = d; renderDoc(t);
+});
+function fileToBase64(f){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+}
+
+/* ---------- photos ---------- */
+async function shrink(file){
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+  const max = 1800, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(img.src);
+  const url = c.toDataURL("image/jpeg", 0.85);
+  return { url, data: url.split(",")[1] };
+}
+async function addPhotos(files){
+  for (const f of files) { try{ state.photos.push(await shrink(f)); }catch{ showErr(`Couldn't read ${f.name}. Try a JPEG or PNG.`); } }
+  renderThumbs();
+}
+["#camera", "#gallery"].forEach(id => { const i = $(id); i.onchange = () => { addPhotos([...i.files]); i.value = ""; }; });
+function renderThumbs(){
+  const box = $("#thumbs"); box.innerHTML = "";
+  state.photos.forEach((p, i) => {
+    const d = document.createElement("div"); d.className = "thumb";
+    d.innerHTML = `<img alt="Page ${i+1}"><span>Page ${i+1}</span><button aria-label="Remove page ${i+1}">×</button>`;
+    d.querySelector("img").src = p.url;
+    d.querySelector("button").onclick = () => { state.photos.splice(i, 1); renderThumbs(); };
+    box.append(d);
+  });
+}
+
+/* ---------- marking ---------- */
+const SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["paper_total_marks", "questions", "overall_feedback", "next_steps", "legibility_notes"],
+  properties: {
+    paper_total_marks: { type: "integer", description: "Total marks available for the whole paper, from the marking instructions" },
+    questions: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["question", "topic", "marks_available", "marks_awarded", "status", "marking_points", "feedback"],
+        properties: {
+          question: { type: "string", description: "Question number as in the paper, e.g. 3(b)(ii)" },
+          topic: { type: "string", description: "Short topic, e.g. 'Percentages – compound interest'" },
+          marks_available: { type: "integer" },
+          marks_awarded: { type: "integer" },
+          status: { type: "string", enum: ["marked", "not_attempted", "unreadable"] },
+          marking_points: {
+            type: "array",
+            items: {
+              type: "object", additionalProperties: false,
+              required: ["point", "awarded", "reason"],
+              properties: {
+                point: { type: "string", description: "The marking-instruction point, e.g. '•1 strategy: find 15% of 240'" },
+                awarded: { type: "boolean" },
+                reason: { type: "string", description: "Brief reason, citing what the pupil wrote" }
+              }
+            }
+          },
+          feedback: { type: "string", description: "Encouraging, specific feedback: what went well and exactly how to get the missing marks" }
+        }
+      }
+    },
+    overall_feedback: { type: "string" },
+    next_steps: { type: "array", items: { type: "string" }, description: "2-4 topics to revise, most important first" },
+    legibility_notes: { type: "string", description: "Anything you could not read or were unsure of; empty string if none" }
+  }
+};
+
+const SYSTEM = `You are an experienced SQA marker for National 5 Applications of Mathematics. You mark a pupil's handwritten answers strictly according to the official SQA marking instructions provided, exactly as an SQA marker would.
+
+Rules:
+- Use the detailed marking instructions (the bullet points •1, •2, … for each question) and the general marking principles in the document. Award each bullet point only if the pupil's working meets it.
+- Apply SQA conventions: follow-through marks after an earlier error when the instructions allow it; working must be shown where the instructions say so; accept correct alternative methods that the instructions or general principles allow; ignore working that is crossed out if a replacement is given; deduct for rounding or units only where the instructions specify.
+- Mark ONLY the requested paper. List every question and part in that paper's marking instructions, in order, even if the pupil did not attempt it (status "not_attempted", 0 marks).
+- If a question is attempted but the photo is too unclear to judge, use status "unreadable", award only what you can actually see, and explain in legibility_notes.
+- marks_awarded must equal the number of awarded marking points and never exceed marks_available.
+- Feedback is for a secondary pupil revising for the exam: warm, specific, and practical. Point to the exact step that lost the mark and show the correct step briefly. Use plain text (no LaTeX); write maths like "£240 × 0.15 = £36".`;
+
+function setBusy(on, txt){
+  $("#markBtn").disabled = on;
+  $("#progress").classList.toggle("on", on);
+  if (txt) $("#progressText").textContent = txt;
+}
+function showErr(m){ const e = $("#err"); e.textContent = m; e.classList.toggle("on", !!m); }
+
+function docBlock(d, title){
+  const source = d.kind === "file"
+    ? { type: "base64", media_type: "application/pdf", data: d.data }
+    : { type: "url", url: d.url };
+  return { type: "document", source, title };
+}
+
+$("#markBtn").onclick = async () => {
+  showErr("");
+  const key = ls.get("apiKey", "");
+  if (!key) { $("#settingsBox").open = true; return showErr("Add your Anthropic API key in Settings first."); }
+  if (!state.docs.mi) return showErr("Add the marking instructions in step 2 first.");
+  if (!state.photos.length) return showErr("Add at least one photo of your work in step 3.");
+
+  const content = [docBlock(state.docs.mi, `SQA marking instructions – N5 Applications of Mathematics ${state.year}`)];
+  if (state.docs.qp) content.push(docBlock(state.docs.qp, `Question paper – ${paperName()}`));
+  content[content.length - 1].cache_control = { type: "ephemeral" };
+  state.photos.forEach((p, i) => {
+    content.push({ type: "text", text: `Pupil's work – page ${i + 1} of ${state.photos.length}:` });
+    content.push({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: p.data } });
+  });
+  content.push({ type: "text", text: `Mark this pupil's answers to National 5 Applications of Mathematics ${paperName()} against the marking instructions above. Mark only Paper ${state.paper}. Return the full per-question breakdown.` });
+
+  setBusy(true, `Reading ${state.photos.length} page${state.photos.length > 1 ? "s" : ""} and the marking instructions…`);
+  const t0 = Date.now();
+  const tick = setInterval(() => { $("#progressText").textContent = `Marking… ${Math.round((Date.now() - t0) / 1000)}s (a full paper can take a couple of minutes)`; }, 1000);
+  try{
+    const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
+    const stream = client.beta.messages.stream({
+      model: MODEL,
+      max_tokens: 64000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      thinking: { type: "adaptive" },
+      output_config: { effort: "high", format: { type: "json_schema", schema: SCHEMA } },
+      system: SYSTEM,
+      messages: [{ role: "user", content }]
+    });
+    const msg = await stream.finalMessage();
+    if (msg.stop_reason === "refusal") throw new Error("The marker declined this request. Try again, or check the photos are of maths work.");
+    if (msg.stop_reason === "max_tokens") throw new Error("The response was cut off. Try marking fewer pages at a time.");
+    const text = msg.content.filter(b => b.type === "text").map(b => b.text).join("");
+    const result = JSON.parse(text);
+    renderResults(result);
+    saveHistory(result);
+  }catch(e){
+    console.error(e);
+    let m = e?.message || String(e);
+    if (e instanceof Anthropic.AuthenticationError) m = "Your API key was rejected. Check it in Settings.";
+    else if (e instanceof Anthropic.RateLimitError) m = "Too many requests right now. Wait a minute and try again.";
+    else if (e instanceof Anthropic.BadRequestError && /url|fetch|download/i.test(m)) m = "Couldn't open a pasted PDF link. Download the PDF and add the file instead.\n\n" + m;
+    else if (e instanceof Anthropic.APIConnectionError) m = "Couldn't reach the marking service. Check your internet connection.";
+    showErr(m);
+  }finally{
+    clearInterval(tick); setBusy(false);
+  }
+};
+
+/* ---------- results ---------- */
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+function totals(r){
+  const got = r.questions.reduce((a, q) => a + Math.min(q.marks_awarded, q.marks_available), 0);
+  const sum = r.questions.reduce((a, q) => a + q.marks_available, 0);
+  return { got, of: r.paper_total_marks || sum };
+}
+function renderResults(r, title){
+  const { got, of } = totals(r);
+  const p = of ? Math.round(got / of * 100) : 0;
+  $("#resultsCard").hidden = false;
+  $("#resTitle").textContent = "· " + (title || paperName());
+  $("#scoreNum").textContent = got;
+  $("#scoreOf").textContent = "/ " + of;
+  $("#ring").style.setProperty("--p", p);
+  $("#pct").textContent = `${p}%`;
+  $("#overall").innerHTML = esc(r.overall_feedback) + (r.next_steps?.length ? `<br><br><b>Revise next:</b> ${r.next_steps.map(esc).join(" · ")}` : "");
+  $("#questions").innerHTML = r.questions.map(q => {
+    const cls = q.marks_awarded >= q.marks_available ? "full" : q.marks_awarded > 0 ? "part" : "zero";
+    const note = q.status === "not_attempted" ? "Not attempted / not found in your photos" : q.status === "unreadable" ? "Hard to read in the photo" : "";
+    return `<details class="q"><summary><span class="qn">Q${esc(q.question)}</span><span class="qt">${esc(q.topic)}</span><span class="pill ${cls}">${q.marks_awarded}/${q.marks_available}</span></summary>
+      <div class="body">
+        ${note ? `<div class="nt">${note}</div>` : ""}
+        <ul>${q.marking_points.map(m => `<li class="${m.awarded ? "y" : "n"}"><i>${m.awarded ? "✓" : "✗"}</i><span><b>${esc(m.point)}</b> — ${esc(m.reason)}</span></li>`).join("")}</ul>
+        <p class="fb">${esc(q.feedback)}</p>
+      </div></details>`;
+  }).join("");
+  $("#notes").textContent = r.legibility_notes ? "Note: " + r.legibility_notes : "";
+  $("#resultsCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("#expandAll").onclick = () => { const all = document.querySelectorAll("#questions details"); const open = [...all].some(d => !d.open); all.forEach(d => d.open = open); };
+
+/* ---------- history ---------- */
+function saveHistory(r){
+  const h = ls.get("history", []);
+  const { got, of } = totals(r);
+  h.unshift({ when: Date.now(), year: state.year, paper: state.paper, got, of, result: r });
+  ls.set("history", h.slice(0, 20));
+  renderHistory();
+}
+function renderHistory(){
+  const h = ls.get("history", []);
+  $("#historyCard").hidden = !h.length;
+  const ul = $("#history"); ul.innerHTML = "";
+  h.forEach(x => {
+    const li = document.createElement("li");
+    const a = document.createElement("a"); a.href = "#";
+    a.textContent = `${x.year} Paper ${x.paper}: ${x.got}/${x.of}`;
+    a.onclick = e => { e.preventDefault(); renderResults(x.result, `${x.year} Paper ${x.paper}`); };
+    li.append(a, document.createTextNode(` · ${new Date(x.when).toLocaleDateString()}`));
+    ul.append(li);
+  });
+}
+
+showKeyState();
+refreshPaper();
+</script>
+</body>
+</html>
